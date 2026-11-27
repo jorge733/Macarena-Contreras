@@ -19,8 +19,28 @@ window.CONTENT = {
     "eyebrow": "Catálogo",
     "title": "Mis trabajos",
     "intro": "Estos son algunos trabajos que he hecho. La mayoría son **a pedido**: eliges el modelo y la tela, y lo hago para ti.",
-    "categories": [],
+    "categories": [
+      {
+        "id": "cmwzmgf48",
+        "name": "Mochilas y Bolsos",
+        "desc": ""
+      },
+      {
+        "id": "cmwzmgvjc",
+        "name": "Nueva colección",
+        "desc": ""
+      }
+    ],
     "items": [
+      {
+        "id": "tmwzmgx1c",
+        "name": "Nuevo trabajo",
+        "category": "cmwzmgf48",
+        "availability": "pedido",
+        "price": null,
+        "imgs": [],
+        "desc": ""
+      },
       {
         "id": "tmwzmfnke",
         "name": "Nuevo trabajo",
@@ -32,7 +52,7 @@ window.CONTENT = {
       },
       {
         "id": "tmwzmet46",
-        "name": "Mochilas y Bolsos",
+        "name": "Mochila",
         "category": "",
         "availability": "pedido",
         "price": null,
