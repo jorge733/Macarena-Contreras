@@ -39,7 +39,9 @@ window.CONTENT = {
         "availability": "pedido",
         "price": null,
         "imgs": [
-          "img/subida-mwzmlxso-a28g.webp"
+          "img/subida-mwzmlxso-a28g.webp",
+          "img/subida-mwzmq7dn-0fw6.webp",
+          "img/subida-mwzmqjh6-3ekj.webp"
         ],
         "desc": ""
       },
