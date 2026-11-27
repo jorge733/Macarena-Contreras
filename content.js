@@ -38,6 +38,18 @@ window.CONTENT = {
     ],
     "items": [
       {
+        "id": "tmwzmvcmp",
+        "name": "Funda Cat Lady I",
+        "category": "cmwzmsrjp",
+        "availability": "inmediata",
+        "price": 12900,
+        "imgs": [
+          "img/subida-mwzmvz9w-v1no.webp",
+          "img/subida-mwzmw06n-n8j4.webp"
+        ],
+        "desc": ""
+      },
+      {
         "id": "tmwzmtn1y",
         "name": "Funda Kindle-Kobo",
         "category": "cmwzmsrjp",
