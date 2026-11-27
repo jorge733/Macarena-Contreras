@@ -38,6 +38,17 @@ window.CONTENT = {
     ],
     "items": [
       {
+        "id": "tmwzmyylx",
+        "name": "Cat Lady II",
+        "category": "cmwzmsrjp",
+        "availability": "inmediata",
+        "price": 12900,
+        "imgs": [
+          "img/subida-mwzmzdhb-fyhh.webp"
+        ],
+        "desc": ""
+      },
+      {
         "id": "tmwzmvcmp",
         "name": "Funda Cat Lady I",
         "category": "cmwzmsrjp",
