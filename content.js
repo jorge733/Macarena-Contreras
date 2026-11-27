@@ -64,7 +64,7 @@ window.CONTENT = {
       {
         "id": "tmwzmk4jg",
         "name": "Funda Kindle-Kobo",
-        "category": "cmwzmkia4",
+        "category": "cmwzmsrjp",
         "availability": "pedido",
         "price": null,
         "imgs": [
