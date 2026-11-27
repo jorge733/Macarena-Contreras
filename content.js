@@ -24,40 +24,19 @@ window.CONTENT = {
         "id": "cmwzmgf48",
         "name": "Mochilas y Bolsos",
         "desc": ""
-      },
-      {
-        "id": "cmwzmgvjc",
-        "name": "Nueva colección",
-        "desc": ""
       }
     ],
     "items": [
       {
         "id": "tmwzmgx1c",
-        "name": "Nuevo trabajo",
+        "name": "Mochilas y bolsos",
         "category": "cmwzmgf48",
         "availability": "pedido",
         "price": null,
-        "imgs": [],
-        "desc": ""
-      },
-      {
-        "id": "tmwzmfnke",
-        "name": "Nuevo trabajo",
-        "category": "",
-        "availability": "pedido",
-        "price": null,
-        "imgs": [],
-        "desc": ""
-      },
-      {
-        "id": "tmwzmet46",
-        "name": "Mochila",
-        "category": "",
-        "availability": "pedido",
-        "price": null,
-        "imgs": [],
-        "desc": ""
+        "imgs": [
+          "img/subida-mwzmhmi1-9tl7.webp"
+        ],
+        "desc": "pronto"
       }
     ]
   },
