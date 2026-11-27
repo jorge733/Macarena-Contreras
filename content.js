@@ -20,7 +20,26 @@ window.CONTENT = {
     "title": "Mis trabajos",
     "intro": "Estos son algunos trabajos que he hecho. La mayoría son **a pedido**: eliges el modelo y la tela, y lo hago para ti.",
     "categories": [],
-    "items": []
+    "items": [
+      {
+        "id": "tmwzmfnke",
+        "name": "Nuevo trabajo",
+        "category": "",
+        "availability": "pedido",
+        "price": null,
+        "imgs": [],
+        "desc": ""
+      },
+      {
+        "id": "tmwzmet46",
+        "name": "Mochilas y Bolsos",
+        "category": "",
+        "availability": "pedido",
+        "price": null,
+        "imgs": [],
+        "desc": ""
+      }
+    ]
   },
   "telas": {
     "eyebrow": "Para elegir",
