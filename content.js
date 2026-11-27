@@ -34,8 +34,8 @@ window.CONTENT = {
     "items": [
       {
         "id": "tmwzmk4jg",
-        "name": "Estuches y Organizadores",
-        "category": "cmwzmgf48",
+        "name": "Funda Kindle-Kobo",
+        "category": "cmwzmkia4",
         "availability": "pedido",
         "price": null,
         "imgs": [
