@@ -13,128 +13,14 @@ window.CONTENT = {
     "titleEm": "con muchas ideas",
     "lead": "¡Bienvenidos a Pajarita! ♡\nUn espacio donde la creatividad se transforma en tela. Encuentra fundas, estuches, bolsos y piezas textiles hechas con dedicación, disponibles en stock limitado y también a pedido. Envios a todo Chile y extranjero.",
     "button": "Ver mis trabajos",
-    "image": "img/subida-mwnv00p9-et25.webp"
+    "image": "img/subida-mwzlz4tn-ca16.webp"
   },
   "trabajos": {
     "eyebrow": "Catálogo",
     "title": "Mis trabajos",
     "intro": "Estos son algunos trabajos que he hecho. La mayoría son **a pedido**: eliges el modelo y la tela, y lo hago para ti.",
-    "categories": [
-      {
-        "id": "lectores",
-        "name": "Lectores",
-        "desc": "Fundas acolchadas para tus libros y tu Kindle."
-      },
-      {
-        "id": "neceseres",
-        "name": "Neceseres",
-        "desc": "Para el maquillaje, los remedios o lo que quieras llevar."
-      },
-      {
-        "id": "estuches",
-        "name": "Estuches",
-        "desc": "Para lápices, con formas que dan ganas de usarlos."
-      },
-      {
-        "id": "nombres",
-        "name": "Nombres infantiles",
-        "desc": "Nombres tejidos para decorar la pieza de los niños."
-      },
-      {
-        "id": "cmwc09c06",
-        "name": "Porta Joyero de viaje",
-        "desc": "lleva tus tesoros a todos lados"
-      }
-    ],
-    "items": [
-      {
-        "id": "tmwbzyq9a",
-        "name": "Porta Joyero",
-        "category": "cmwc09c06",
-        "availability": "inmediata",
-        "price": 10900,
-        "imgs": [
-          "img/subida-mwc07ynp-jg3j.webp",
-          "img/subida-mwc08km9-ggqk.webp",
-          "img/subida-mwc08lfh-2jp4.webp",
-          "img/subida-mwc08kbl-77w8.webp"
-        ],
-        "desc": "Lleva tus tesoros a todas partes con este practico porta joyero."
-      },
-      {
-        "id": "funda-toile",
-        "name": "Funda para Kindle&Kobo con vuelos",
-        "category": "lectores",
-        "availability": "pedido",
-        "price": null,
-        "imgs": [
-          "img/funda-toile.webp",
-          "img/subida-mw5l5thr-iyhc.webp"
-        ],
-        "desc": "Funda acolchada con cierre + vuelos\n\nSe puede hacer a la medida de Kindle o Kobo."
-      },
-      {
-        "id": "tmw5nbyvn",
-        "name": "Funda Kindle&Kobo Cat Lady II",
-        "category": "lectores",
-        "availability": "inmediata",
-        "price": 12900,
-        "imgs": [
-          "img/subida-mw5ncumt-t8eq.webp"
-        ],
-        "desc": ""
-      },
-      {
-        "id": "tmw5ltd19",
-        "name": "Funda Kindle&Kobo Cat Lady",
-        "category": "lectores",
-        "availability": "inmediata",
-        "price": 12900,
-        "imgs": [
-          "img/subida-mw5lu298-l638.webp",
-          "img/subida-mw5ltzwl-sdqp.webp"
-        ],
-        "desc": ""
-      },
-      {
-        "id": "tmw5ldo4k",
-        "name": "Funda Kindle & Kobo cele flor",
-        "category": "lectores",
-        "availability": "inmediata",
-        "price": 12900,
-        "imgs": [
-          "img/subida-mw5lk4ym-2k5r.webp",
-          "img/subida-mw5lk4jm-su6w.webp"
-        ],
-        "desc": "funda acolchada para modelos kindle-Kobo, acolchado, con un modelo coqueto para que lo lleves a todas partes."
-      },
-      {
-        "id": "neceser-gatitos",
-        "name": "Maxy Candy | Cat lady",
-        "category": "neceseres",
-        "availability": "pedido",
-        "price": 14000,
-        "imgs": [
-          "img/neceser-gatitos.webp"
-        ],
-        "desc": "Neceser con asa de nudo, en tela de gatitos entre flores."
-      },
-      {
-        "id": "nombre-maria",
-        "name": "Nombre tejido",
-        "category": "nombres",
-        "availability": "pedido",
-        "price": 0,
-        "imgs": [
-          "img/nombre-maria.webp",
-          "img/subida-mw5lpzp2-nfz5.webp",
-          "img/subida-mw5lpzop-e8yl.webp",
-          "img/subida-mw5lpzoo-880h.webp",
-          "img/subida-mw5lqhir-vylu.webp"
-        ],
-        "desc": "Nombre tejido a mano con pompón, para colgar en la pieza. Se cotiza por nombre, disponible mas de 20 colores-"
-      }
-    ]
+    "categories": [],
+    "items": []
   },
   "telas": {
     "eyebrow": "Para elegir",
