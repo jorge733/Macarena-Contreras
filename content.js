@@ -24,9 +24,25 @@ window.CONTENT = {
         "id": "cmwzmgf48",
         "name": "Mochilas y Bolsos",
         "desc": ""
+      },
+      {
+        "id": "cmwzmkia4",
+        "name": "Estuches y organizadores",
+        "desc": ""
       }
     ],
     "items": [
+      {
+        "id": "tmwzmk4jg",
+        "name": "Estuches y Organizadores",
+        "category": "cmwzmgf48",
+        "availability": "pedido",
+        "price": null,
+        "imgs": [
+          "img/subida-mwzmlxso-a28g.webp"
+        ],
+        "desc": ""
+      },
       {
         "id": "tmwzmgx1c",
         "name": "Mochilas y bolsos",
