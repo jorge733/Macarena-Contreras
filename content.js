@@ -38,6 +38,18 @@ window.CONTENT = {
     ],
     "items": [
       {
+        "id": "tmwzmtn1y",
+        "name": "Funda Kindle-Kobo",
+        "category": "cmwzmsrjp",
+        "availability": "pedido",
+        "price": null,
+        "imgs": [
+          "img/subida-mwzmu2lz-besc.webp",
+          "img/subida-mwzmu31t-rjls.webp"
+        ],
+        "desc": ""
+      },
+      {
         "id": "tmwzmk4jg",
         "name": "Funda Kindle-Kobo",
         "category": "cmwzmkia4",
