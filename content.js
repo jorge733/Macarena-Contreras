@@ -38,6 +38,17 @@ window.CONTENT = {
     ],
     "items": [
       {
+        "id": "tmwzn7r6o",
+        "name": "Maxy Candy",
+        "category": "cmwzmkia4",
+        "availability": "pedido",
+        "price": 14000,
+        "imgs": [
+          "img/subida-mwzn874z-d0ei.webp"
+        ],
+        "desc": ""
+      },
+      {
         "id": "tmwzmyylx",
         "name": "Cat Lady II",
         "category": "cmwzmsrjp",
