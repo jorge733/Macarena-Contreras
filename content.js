@@ -294,6 +294,14 @@ window.CONTENT = {
     "homeImage": "img/subida-mx6ro86d-yffa.webp",
     "items": [
       {
+        "id": "umx6roh1w",
+        "name": "Estuche porta joyero",
+        "price": 10900,
+        "img": "img/subida-mx6rplkh-eu8u.webp",
+        "desc": "Porta joyero para viajes",
+        "sold": true
+      },
+      {
         "id": "umw57y2d6",
         "name": "Maxi Candy | vestido",
         "price": 14000,
