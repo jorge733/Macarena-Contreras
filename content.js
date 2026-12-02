@@ -21,11 +21,6 @@ window.CONTENT = {
     "intro": "Estos son algunos trabajos que he hecho. La mayoría son **a pedido**: eliges el modelo y la tela, y lo hago para ti.",
     "categories": [
       {
-        "id": "cmwzmgf48",
-        "name": "Mochilas y Bolsos",
-        "desc": ""
-      },
-      {
         "id": "cmwzmkia4",
         "name": "Estuches y organizadores",
         "desc": ""
@@ -93,18 +88,6 @@ window.CONTENT = {
           "img/subida-mwzmq7dn-0fw6.webp"
         ],
         "desc": ""
-      },
-      {
-        "id": "tmwzmgx1c",
-        "name": "Mochilas y bolsos",
-        "category": "cmwzmgf48",
-        "availability": "pedido",
-        "price": null,
-        "imgs": [
-          "img/subida-mwzmhmi1-9tl7.webp",
-          "img/subida-mwzmjfbm-zfwi.webp"
-        ],
-        "desc": "pronto"
       }
     ]
   },
