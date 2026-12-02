@@ -285,13 +285,13 @@ window.CONTENT = {
   },
   "upcycling": {
     "eyebrow": "Piezas únicas",
-    "title": "Productos upcycling",
+    "title": "Productos listos para entrega",
     "intro": "Fundas y estuches hechos con tela de prendas rescatadas. Cada uno es un **diseño único e irrepetible**: cuando se vende, no vuelve.",
-    "homeEyebrow": "Upcycling",
-    "homeTitle": "Diseño textil con una segunda vida",
-    "homeText": "Rescato prendas en desuso y las transformo en nuevos accesorios textiles. Cada pieza tiene su propia historia y es única. \n\nCada pieza es **única e irrepetible**: cuando se vende, no vuelve.",
-    "homeButton": "Ver piezas upcycling",
-    "homeImage": "img/subida-mw2x2z92-7k8e.webp",
+    "homeEyebrow": "Estoy listo!",
+    "homeTitle": "Creaciones disponibles · Telas recuperadas y seleccionadas",
+    "homeText": "Productos confeccionados con telas recuperadas y telas seleccionadas, todos disponibles para entrega inmediata.\n\n\n",
+    "homeButton": "Ver catalogo",
+    "homeImage": "img/subida-mx5glad1-jpmz.webp",
     "items": [
       {
         "id": "umw57y2d6",
