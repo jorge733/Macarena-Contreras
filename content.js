@@ -284,12 +284,12 @@ window.CONTENT = {
     ]
   },
   "upcycling": {
-    "eyebrow": "Piezas únicas",
-    "title": "Productos listos para entrega",
-    "intro": "Fundas y estuches hechos con tela de prendas rescatadas. Cada uno es un **diseño único e irrepetible**: cuando se vende, no vuelve.",
-    "homeEyebrow": "Estoy listo!",
-    "homeTitle": "Creaciones disponibles · Telas recuperadas y seleccionadas",
-    "homeText": "Productos confeccionados con telas recuperadas y telas seleccionadas, todos disponibles para entrega inmediata.\n\n\n",
+    "eyebrow": "",
+    "title": "Productos Upcycling",
+    "intro": "mira el catalogo de productos realizados con prendas rescatadas. Cada uno es un **diseño único e irrepetible**: cuando se vende, no vuelve.",
+    "homeEyebrow": "diseños que no se repiten",
+    "homeTitle": "Cuando los materiales encuentran una nueva manera de ser.",
+    "homeText": "Recuperamos textiles y los transformamos en nuevos objetos, combinando creatividad, diseño y funcionalidad. Piezas únicas que dan una segunda vida a los materiales y nuevas posibilidades a lo que ya existe.\n\n",
     "homeButton": "Ver catalogo",
     "homeImage": "img/subida-mx5glad1-jpmz.webp",
     "items": [
