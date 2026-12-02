@@ -97,84 +97,6 @@ window.CONTENT = {
     "intro": "Estas son las telas que tengo ahora. Elige la que más te guste y me la indicas en tu mensaje.",
     "items": [
       {
-        "id": "fmwmupzlp",
-        "name": "Jardin velvet | impermeable",
-        "img": "img/subida-mwmuq9le-fqb8.webp",
-        "available": true
-      },
-      {
-        "id": "fmwmup3g4",
-        "name": "selva | impermeable",
-        "img": "img/subida-mwmupegj-6qkl.webp",
-        "available": true
-      },
-      {
-        "id": "fmwmuokfv",
-        "name": "loros | impermeable",
-        "img": "img/subida-mwmuou0n-64qo.webp",
-        "available": true
-      },
-      {
-        "id": "fmwmunsur",
-        "name": "Conejos | impermeable",
-        "img": "img/subida-mwmuo936-suqp.webp",
-        "available": true
-      },
-      {
-        "id": "fmwmun0kh",
-        "name": "flores de seda | imeprmeable",
-        "img": "img/subida-mwmunick-gt4q.webp",
-        "available": true
-      },
-      {
-        "id": "fmwmujo5q",
-        "name": "orange | impermeable",
-        "img": "img/subida-mwmuk18q-e818.webp",
-        "available": true
-      },
-      {
-        "id": "fmwmujaf2",
-        "name": "flroes 1 | impermeable",
-        "img": "img/subida-mwmujhh3-hk5x.webp",
-        "available": true
-      },
-      {
-        "id": "fmwmui7vw",
-        "name": "flores 2 | impermeable",
-        "img": "img/subida-mwmuj0wb-tiba.webp",
-        "available": true
-      },
-      {
-        "id": "fmwmuh0fw",
-        "name": "selva rosa | impermeable",
-        "img": "img/subida-mwmuhq4b-fkr7.webp",
-        "available": true
-      },
-      {
-        "id": "fmw6tpn70",
-        "name": "My Little pony | impermeable",
-        "img": "img/subida-mw6trlq0-e9ip.webp",
-        "available": true
-      },
-      {
-        "id": "fmw6tmaeg",
-        "name": "Army BTS | solo para fundas kindle y tablet",
-        "img": "img/subida-mw6tn9eu-pvco.webp",
-        "available": true
-      },
-      {
-        "id": "fmw6tkofa",
-        "name": "Frida | solo para fundas Kindle y tablet",
-        "img": "img/subida-mw6tl3mh-sxoi.webp",
-        "available": true
-      },
-      {
-        "id": "fmw6ts9gu",
-        "name": "Cariñositos",
-        "img": "img/subida-mw6tsjf0-tacm.webp",
-        "available": true
-      },
-      {
         "id": "fmw2wqdpg",
         "name": "Snoopy | impermeable",
         "img": "img/subida-mw2wr2cm-s2ny.webp",
@@ -187,60 +109,6 @@ window.CONTENT = {
         "available": true
       },
       {
-        "id": "fmw2wslhr",
-        "name": "peach | impermeable",
-        "img": "img/subida-mw2wtbs5-li7a.webp",
-        "available": true
-      },
-      {
-        "id": "fmw2wuibl",
-        "name": "Flor menta | lona",
-        "img": "img/subida-mw2wupe0-befo.webp",
-        "available": true
-      },
-      {
-        "id": "fmw2wtoyg",
-        "name": "Flor celeste | lona",
-        "img": "img/subida-mw2wu4zx-iah1.webp",
-        "available": true
-      },
-      {
-        "id": "fmw2wrgny",
-        "name": "Cactus | lona",
-        "img": "img/subida-mw2wrsc0-pfb1.webp",
-        "available": true
-      },
-      {
-        "id": "fmw2wpl57",
-        "name": "Flamenco | lona",
-        "img": "img/subida-mw2wpvar-qquc.webp",
-        "available": true
-      },
-      {
-        "id": "fmw2woe16",
-        "name": "Otoño | lona",
-        "img": "img/subida-mw2wox3b-vlw1.webp",
-        "available": true
-      },
-      {
-        "id": "fmw2wmrm0",
-        "name": "Puppys | lona",
-        "img": "img/subida-mw2wn627-bhzl.webp",
-        "available": true
-      },
-      {
-        "id": "fmw2wlkow",
-        "name": "Bridgerton verde | lona",
-        "img": "img/subida-mw2wm6ne-s6cx.webp",
-        "available": true
-      },
-      {
-        "id": "fmw2wk6it",
-        "name": "Bridgerton Beige | lona",
-        "img": "img/subida-mw2wkw8m-cu49.webp",
-        "available": true
-      },
-      {
         "id": "pana-azul",
         "name": "Bridgerton negro | lona",
         "img": "img/subida-mw2wjmx9-as7x.webp",
@@ -250,12 +118,6 @@ window.CONTENT = {
         "id": "toile",
         "name": "Bridgerton rojo | lona",
         "img": "img/tela-toile.webp",
-        "available": true
-      },
-      {
-        "id": "gatitos",
-        "name": "Gatitos y flores | impermeable",
-        "img": "img/tela-gatitos.webp",
         "available": true
       },
       {
