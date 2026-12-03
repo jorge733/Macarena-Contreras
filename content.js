@@ -27,17 +27,17 @@ window.CONTENT = {
       },
       {
         "id": "cmwzmsrjp",
-        "name": "Fundas y protección",
+        "name": "Para Lectores",
         "desc": ""
       }
     ],
     "items": [
       {
         "id": "tmwzn7r6o",
-        "name": "Maxy Candy",
+        "name": "Maxi Candy",
         "category": "cmwzmkia4",
         "availability": "pedido",
-        "price": 14000,
+        "price": null,
         "imgs": [
           "img/subida-mwzn874z-d0ei.webp"
         ],
@@ -48,7 +48,7 @@ window.CONTENT = {
         "name": "Cat Lady II",
         "category": "cmwzmsrjp",
         "availability": "inmediata",
-        "price": 12900,
+        "price": null,
         "imgs": [
           "img/subida-mwzmzdhb-fyhh.webp"
         ],
@@ -59,7 +59,7 @@ window.CONTENT = {
         "name": "Funda Cat Lady I",
         "category": "cmwzmsrjp",
         "availability": "inmediata",
-        "price": 12900,
+        "price": null,
         "imgs": [
           "img/subida-mwzmvz9w-v1no.webp",
           "img/subida-mwzmw06n-n8j4.webp"
