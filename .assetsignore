@@ -1,0 +1,13 @@
+# Archivos del repositorio que no se publican como parte del sitio
+.git
+.github
+.claude
+.wrangler
+node_modules
+worker
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
+.gitignore
+.dev.vars
