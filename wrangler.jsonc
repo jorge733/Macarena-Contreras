@@ -1,7 +1,6 @@
 // Configuración de Cloudflare Workers: los archivos de la raíz se publican como sitio estático
 // y /api/* lo atiende worker/index.js.
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pajarita",
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
