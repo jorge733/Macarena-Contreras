@@ -18,7 +18,7 @@ window.CONTENT = {
   "trabajos": {
     "eyebrow": "Catálogo",
     "title": "Mis trabajos",
-    "intro": "Estos son algunos trabajos que he hecho. La mayoría son **a pedido**: eliges el modelo y la tela, y lo hago para ti...",
+    "intro": "Estos son algunos trabajos que he hecho. La mayoría son **a pedido**: eliges el modelo y la tela, y lo hago para ti.",
     "categories": [
       {
         "id": "cmwzmkia4",
