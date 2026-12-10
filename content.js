@@ -242,5 +242,48 @@ window.CONTENT = {
     "title": "¿Conversamos?",
     "intro": "Escríbeme por WhatsApp para consultas y pedidos. Te respondo lo antes posible.",
     "button": "Escribir por WhatsApp"
+  },
+  "tienda": {
+    "enabled": false,
+    "flow": true,
+    "transfer": true,
+    "notifyEmail": "",
+    "bank": {
+      "name": "",
+      "rut": "",
+      "bank": "",
+      "type": "Cuenta Corriente",
+      "number": "",
+      "email": ""
+    },
+    "shipping": [
+      {
+        "id": "retiro",
+        "name": "Retiro en mi taller",
+        "desc": "Te aviso cuando esté listo para retirar.",
+        "price": 0,
+        "regions": [],
+        "pickup": true
+      },
+      {
+        "id": "bluex",
+        "name": "Blue Express",
+        "desc": "Despacho a tu casa o a un punto Blue Express. Lo pagas al recibir.",
+        "price": null,
+        "regions": [],
+        "pickup": false
+      },
+      {
+        "id": "packet",
+        "name": "Packet (Blue Express)",
+        "desc": "Solo Región Metropolitana. Lo pagas al recibir.",
+        "price": null,
+        "regions": [
+          "RM"
+        ],
+        "pickup": false
+      }
+    ],
+    "terms": ""
   }
 };

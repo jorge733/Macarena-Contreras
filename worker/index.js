@@ -1,7 +1,8 @@
 // Worker de Cloudflare. Los archivos del sitio los sirve Cloudflare directo (ver wrangler.jsonc);
-// este código solo atiende /api/admin, que usa el panel /admin para leer y guardar content.js
-// (y fotos nuevas) directo en el repositorio de GitHub. Cada guardado es un commit en la rama
-// y Cloudflare vuelve a publicar el sitio solo.
+// este código atiende:
+//   /api/admin   el panel /admin: lee y guarda content.js (y fotos nuevas) directo en el repositorio de GitHub
+//                (cada guardado es un commit y Cloudflare vuelve a publicar el sitio solo) y administra los pedidos.
+//   /api/checkout, /api/order, /api/flow/*   la tienda (carrito, pedidos y pagos): ver worker/tienda.js.
 //
 // Variables (Cloudflare → Workers & Pages → el proyecto → Settings → Variables and Secrets):
 //   ADMIN_PASSWORD  (secreto) contraseña del panel
@@ -10,6 +11,7 @@
 //   GITHUB_BRANCH   opcional, por defecto main
 import crypto from "node:crypto";
 import { Buffer } from "node:buffer";
+import * as shop from "./tienda.js";
 
 let env = {};
 const REPO = () => env.GITHUB_REPO || "jorge733/Macarena-Contreras";
@@ -79,11 +81,17 @@ const actions = {
     await gh(`/git/refs/heads/${BRANCH()}`, { method: "PATCH", body: { sha: commit.sha } });
     return { sha: blobSha(text) };
   },
+
+  // Pedidos de la tienda (los datos viven en KV, no en el repositorio).
+  orders: () => shop.listOrders(env),
+  order: args => shop.getOrder(env, args),
+  orderStatus: (args, { request, later }) => shop.setOrderStatus(env, args, request, later),
+  shopStatus: async () => shop.shopStatus(env),
 };
 
 const json = (data, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 
-async function admin(request) {
+async function admin(request, later) {
   if (request.method !== "POST") return json({ error: "Método no permitido." }, 405);
   if (!env.ADMIN_PASSWORD || !env.GITHUB_TOKEN) return json({ error: "Falta configurar ADMIN_PASSWORD o GITHUB_TOKEN en Cloudflare." }, 500);
   const { action, password, ...args } = await request.json().catch(() => ({}));
@@ -92,15 +100,38 @@ async function admin(request) {
     return json({ error: "Contraseña incorrecta." }, 401);
   }
   if (!Object.hasOwn(actions, action)) return json({ error: "Acción desconocida." }, 400);
-  try { return json(await actions[action](args)); }
+  try { return json(await actions[action](args, { request, later })); }
   catch (e) { return json({ error: e.message }, e.status || 500); }
 }
 
+// Rutas públicas de la tienda: método permitido y qué hace cada una.
+const SHOP = {
+  "/api/checkout": { method: "POST", run: (r, later) => shop.checkout(r, env, later) },
+  "/api/order": { method: "GET", run: r => shop.publicOrder(r, env) },
+};
+
+async function shopRoute(request, route, later) {
+  if (request.method !== route.method) return json({ error: "Método no permitido." }, 405);
+  try { return json(await route.run(request, later)); }
+  catch (e) {
+    if (!e.status) console.error(e); // errores propios traen su mensaje; los inesperados se registran y no se muestran
+    return json({ error: e.status ? e.message : "No se pudo completar. Intenta de nuevo." }, e.status || 500);
+  }
+}
+
 export default {
-  async fetch(request, bindings) {
+  async fetch(request, bindings, context) {
     env = bindings;
+    // Los correos se mandan después de responder; cada solicitud usa su propio contexto.
+    const later = p => (context?.waitUntil ? context.waitUntil(p) : p);
     const { pathname } = new URL(request.url);
-    if (pathname === "/api/admin") return admin(request);
+    if (pathname === "/api/admin") return admin(request, later);
+    if (Object.hasOwn(SHOP, pathname)) return shopRoute(request, SHOP[pathname], later);
+    if (pathname === "/api/flow/confirm" && request.method === "POST") {
+      try { return await shop.flowConfirm(request, env, later); }
+      catch (e) { console.error("flow confirm", e.message); return new Response("error", { status: e.status || 500 }); }
+    }
+    if (pathname === "/api/flow/return") return shop.flowReturn(request, env, later);
     if (pathname.startsWith("/api/")) return json({ error: "No encontrado." }, 404);
     return bindings.ASSETS.fetch(request);
   },

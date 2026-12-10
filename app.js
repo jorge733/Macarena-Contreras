@@ -83,7 +83,7 @@ function renderWorks(filter) {
 // ---------- Ficha de un trabajo ----------
 const fabrics = C.telas.items;
 function renderWork(w) {
-  const n = w.imgs.length, avail = fabrics.filter(f => f.available && f.img);
+  const n = w.imgs.length, avail = Shop.fabricsFor(w), mode = w.fabricChoice || "optional", sell = Shop.sellable(w);
   $("#workView").innerHTML = `
   <article class="work" data-id="${esc(w.id)}">
     <div class="gallery">
@@ -96,14 +96,22 @@ function renderWork(w) {
     <div class="info">
       <p class="eyebrow">${esc(cats.find(c => c.id === catOf(w))?.name)}</p>
       <h1>${esc(w.name)}</h1>
-      <p class="price">${priceText(w)}${w.price ? ` <span class="small muted">precio de referencia</span>` : ""}</p>
+      <p class="price">${priceText(w)}${w.price && !sell ? ` <span class="small muted">precio de referencia</span>` : ""}</p>
       ${badge(w)}
       ${String(w.desc || "").trim() ? `<div class="prose">${md(w.desc)}</div>` : ""}
-      ${avail.length ? `<fieldset class="pick-fabric"><legend>¿En qué tela lo quieres? <span class="muted">(opcional)</span></legend>
+      ${avail.length ? `<fieldset class="pick-fabric" data-mode="${mode}"><legend>¿En qué tela lo quieres? <span class="muted">(${mode === "required" ? "obligatoria" : "opcional"})</span></legend>
         ${avail.map(f => `<label title="${esc(f.name)}"><input type="radio" name="fabric" value="${esc(f.name)}"><img src="${esc(f.img)}" alt=""><span>${esc(f.name)}</span></label>`).join("")}
       </fieldset>` : ""}
-      <a class="btn full wa-want">Lo quiero</a>
-      <p class="small muted">Te abre WhatsApp con el mensaje listo. Ahí te confirmo precio y plazo.</p>
+      ${sell ? `<div class="buy">
+          <div class="qty" role="group" aria-label="Cantidad">
+            <button type="button" data-qty="-1" aria-label="Menos">−</button><output>1</output><button type="button" data-qty="1" aria-label="Más">+</button>
+          </div>
+          <button type="button" class="btn add-cart">Agregar al carrito</button>
+        </div>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <a class="link wa-want">¿Dudas? Escríbeme por WhatsApp</a>`
+      : `<a class="btn full wa-want">Lo quiero</a>
+        <p class="small muted">Te abre WhatsApp con el mensaje listo. Ahí te confirmo precio y plazo.</p>`}
     </div>
   </article>`;
   setWa($(".wa-want"), wantText(w));
@@ -111,8 +119,9 @@ function renderWork(w) {
 const wv = $("#workView");
 // Elegir una tela cambia el mensaje de WhatsApp; volver a tocarla la quita.
 wv.addEventListener("click", e => {
+  if (Shop.workClick(e, wv)) return;
   const r = e.target.closest(".pick-fabric input");
-  if (r && r.dataset.was === "1") { r.checked = false; }
+  if (r && r.dataset.was === "1" && r.closest(".pick-fabric").dataset.mode !== "required") { r.checked = false; }
   $$(".pick-fabric input", wv).forEach(x => (x.dataset.was = x.checked ? "1" : ""));
   if (r) setWa($(".wa-want", wv), wantText(work($(".work").dataset.id), $(".pick-fabric input:checked", wv)?.value));
   const t = e.target.closest(".thumbs [data-i]"), s = e.target.closest("[data-step]");
@@ -202,11 +211,14 @@ const baseTitle = document.title;
 function route() {
   const [id, sub = ""] = location.hash.slice(1).split("/");
   const key = decodeURIComponent(sub);
+  // Carrito, compra y pedido existen solo con la tienda activa (y los términos, solo si hay texto).
+  if (Shop.PAGES.includes(id) && !(Shop.enabled() && (id !== "terminos" || String(C.tienda?.terms || "").trim()))) return history.replaceState(null, "", "#inicio"), route();
   const w = id === "trabajo" && work(key);
   if (id === "trabajo" && !w) return history.replaceState(null, "", "#trabajos"), route();
   const page = sections.find(s => s.id === id) || sections[0];
   if (w) renderWork(w);
   if (page.id === "trabajos") renderWorks(groups.some(g => g.id === key) ? key : "");
+  Shop.render(page.id, key);
   const menuId = w ? "trabajos" : page.id;
   sections.forEach(s => (s.hidden = s !== page));
   $$("#menu a").forEach(a => {
@@ -224,4 +236,5 @@ function route() {
   document.body.dataset.page = page.id;
 }
 addEventListener("hashchange", route);
+Shop.init();
 route();
