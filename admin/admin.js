@@ -5,8 +5,10 @@ const head = [
   { k: "eyebrow", label: "Etiqueta pequeña" },
   { k: "title", label: "Título" },
 ];
+const GROUPS = { catalogo: "Catálogo", ventas: "Ventas", paginas: "Páginas" };
 const TABS = [
-  { key: "trabajos", title: "Trabajos", href: "#trabajos",
+  { key: "resumen", title: "Resumen", dash: true, desc: "Cómo va tu tienda y qué te falta por hacer." },
+  { group: "catalogo", key: "trabajos", title: "Trabajos", href: "#trabajos",
     desc: "Tu catálogo: cada trabajo con sus fotos, precio y colección.", fields: [
     { k: "items", label: "Trabajos", type: "list", noun: "trabajo", name: w => w.name, top: true, fold: true,
       thumb: w => w.imgs?.[0], meta: w => [content.trabajos.categories.find(c => c.id === w.category)?.name, w.availability === "inmediata" ? "Entrega inmediata" : "A pedido", money(w.price)].filter(Boolean).join(" · "),
@@ -36,9 +38,9 @@ const TABS = [
     ...head,
     { k: "intro", label: "Introducción", type: "textarea", hint: "Usa **negrita** para destacar." },
   ] },
-  { key: "pedidos", title: "Pedidos", live: true, href: "#carrito",
+  { group: "ventas", key: "pedidos", title: "Pedidos", live: true, href: "#carrito",
     desc: "Los pedidos que llegan por la tienda. Aquí los marcas como pagados o enviados; a quien compra le llega un correo." },
-  { key: "tienda", title: "Tienda", href: "#carrito", status: true,
+  { group: "ventas", key: "tienda", title: "Tienda", href: "#carrito", status: true,
     desc: "Carrito y pagos: activa la tienda, elige cómo se paga y define los envíos.", fields: [
     { k: "enabled", label: "Tienda activa (carrito y pagos en la página)", type: "check", hint: "Mientras esté apagada, la página funciona como hasta ahora (botón «Lo quiero» por WhatsApp). Enciéndela cuando la configuración de abajo esté lista." },
     { k: "flow", label: "Aceptar pago con tarjeta (Flow)", type: "check" },
@@ -60,7 +62,7 @@ const TABS = [
       ] },
     { k: "terms", label: "Términos y condiciones de venta", type: "textarea", rows: 8, hint: MD + " Si lo dejas vacío, no se muestra la página ni el casillero de aceptación." },
   ] },
-  { key: "telas", title: "Telas", href: "#telas",
+  { group: "catalogo", key: "telas", title: "Telas", href: "#telas",
     desc: "Las telas que tienes ahora. Se ven en la página de Telas y al elegir un trabajo.", fields: [
     { k: "items", label: "Telas", type: "list", noun: "tela", name: f => f.name, row: true, top: true,
       thumb: f => f.img, meta: f => f.available ? "Disponible" : "Agotada",
@@ -74,7 +76,7 @@ const TABS = [
     ...head,
     { k: "intro", label: "Introducción", type: "textarea" },
   ] },
-  { key: "general", title: "Datos de contacto", href: "#contacto",
+  { group: "paginas", key: "general", title: "Datos de contacto", href: "#contacto",
     desc: "Tu WhatsApp, redes y el plazo de los trabajos a pedido.", fields: [
     { k: "whatsapp", label: "Número de WhatsApp", hint: "Con el código de país, ej.: 56912345678. Es adonde llegan los botones «Lo quiero» y «Escríbeme»." },
     { k: "instagram", label: "Instagram (sin @)", hint: "Se muestra en Contacto. Déjalo vacío para no mostrarlo." },
@@ -82,7 +84,7 @@ const TABS = [
     { k: "email", label: "Correo", hint: "Se muestra en Contacto. Déjalo vacío para no mostrarlo." },
     { k: "production", label: "Plazo de los trabajos a pedido", hint: "Se muestra en cada trabajo a pedido, ej.: «A pedido · 5 a 7 días hábiles»." },
   ] },
-  { key: "hero", title: "Inicio", href: "#inicio",
+  { group: "paginas", key: "hero", title: "Inicio", href: "#inicio",
     desc: "Lo primero que ve la gente al entrar a la página.", fields: [
     { k: "eyebrow", label: "Etiqueta pequeña" },
     { k: "title", label: "Título (primera línea)" },
@@ -91,7 +93,7 @@ const TABS = [
     { k: "button", label: "Texto del botón a los trabajos" },
     { k: "image", label: "Foto principal", type: "image" },
   ] },
-  { key: "upcycling", title: "Upcycling", href: "#upcycling",
+  { group: "catalogo", key: "upcycling", title: "Upcycling", href: "#upcycling",
     desc: "Piezas únicas hechas con tela de prendas rescatadas, cada una con su foto y precio.", fields: [
     { k: "items", label: "Piezas únicas", type: "list", noun: "pieza", name: u => u.name, top: true, fold: true,
       thumb: u => u.img, meta: u => [money(u.price), u.sold ? "Vendida" : "Disponible"].join(" · "),
@@ -112,7 +114,7 @@ const TABS = [
     { k: "homeButton", label: "Inicio · texto del botón a las piezas" },
     { k: "homeImage", label: "Inicio · foto", type: "image", hint: "Si la dejas vacía, se usa la foto de la primera pieza." },
   ] },
-  { key: "comprar", title: "Cómo comprar", href: "#como-comprar",
+  { group: "paginas", key: "comprar", title: "Cómo comprar", href: "#como-comprar",
     desc: "Los pasos para comprarte, el plazo, el envío, el pago y las preguntas frecuentes.", fields: [...head,
     { k: "intro", label: "Introducción", type: "textarea" },
     { k: "steps", label: "Pasos", type: "list", noun: "paso", name: s => s.title, row: true,
@@ -126,12 +128,12 @@ const TABS = [
       blank: () => ({ q: "", a: "" }),
       fields: [{ k: "q", label: "Pregunta" }, { k: "a", label: "Respuesta", type: "textarea", rows: 3, hint: MD }] },
   ] },
-  { key: "sobre", title: "Sobre mí", href: "#sobre-mi",
+  { group: "paginas", key: "sobre", title: "Sobre mí", href: "#sobre-mi",
     desc: "Tu historia y tu foto.", fields: [...head,
     { k: "text", label: "Texto", type: "textarea", rows: 8, hint: MD },
     { k: "image", label: "Foto", type: "image" },
   ] },
-  { key: "contacto", title: "Contacto", href: "#contacto",
+  { group: "paginas", key: "contacto", title: "Contacto", href: "#contacto",
     desc: "Los textos de la página de Contacto. Tus datos se cambian en «Datos de contacto».", fields: [...head,
     { k: "intro", label: "Texto", type: "textarea" },
     { k: "button", label: "Texto del botón de WhatsApp" },
@@ -292,6 +294,43 @@ function field(f, obj, rerender) {
   }
 }
 
+// ---------- Resumen ----------
+async function dashboard(box) {
+  const go = key => { tab = key; render(); scrollTo(0, 0); };
+  const items = content.trabajos?.items || [];
+  const noPrice = items.filter(w => w.price == null).length;
+  const emptyCats = (content.trabajos?.categories || []).filter(c => !items.some(w => w.category === c.id));
+  const stat = (n, label, key, tone = "") => h("button", { type: "button", className: `stat ${tone}`, onclick: () => go(key) },
+    h("strong", { textContent: n }), h("span", { textContent: label }));
+  const todo = h("ul", { className: "todo" });
+  const addTodo = (ok, text, key) => todo.append(h("li", { className: ok ? "done" : "" }, h("span", { className: "tick", textContent: ok ? "✓" : "" }),
+    h("span", { textContent: text }), !ok && key ? h("button", { type: "button", className: "ghost", textContent: "Ir →", onclick: () => go(key) }) : null));
+  const t = content.tienda || {};
+  addTodo(items.length > 0 && noPrice === 0, noPrice ? `${noPrice} de ${items.length} trabajos aún no tienen precio` : "Todos los trabajos tienen precio", "trabajos");
+  addTodo(!!(t.bank?.number) || !t.transfer, "Datos de transferencia cargados", "tienda");
+  addTodo(!!(t.notifyEmail || content.general?.email), "Correo para avisos de pedidos", "tienda");
+  addTodo(!!t.terms, "Términos y condiciones de venta escritos", "tienda");
+  addTodo(!!t.enabled, t.enabled ? "Tienda activa: la gente ya puede comprar" : "Tienda apagada: actívala cuando todo esté listo", "tienda");
+  addTodo(emptyCats.length === 0, emptyCats.length ? `${emptyCats.length} secciones aún sin trabajos («Próximamente»): ${emptyCats.map(c => c.name).join(", ")}` : "Todas las secciones tienen trabajos", "trabajos");
+  const stats = h("div", { className: "stats" }, h("p", { className: "empty", textContent: "Cargando…" }));
+  const status = h("div", { className: "card" });
+  box.replaceChildren(stats, h("div", { className: "card" }, h("h3", { className: "list-title", textContent: "Para dejar todo listo" }), todo), status);
+  shopStatus(status);
+  const money0 = n => Number(n).toLocaleString("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
+  try {
+    const orders = (await api("orders")).orders;
+    const n = st => orders.filter(o => o.s === st).length;
+    const month = new Date().toISOString().slice(0, 7);
+    const paid = orders.filter(o => o.s === "pagado" || o.s === "enviado");
+    stats.replaceChildren(
+      stat(n("pendiente"), "Pendientes de pago", "pedidos"),
+      stat(n("pagado"), "Pagados por enviar", "pedidos", n("pagado") ? "hot" : ""),
+      stat(n("enviado"), "Enviados", "pedidos"),
+      stat(money0(paid.filter(o => (o.c || "").startsWith(month)).reduce((a, o) => a + o.t, 0)), "Vendido este mes", "pedidos"),
+      stat(money0(paid.reduce((a, o) => a + o.t, 0)), "Vendido en total", "pedidos"));
+  } catch (e) { stats.replaceChildren(h("p", { className: "empty", textContent: "Los pedidos aparecerán aquí cuando la tienda esté conectada." })); }
+}
+
 // ---------- Pedidos ----------
 const STATUS = { pendiente: "Pendiente de pago", pagado: "Pagado", enviado: "Enviado", cancelado: "Cancelado" };
 const when = iso => iso ? new Date(iso).toLocaleString("es-CL", { dateStyle: "short", timeStyle: "short" }) : "";
@@ -303,15 +342,19 @@ async function ordersView(box) {
   try { orders = (await api("orders")).orders; }
   catch (e) { box.replaceChildren(h("p", { className: "error", textContent: e.message })); return; }
 
-  let filter = "todos";
-  const draw = () => {
-    const shown = orders.filter(o => filter === "todos" || o.s === filter);
-    box.replaceChildren(
-      h("div", { className: "filters" }, ...["todos", ...Object.keys(STATUS)].map(k =>
-        h("button", { type: "button", className: "chip", ariaPressed: String(k === filter), onclick: () => { filter = k; draw(); },
-          textContent: `${k === "todos" ? "Todos" : STATUS[k]} (${orders.filter(o => k === "todos" || o.s === k).length})` })),
-        h("button", { type: "button", className: "ghost", textContent: "Actualizar", onclick: () => ordersView(box) })),
-      ...(shown.length ? [] : [h("p", { className: "empty", textContent: orders.length ? "No hay pedidos en este estado." : "Todavía no hay pedidos." })]),
+  let filter = "todos", q = "";
+  const csv = () => {
+    const rows = [["N.º", "Fecha", "Nombre", "Estado", "Pago", "Total"], ...orders.map(o => [o.id, o.c, o.n, STATUS[o.s] || o.s, o.p, o.t])];
+    const text = rows.map(r => r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
+    const a = h("a", { href: URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv" })), download: "pedidos-pajarita.csv" });
+    a.click();
+  };
+  const search = h("input", { type: "search", className: "search", placeholder: "Buscar por nombre o N.º de pedido…", oninput: e => { q = e.target.value.toLowerCase(); drawList(); } });
+  const list = h("div", { className: "orders" });
+  const drawList = () => {
+    const shown = orders.filter(o => (filter === "todos" || o.s === filter) && (!q || `${o.id} ${o.n}`.toLowerCase().includes(q)));
+    list.replaceChildren(
+      ...(shown.length ? [] : [h("p", { className: "empty", textContent: orders.length ? "No hay pedidos con ese filtro." : "Todavía no hay pedidos." })]),
       ...shown.map(o => {
         const item = h("div", { className: "item fold" }), tag = pill(o.s);
         const head = h("button", { type: "button", className: "summary order-head" },
@@ -330,6 +373,16 @@ async function ordersView(box) {
         item.append(h("div", { className: "item-head" }, head));
         return item;
       }));
+  };
+  const draw = () => {
+    box.replaceChildren(
+      h("div", { className: "filters" }, ...["todos", ...Object.keys(STATUS)].map(k =>
+        h("button", { type: "button", className: "chip", ariaPressed: String(k === filter), onclick: () => { filter = k; draw(); },
+          textContent: `${k === "todos" ? "Todos" : STATUS[k]} (${orders.filter(o => k === "todos" || o.s === k).length})` })),
+        h("button", { type: "button", className: "ghost", textContent: "Actualizar", onclick: () => ordersView(box) }),
+        h("button", { type: "button", className: "ghost", textContent: "Descargar Excel (CSV)", onclick: csv })),
+      search, list);
+    drawList();
   };
   draw();
 }
@@ -379,13 +432,16 @@ async function shopStatus(card) {
 }
 
 function render() {
-  $("#tabs").replaceChildren(...TABS.map(t => h("button", { type: "button", role: "tab", textContent: t.title, ariaSelected: String(t.key === tab),
-    onclick: () => { tab = t.key; render(); scrollTo(0, 0); } })));
+  const tabBtn = t => h("button", { type: "button", role: "tab", textContent: t.title, ariaSelected: String(t.key === tab),
+    onclick: () => { tab = t.key; render(); scrollTo(0, 0); } });
+  $("#tabs").replaceChildren(tabBtn(TABS[0]), ...Object.entries(GROUPS).flatMap(([g, name]) =>
+    [h("span", { className: "tabs-group", textContent: name }), ...TABS.filter(t => t.group === g).map(tabBtn)]));
   const t = TABS.find(t => t.key === tab);
   const headEl = () => h("div", { className: "tab-head" },
     h("h2", { textContent: t.title }),
     t.href && h("a", { className: "ghost view", href: "/" + t.href, target: "_blank", rel: "noopener", textContent: "Ver en el sitio ↗" }),
     t.desc && h("p", { className: "lead", textContent: t.desc }));
+  if (t.dash) { const box = h("div", { className: "dash" }); $("#editor").replaceChildren(headEl(), box); return dashboard(box); }
   if (t.live) { // pestañas que no editan content.js
     const box = h("div", { className: "orders" });
     $("#editor").replaceChildren(headEl(), box);
@@ -444,6 +500,7 @@ $("#logout").onclick = () => {
   dirty = false; sessionStorage.removeItem("adminPw"); location.reload();
 };
 
+addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); if (!$("#save").disabled) $("#save").click(); } });
 addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
 
 // Si ya entraste en esta pestaña, no vuelve a pedir la contraseña.
