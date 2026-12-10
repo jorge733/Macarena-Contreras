@@ -16,5 +16,8 @@
     "GITHUB_REPO": "jorge733/Macarena-Contreras",
     "GITHUB_BRANCH": "main"
   },
+  // Almacén de los pedidos de la tienda. Sin "id", Cloudflare crea el KV solo en el primer deploy
+  // (si tu versión de wrangler no lo hace, crea uno en Storage & Databases → KV y pega aquí su "id").
+  "kv_namespaces": [{ "binding": "ORDERS" }],
   "observability": { "enabled": true }
 }

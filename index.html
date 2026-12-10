@@ -46,6 +46,10 @@
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#contacto">Contacto</a>
   </nav>
+  <a class="cart-btn" id="cartBtn" href="#carrito" aria-label="Carrito" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <span id="cartCount" hidden></span>
+  </a>
   <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </header>
 
@@ -117,6 +121,23 @@
   <div id="workView"></div>
 </section>
 
+<!-- TIENDA: carrito, compra, pedido y términos (solo con la tienda activa, ver tienda.js) -->
+<section id="carrito" class="page" data-title="Carrito">
+  <div class="block-head"><p class="eyebrow">Tu compra</p><h1>Carrito</h1></div>
+  <div id="cartView"></div>
+</section>
+<section id="compra" class="page" data-title="Finalizar compra">
+  <div class="block-head"><p class="eyebrow">Último paso</p><h1>Finalizar compra</h1></div>
+  <div id="checkoutView"></div>
+</section>
+<section id="pedido" class="page" data-title="Tu pedido">
+  <div id="orderView"></div>
+</section>
+<section id="terminos" class="page" data-title="Términos de venta">
+  <div class="block-head"><h1>Términos de venta</h1></div>
+  <div class="prose terms-text" id="termsText"></div>
+</section>
+
 <!-- TELAS -->
 <section id="telas" class="page">
   <div class="block-head">
@@ -185,6 +206,7 @@
 </a>
 
 <script src="content.js"></script>
+<script src="tienda.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

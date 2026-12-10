@@ -115,3 +115,29 @@ button.summary:hover strong{color:var(--rose-dark)}
 
 .check{display:flex;align-items:center;gap:.6rem;font-weight:600;align-self:end;padding:.3rem 0;cursor:pointer}
 .check input{width:1.15rem;height:1.15rem;accent-color:var(--rose);cursor:pointer}
+
+/* Tienda y pedidos */
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.1rem .8rem}
+.checks .check{font-weight:400;font-size:.93rem;align-self:start}
+.checklist{list-style:none;display:grid;gap:.4rem;font-size:.95rem}
+.checklist .ok strong{color:var(--sage-dark)}.checklist .bad strong{color:var(--error)}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.filters .ghost{margin-left:auto}
+.chip{font-size:.88rem;font-weight:600;padding:.4rem .9rem;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.chip[aria-pressed=true]{background:var(--blush);color:var(--rose-dark);box-shadow:none}
+.orders{display:grid;gap:.8rem}
+.order-head{padding:.4rem .6rem}
+.pill{flex:0 0 auto;font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:#fbeccd;color:#7a5a12}
+.pill.pagado{background:var(--sage);color:var(--sage-dark)}
+.pill.enviado{background:#d9e6f2;color:#2d5373}
+.pill.cancelado{background:#eadfda;color:var(--muted)}
+.order-head .chev{margin-left:.6rem}
+.order-body{padding:0 1.1rem 1.1rem;border-top:1px solid var(--line);padding-top:1.1rem;display:grid;gap:1rem}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:.3rem 1rem;font-size:.93rem}
+.kv dt{color:var(--muted)}.kv dd{font-weight:600;overflow-wrap:anywhere;white-space:pre-line}
+.lines{width:100%;border-collapse:collapse;font-size:.93rem}
+.lines td{padding:.4rem 0;border-bottom:1px solid var(--line)}.lines td:last-child{text-align:right;white-space:nowrap}
+.lines .total td{font-weight:700;border-bottom:0}
+.order-actions{display:grid;grid-template-columns:200px 1fr;gap:.8rem;align-items:end}
+.order-actions .btn,.order-actions .status{grid-column:1/-1;justify-self:start}
+@media (max-width:560px){.order-actions{grid-template-columns:1fr}.kv{grid-template-columns:90px 1fr}}
