@@ -11,7 +11,7 @@ window.CONTENT = {
     "eyebrow": "Hecho a mano en Chile",
     "title": "una pajarita",
     "titleEm": "con muchas ideas",
-    "lead": "¡Bienvenidos a Pajarita! ♡\nUn espacio donde la creatividad se transforma en tela. Encuentra fundas, estuches, bolsos y piezas textiles hechas con dedicación, disponibles en stock limitado y también a pedido. Envios a todo Chile y extranjero.\n\n**Tambien puedes hacer compra directa con tarjetas en www.pajaritatienda.cl**",
+    "lead": "¡Bienvenidos a Pajarita! ♡\nUn espacio donde la creatividad se transforma en tela. Encuentra fundas, estuches, bolsos y piezas textiles hechas con dedicación, disponibles en stock limitado y también a pedido. Envios a todo Chile y extranjero.",
     "button": "Ver mis trabajos",
     "image": "img/subida-mwzlz4tn-ca16.webp"
   },
