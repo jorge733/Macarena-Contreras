@@ -44,11 +44,7 @@ const TABS = [
     desc: "Carrito y pagos: activa la tienda, elige cómo se paga y define los envíos.", fields: [
     { k: "enabled", label: "Tienda activa (carrito y pagos en la página)", type: "check", hint: "Mientras esté apagada, la página funciona como hasta ahora (botón «Lo quiero» por WhatsApp). Enciéndela cuando la configuración de abajo esté lista." },
     { k: "flow", label: "Aceptar pago con tarjeta (Flow)", type: "check" },
-    { k: "transfer", label: "Aceptar transferencia directa", type: "check" },
     { k: "notifyEmail", label: "Correo donde llegan los avisos de pedidos", hint: "Si lo dejas vacío, se usa el correo de «Datos de contacto»." },
-    { k: "bank", type: "group", label: "Datos para transferencia", hint: "Se muestran al terminar la compra y en el correo. Sin número de cuenta no se ofrece la transferencia.", fields: [
-      { k: "name", label: "Nombre del titular" }, { k: "rut", label: "RUT" }, { k: "bank", label: "Banco" },
-      { k: "type", label: "Tipo de cuenta" }, { k: "number", label: "N.º de cuenta" }, { k: "email", label: "Correo del titular" }] },
     { k: "shipping", label: "Métodos de envío", type: "list", noun: "método de envío", name: m => m.name, fold: true,
       meta: m => [m.price == null ? "Por pagar al recibir" : m.price === 0 ? "Gratis" : money(m.price), m.regions?.length ? `Solo ${m.regions.length} ${m.regions.length === 1 ? "región" : "regiones"}` : "Todo Chile"].join(" · "),
       hint: "La persona elige uno al comprar y el costo se suma al total.",
@@ -307,7 +303,6 @@ async function dashboard(box) {
     h("span", { textContent: text }), !ok && key ? h("button", { type: "button", className: "ghost", textContent: "Ir →", onclick: () => go(key) }) : null));
   const t = content.tienda || {};
   addTodo(items.length > 0 && noPrice === 0, noPrice ? `${noPrice} de ${items.length} trabajos aún no tienen precio` : "Todos los trabajos tienen precio", "trabajos");
-  addTodo(!!(t.bank?.number) || !t.transfer, "Datos de transferencia cargados", "tienda");
   addTodo(!!(t.notifyEmail || content.general?.email), "Correo para avisos de pedidos", "tienda");
   addTodo(!!t.terms, "Términos y condiciones de venta escritos", "tienda");
   addTodo(!!t.enabled, t.enabled ? "Tienda activa: la gente ya puede comprar" : "Tienda apagada: actívala cuando todo esté listo", "tienda");
@@ -359,7 +354,7 @@ async function ordersView(box) {
         const item = h("div", { className: "item fold" }), tag = pill(o.s);
         const head = h("button", { type: "button", className: "summary order-head" },
           h("span", { className: "names" }, h("strong", { textContent: `#${o.id} · ${o.n}` }),
-            h("span", { className: "meta", textContent: `${when(o.c)} · ${money(o.t)} · ${o.p === "flow" ? "Flow" : "Transferencia"}` })),
+            h("span", { className: "meta", textContent: `${when(o.c)} · ${money(o.t)} · Flow` })),
           tag, h("span", { className: "chev", ariaHidden: "true" }));
         let body = null;
         head.onclick = async () => {
@@ -398,7 +393,7 @@ function orderDetail(box, o, row, redraw) {
     try {
       const r = (await api("orderStatus", { id: o.id, status: status.value, tracking: tracking.value })).order;
       row.s = r.status; o.tracking = r.tracking; o.status = r.status;
-      msg.textContent = r.status === "enviado" || (r.status === "pagado" && o.payment === "transfer") ? "Guardado. Se le avisó por correo." : "Guardado."; msg.className = "status ok";
+      msg.textContent = r.status === "enviado" ? "Guardado. Se le avisó por correo." : "Guardado."; msg.className = "status ok";
       redraw();
     } catch (e) { msg.textContent = e.message; msg.className = "status bad"; }
     save.disabled = false;
@@ -408,14 +403,14 @@ function orderDetail(box, o, row, redraw) {
       ...kv("Nombre", c.name), ...kv("RUT", c.rut), ...kv("Correo", c.email), ...kv("Teléfono", c.phone),
       ...kv("Dirección", `${c.address}, ${c.city}`), ...kv("Región", Shop.REGIONS.find(r => r[0] === c.region)?.[1]),
       ...kv("Nota", c.note), ...kv("Envío", `${o.shipping.name}${o.shipping.pickup ? " (retiro)" : o.shipping.onDelivery ? " — por pagar al recibir" : ` — ${money(o.shipping.price)}`}`),
-      ...kv("Pago", o.payment === "flow" ? "Flow (tarjeta)" : "Transferencia"),
+      ...kv("Pago", "Flow (tarjeta)"),
       ...kv("Pagado el", when(o.paidAt))),
     h("table", { className: "lines" },
       ...o.items.map(i => h("tr", {}, h("td", { textContent: `${i.name}${i.fabric ? ` · tela: ${i.fabric}` : ""} × ${i.qty}` }), h("td", { textContent: money(i.price * i.qty) }))),
       h("tr", { className: "total" }, h("td", { textContent: "Total (sin envío por pagar)" }), h("td", { textContent: money(o.total) }))),
     h("div", { className: "order-actions" },
       h("label", {}, "Estado", status), h("label", {}, "Seguimiento", tracking), save, msg),
-    h("p", { className: "hint", textContent: "Transferencia: cuando veas el pago en tu banco, márcalo como «Pagado». Al marcarlo «Enviado» se le avisa por correo con el seguimiento." }));
+    h("p", { className: "hint", textContent: "El pago con Flow marca el pedido como «Pagado» solo. Al marcarlo «Enviado» se le avisa por correo con el seguimiento." }));
 }
 
 // ¿Qué falta configurar en Cloudflare? Solo dice sí/no, nunca muestra claves.

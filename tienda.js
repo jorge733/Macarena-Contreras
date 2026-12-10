@@ -130,7 +130,6 @@ window.Shop = (() => {
     if (!ls.length) { location.hash = "#carrito"; return; }
     const t = T(), pays = [];
     if (t.flow) pays.push(["flow", "Tarjeta de débito o crédito (Flow)", "Te llevamos a Flow para pagar de forma segura."]);
-    if (t.transfer && t.bank?.number) pays.push(["transfer", "Transferencia bancaria", "Al terminar te mostramos los datos. Preparamos tu pedido cuando recibimos el pago."]);
     const input = f => `<label class="fld"><span>${esc(f.label)}${f.opt ? ` <span class="muted">(opcional)</span>` : ""}</span>
       <input name="${f.k}" type="${f.type || "text"}" autocomplete="${f.auto}"${f.ph ? ` placeholder="${esc(f.ph)}"` : ""}${f.req ? " required" : ""}${f.k === "rut" ? ' inputmode="text" maxlength="12"' : ""}>
       <span class="err" role="alert"></span></label>`;
@@ -255,17 +254,13 @@ window.Shop = (() => {
       view.innerHTML = `<div class="center"><p class="muted">${esc(e.message)}</p><p><a class="btn" href="#trabajos">Ver mis trabajos</a></p></div>`;
       return;
     }
-    if (o.status === "pagado" || o.status === "enviado" || o.payment === "transfer") write([]);
+    if (o.status === "pagado" || o.status === "enviado") write([]);
     const waText = `Hola Maca! Te escribo por mi pedido #${o.id}.`;
     const state = {
       pagado: `<div class="note ok"><strong>Pago confirmado ✓</strong><p>Estamos preparando tu pedido. Te avisamos por correo cuando salga.</p></div>`,
       enviado: `<div class="note ok"><strong>Tu pedido ya fue despachado</strong>${o.tracking ? `<p>Seguimiento: ${esc(o.tracking)}</p>` : ""}</div>`,
       cancelado: `<div class="note bad"><strong>Este pedido fue cancelado</strong><p>Si crees que es un error, escríbeme por WhatsApp.</p></div>`,
-    }[o.status] || (o.payment === "transfer" ? `<div class="note">
-        <strong>Falta tu transferencia</strong>
-        <p>Transfiere <b>${money(o.total)}</b> con estos datos y envíame el comprobante por WhatsApp o respondiendo el correo que te mandamos.</p>
-        <dl class="bank">${[["Nombre", o.bank?.name], ["RUT", o.bank?.rut], ["Banco", o.bank?.bank], ["Tipo de cuenta", o.bank?.type], ["N.º de cuenta", o.bank?.number], ["Correo", o.bank?.email]].filter(r => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-      </div>` : o.flowFailed ? `<div class="note bad"><strong>El pago no se completó</strong><p>No se hizo ningún cobro. Puedes volver al carrito e intentarlo de nuevo, o escribirme por WhatsApp.</p></div>`
+    }[o.status] || (o.flowFailed ? `<div class="note bad"><strong>El pago no se completó</strong><p>No se hizo ningún cobro. Puedes volver al carrito e intentarlo de nuevo, o escribirme por WhatsApp.</p></div>`
         : `<div class="note"><strong>Estamos esperando la confirmación del pago…</strong><p>Puede tardar unos segundos. Esta página se actualiza sola.</p></div>`);
     view.innerHTML = `<div class="order">
       <p class="eyebrow">Pedido #${esc(o.id)}</p>

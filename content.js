@@ -227,7 +227,7 @@ window.CONTENT = {
       },
       {
         "title": "Paga",
-        "text": "Por transferencia o con mi link de pago (Webpay), con débito o crédito."
+        "text": "Con tarjeta de débito o crédito, de forma segura con Flow."
       },
       {
         "title": "Recibe",
@@ -245,7 +245,7 @@ window.CONTENT = {
       },
       {
         "title": "Pago",
-        "text": "**Transferencia** o **link de pago** Webpay (débito o crédito)."
+        "text": "**Tarjeta de débito o crédito**, pago seguro con Flow."
       }
     ],
     "faq": [
@@ -286,16 +286,7 @@ window.CONTENT = {
   "tienda": {
     "enabled": true,
     "flow": true,
-    "transfer": true,
     "notifyEmail": "",
-    "bank": {
-      "name": "",
-      "rut": "",
-      "bank": "",
-      "type": "Cuenta Corriente",
-      "number": "",
-      "email": ""
-    },
     "shipping": [
       {
         "id": "retiro",

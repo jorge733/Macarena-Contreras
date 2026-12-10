@@ -278,8 +278,6 @@ main{min-height:70vh}
 .note{text-align:left;background:var(--white);border-radius:var(--radius);padding:1.2rem 1.4rem;border-left:4px solid var(--rose);display:grid;gap:.4rem}
 .note.ok{border-color:#6f8a52}.note.bad{border-color:#a33a2a}
 .note p{color:var(--muted)}
-.bank{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;margin-top:.4rem;background:var(--paper);padding:.9rem 1rem;border-radius:10px}
-.bank dt{color:var(--muted)}.bank dd{font-weight:700;overflow-wrap:anywhere}
 .terms-text{max-width:720px;margin:0 auto}
 
 /* Animaciones */

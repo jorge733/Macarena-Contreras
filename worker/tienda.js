@@ -1,4 +1,4 @@
-// Tienda: pedidos, pago con Flow, transferencia y avisos por correo.
+// Tienda: pedidos, pago con Flow y avisos por correo.
 //
 // Lo que el cliente manda (carrito, tela, envío) nunca se toma como verdad: los precios, las telas y los
 // envíos se vuelven a leer de content.js (el que está publicado) y el total lo calcula este código.
@@ -99,15 +99,11 @@ function table(o) {
     <tr><td style="padding:8px 0;font-weight:bold">Total a pagar ahora</td><td style="padding:8px 0;text-align:right;font-weight:bold">${clp(o.total)}</td></tr></table>`;
 }
 const shell = (title, body) => `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#2e2624"><h2 style="color:#a8574f;margin:0 0 12px">${esc(title)}</h2>${body}<p style="color:#75685f;font-size:13px;margin-top:24px">Pajarita · Hecho a mano en Chile</p></div>`;
-const bankHtml = b => `<div style="background:#faf5ef;border-radius:10px;padding:12px 16px;margin:12px 0;font-size:15px">
-  <b>Datos para transferir</b><br>${[["Nombre", b.name], ["RUT", b.rut], ["Banco", b.bank], ["Tipo de cuenta", b.type], ["N.º de cuenta", b.number], ["Correo", b.email]].filter(r => r[1]).map(r => `${r[0]}: ${esc(r[1])}`).join("<br>")}</div>`;
 const customerBlock = o => `<p style="font-size:14px;color:#75685f"><b>Datos de compra</b><br>${esc(o.customer.name)} · ${esc(o.customer.rut)}<br>${esc(o.customer.email)}${o.customer.phone ? ` · ${esc(o.customer.phone)}` : ""}<br>${esc(o.customer.address)}, ${esc(o.customer.city)}${o.customer.note ? `<br>Nota: ${esc(o.customer.note)}` : ""}</p>`;
 
 const notifyTo = c => c.tienda?.notifyEmail || c.general?.email || "";
 const mailAdmin = (env, c, o, subject) => mail(env, { to: notifyTo(c), subject, replyTo: o.customer.email,
-  html: shell(subject, `<p>Pedido <b>#${o.id}</b> · ${o.payment === "flow" ? "Flow" : "Transferencia"}</p>${table(o)}${customerBlock(o)}`) });
-const mailCreated = (env, c, o) => mail(env, { to: o.customer.email, subject: `Recibimos tu pedido #${o.id}`, replyTo: notifyTo(c),
-  html: shell(`¡Gracias, ${o.customer.name.split(" ")[0]}!`, `<p>Recibimos tu pedido <b>#${o.id}</b>. Lo empezamos a preparar apenas recibamos tu transferencia.</p>${table(o)}${bankHtml(c.tienda.bank || {})}<p>Cuando transfieras, envíanos el comprobante por WhatsApp o respondiendo este correo.</p>`) });
+  html: shell(subject, `<p>Pedido <b>#${o.id}</b> · Flow</p>${table(o)}${customerBlock(o)}`) });
 const mailPaid = (env, c, o) => mail(env, { to: o.customer.email, subject: `Pago confirmado · pedido #${o.id}`, replyTo: notifyTo(c),
   html: shell(`¡Pago confirmado, ${o.customer.name.split(" ")[0]}!`, `<p>Ya tenemos tu pago del pedido <b>#${o.id}</b>. Estamos preparando tu pedido${c.general?.production ? ` (los trabajos a pedido demoran ${esc(c.general.production)})` : ""}.</p>${table(o)}`) });
 const mailShipped = (env, c, o) => mail(env, { to: o.customer.email, subject: `Tu pedido #${o.id} va en camino`, replyTo: notifyTo(c),
@@ -167,10 +163,9 @@ export async function checkout(request, env, later) {
   const content = await loadContent(env, request.url), t = content.tienda || {};
   if (!t.enabled) throw fail(403, "La tienda no está activa en este momento.");
 
-  const payment = b.payment;
-  if (payment === "flow") { if (!t.flow) throw fail(400, "Ese medio de pago no está disponible."); if (!flowReady(env)) throw fail(500, "El pago con Flow aún no está configurado. Elige transferencia o escríbenos por WhatsApp."); }
-  else if (payment === "transfer") { if (!t.transfer || !t.bank?.number) throw fail(400, "Ese medio de pago no está disponible."); }
-  else throw fail(400, "Elige cómo quieres pagar.");
+  if (!t.flow) throw fail(400, "Ese medio de pago no está disponible.");
+  if (!flowReady(env)) throw fail(500, "El pago con Flow aún no está configurado. Escríbenos por WhatsApp.");
+  const payment = "flow";
 
   const customer = buildCustomer(b.customer || {});
   const items = buildItems(content, b.items);
@@ -179,23 +174,19 @@ export async function checkout(request, env, later) {
   const order = { id: newId(), createdAt: new Date().toISOString(), status: "pendiente", payment, customer, items, shipping, subtotal, total: subtotal + shipping.price, tracking: "" };
   await saveOrder(env, order);
 
-  if (payment === "flow") {
-    const origin = new URL(request.url).origin;
-    try {
-      const f = await flow(env, "/payment/create", {
-        commerceOrder: order.id, subject: `Pedido Pajarita #${order.id}`, currency: "CLP", amount: order.total, email: customer.email,
-        urlConfirmation: `${origin}/api/flow/confirm`, urlReturn: `${origin}/api/flow/return`,
-      });
-      order.flow = { token: f.token, flowOrder: f.flowOrder };
-      await saveOrder(env, order);
-      return { id: order.id, redirect: `${f.url}?token=${f.token}` };
-    } catch (e) {
-      await store(env).delete(KEY(order.id)); // no queda un pedido fantasma si Flow no respondió
-      throw e;
-    }
+  const origin = new URL(request.url).origin;
+  try {
+    const f = await flow(env, "/payment/create", {
+      commerceOrder: order.id, subject: `Pedido Pajarita #${order.id}`, currency: "CLP", amount: order.total, email: customer.email,
+      urlConfirmation: `${origin}/api/flow/confirm`, urlReturn: `${origin}/api/flow/return`,
+    });
+    order.flow = { token: f.token, flowOrder: f.flowOrder };
+    await saveOrder(env, order);
+    return { id: order.id, redirect: `${f.url}?token=${f.token}` };
+  } catch (e) {
+    await store(env).delete(KEY(order.id)); // no queda un pedido fantasma si Flow no respondió
+    throw e;
   }
-  later(Promise.all([mailCreated(env, content, order), mailAdmin(env, content, order, `Nuevo pedido #${order.id} (pendiente de pago)`)]));
-  return { id: order.id };
 }
 
 // Flow avisa el pago (confirmación, de servidor a servidor) y también devuelve a la persona (return). Ambos pasan por aquí.
@@ -235,10 +226,9 @@ export async function publicOrder(request, env) {
   const id = new URL(request.url).searchParams.get("id") || "";
   const o = await readOrder(env, id);
   if (!o) throw fail(404, "No encontramos ese pedido.");
-  const bank = o.payment === "transfer" && o.status === "pendiente" ? (await loadContent(env, request.url)).tienda?.bank : undefined;
   return {
     id: o.id, status: o.status, payment: o.payment, createdAt: o.createdAt, name: o.customer.name.split(" ")[0],
-    items: o.items, shipping: o.shipping, subtotal: o.subtotal, total: o.total, flowFailed: !!o.flowFailed, tracking: o.tracking || "", bank,
+    items: o.items, shipping: o.shipping, subtotal: o.subtotal, total: o.total, flowFailed: !!o.flowFailed, tracking: o.tracking || "",
   };
 }
 
