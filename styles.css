@@ -305,3 +305,6 @@ main{min-height:70vh}
 .nav.open #menu{animation:drop .25s ease-out}
 .wa-float{animation:pop .5s 1.2s cubic-bezier(.3,1.6,.5,1) backwards}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.aviso{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;line-height:1.5;padding:.7rem var(--gutter)}
+.aviso strong{font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-right:.3rem}
