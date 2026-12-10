@@ -309,3 +309,7 @@ main{min-height:70vh}
 
 .aviso{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;line-height:1.5;padding:.7rem var(--gutter)}
 .aviso strong{font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-right:.3rem}
+@media (max-width:600px){
+  .aviso{font-size:.68rem;line-height:1.35;padding:.4rem var(--gutter)}
+  .aviso strong{display:block;letter-spacing:.06em;margin:0}
+}
