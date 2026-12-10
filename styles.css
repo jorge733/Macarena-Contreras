@@ -205,7 +205,7 @@ main{min-height:70vh}
 
 /* Pie y WhatsApp flotante */
 .footer{text-align:center;padding:3.5rem var(--gutter) 6rem;background:var(--ink);color:#fff;display:grid;gap:.5rem;justify-items:center}
-.footer img{height:44px;width:auto;margin-bottom:.4rem;filter:brightness(0) invert(1)}
+.footer img:not(.deco){height:44px;width:auto;margin-bottom:.4rem;filter:brightness(0) invert(1)}
 .footer .muted{color:rgba(255,255,255,.6)}
 .footer a{color:rgba(255,255,255,.7)}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .2s}
@@ -279,6 +279,18 @@ main{min-height:70vh}
 .note.ok{border-color:#6f8a52}.note.bad{border-color:#a33a2a}
 .note p{color:var(--muted)}
 .terms-text{max-width:720px;margin:0 auto}
+
+/* Ilustraciones en acuarela (decoración) */
+.deco{pointer-events:none;user-select:none;height:auto}
+.hero,.block.soft,.contact,.footer{position:relative}
+.deco-hero{position:absolute;right:calc(var(--gutter) - 10px);bottom:-18px;width:clamp(90px,11vw,150px);transform:rotate(-8deg);animation:float 6s ease-in-out infinite}
+.deco-steps{position:absolute;right:var(--gutter);top:.3rem;width:clamp(150px,15vw,210px)}
+.contact .deco-contact{position:absolute;left:calc(100% + 2rem);top:3rem;width:min(420px,30vw)}
+.footer .deco-footer{position:absolute;left:50%;top:0;width:84px;transform:translate(-50%,-70%) rotate(8deg)}
+.deco-soon{width:110px;height:auto;margin-bottom:.4rem}
+@keyframes float{50%{transform:translateY(-8px) rotate(-5deg)}}
+@media (max-width:900px){.deco-steps,.contact .deco-contact{display:none}}
+@media (max-width:760px){.deco-hero{bottom:auto;top:calc(100vw*.85 - 60px);right:calc(var(--gutter) + 6px);width:84px}}
 
 /* Animaciones */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}

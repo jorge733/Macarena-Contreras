@@ -85,7 +85,7 @@ function renderWorks(filter) {
     <a class="chip${g.items && !g.items.length ? " soon" : ""}" href="#trabajos${g.id ? "/" + encodeURIComponent(g.id) : ""}"${g.id === filter ? ' aria-current="true"' : ""}>${esc(g.name)}</a>`).join("") : "";
   const sec = groups.find(g => g.id === filter);
   $("#works").innerHTML = shown.length ? shown.map(card).join("")
-    : sec ? `<div class="soon-box"><h2>${esc(sec.name)}</h2><p class="muted">Esta sección está en preparación: pronto subiré trabajos aquí.</p>
+    : sec ? `<div class="soon-box"><img class="deco-soon" src="img/deco/pajaro-rosa.webp" alt="" aria-hidden="true"><h2>${esc(sec.name)}</h2><p class="muted">Esta sección está en preparación: pronto subiré trabajos aquí.</p>
         <p class="muted">¿Buscas algo así? Cuéntame y lo hago a tu pedido.</p><a class="btn wa-soon">Escríbeme por WhatsApp</a></div>`
     : `<p class="muted">Pronto subiré trabajos aquí.</p>`;
   const soon = $(".wa-soon"); if (soon) setWa(soon, `Hola Maca! Vi la sección «${sec.name}» en tu página. ¿Me puedes hacer algo así?`);
