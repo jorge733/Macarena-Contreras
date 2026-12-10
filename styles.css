@@ -40,7 +40,8 @@ em{font-style:italic;color:var(--rose)}
 .btns.center{justify-content:flex-start}
 
 /* Encabezado */
-.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1rem;padding:.9rem var(--gutter);background:rgba(255,255,255,.9);backdrop-filter:blur(12px);transition:box-shadow .2s}
+.top{position:sticky;top:0;z-index:20}
+.nav{position:relative;display:flex;align-items:center;gap:1rem;padding:.9rem var(--gutter);background:rgba(255,255,255,.9);backdrop-filter:blur(12px);transition:box-shadow .2s}
 .nav.scrolled{box-shadow:0 1px 0 var(--line)}
 .logo img{width:auto;height:40px}
 #menu{display:flex;gap:.3rem;margin-left:auto}
