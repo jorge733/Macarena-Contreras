@@ -62,22 +62,33 @@ const card = (w, i) => `
     </div>
   </a>`;
 
-// Colecciones en el inicio: la foto del primer trabajo de cada una. Las colecciones vacías no aparecen.
-const groups = cats.map(c => ({ ...c, items: items.filter(w => catOf(w) === c.id) })).filter(g => g.items.length);
-$("#collections").innerHTML = groups.map(g => `
+// Colecciones en el inicio: la foto del primer trabajo de cada una. Las que aún no tienen trabajos se ven igual, como «Próximamente».
+const groups = cats.map(c => ({ ...c, items: items.filter(w => catOf(w) === c.id) }));
+$("#collections").innerHTML = groups.map(g => g.items.length ? `
   <a class="collection" href="#trabajos/${encodeURIComponent(g.id)}">
     <div class="card-img">${coverOf(g.items[0]) ? `<img loading="lazy" src="${esc(coverOf(g.items[0]))}" alt="">` : ""}</div>
     <h3>${esc(g.name)}</h3>
     <p class="muted">${esc(g.desc)}</p>
     <span class="link">Ver ${g.items.length} ${g.items.length === 1 ? "trabajo" : "trabajos"} →</span>
+  </a>` : `
+  <a class="collection soon" href="#trabajos/${encodeURIComponent(g.id)}">
+    <div class="card-img"><span>Próximamente</span></div>
+    <h3>${esc(g.name)}</h3>
+    <p class="muted">${esc(g.desc)}</p>
+    <span class="link">Ver sección →</span>
   </a>`).join("");
 
 // Filtro por colección: vive en la URL (#trabajos/lectores) para que se pueda compartir.
 function renderWorks(filter) {
   const shown = filter ? items.filter(w => catOf(w) === filter) : items;
   $("#chips").innerHTML = groups.length > 1 ? [{ id: "", name: "Todos" }, ...groups].map(g => `
-    <a class="chip" href="#trabajos${g.id ? "/" + encodeURIComponent(g.id) : ""}"${g.id === filter ? ' aria-current="true"' : ""}>${esc(g.name)}</a>`).join("") : "";
-  $("#works").innerHTML = shown.length ? shown.map(card).join("") : `<p class="muted">Pronto subiré trabajos aquí.</p>`;
+    <a class="chip${g.items && !g.items.length ? " soon" : ""}" href="#trabajos${g.id ? "/" + encodeURIComponent(g.id) : ""}"${g.id === filter ? ' aria-current="true"' : ""}>${esc(g.name)}</a>`).join("") : "";
+  const sec = groups.find(g => g.id === filter);
+  $("#works").innerHTML = shown.length ? shown.map(card).join("")
+    : sec ? `<div class="soon-box"><h2>${esc(sec.name)}</h2><p class="muted">Esta sección está en preparación: pronto subiré trabajos aquí.</p>
+        <p class="muted">¿Buscas algo así? Cuéntame y lo hago a tu pedido.</p><a class="btn wa-soon">Escríbeme por WhatsApp</a></div>`
+    : `<p class="muted">Pronto subiré trabajos aquí.</p>`;
+  const soon = $(".wa-soon"); if (soon) setWa(soon, `Hola Maca! Vi la sección «${sec.name}» en tu página. ¿Me puedes hacer algo así?`);
 }
 
 // ---------- Ficha de un trabajo ----------

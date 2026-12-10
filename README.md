@@ -11,7 +11,7 @@ Todos los textos, trabajos, telas, fotos y datos de contacto están en `content.
 Se muestra una a la vez según el `#` de la dirección:
 
 - `#inicio`: bienvenida, colecciones, bloque de upcycling (foto + texto, lleva a `#upcycling`) y pasos para comprar.
-- `#trabajos` (y `#trabajos/<colección>` para filtrar): catálogo.
+- `#trabajos` (y `#trabajos/<colección>` para filtrar): catálogo, dividido en las colecciones del panel (Para lectores, Para belleza y accesorios, Para el trabajo, Para el estudio, Para el paseo, Para mamás, Para niños, Para mascotas, Patrones y Para tus hobbies). Las colecciones que aún no tienen trabajos se muestran como «Próximamente».
 - `#trabajo/<id>`: ficha de un trabajo, con selector de tela y botón «Lo quiero».
 - `#upcycling`: piezas únicas hechas con tela de prendas rescatadas (foto, precio y «Lo quiero»; las vendidas quedan en gris).
 - `#telas`, `#como-comprar`, `#sobre-mi`, `#contacto`.

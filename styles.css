@@ -82,6 +82,14 @@ main{min-height:70vh}
 .collection .muted{font-size:.93rem}
 .collection .link{font-size:.9rem;margin-top:.2rem}
 
+/* Secciones que todavía no tienen trabajos */
+.collection.soon .card-img{display:grid;place-items:center;background:linear-gradient(135deg,var(--blush),var(--cream));color:var(--rose);font-family:var(--script);font-size:1.7rem;text-align:center;padding:1rem}
+.collection.soon:hover .card-img{box-shadow:none;transform:none}
+.collection.soon h3,.collection.soon .link{opacity:.85}
+.chip.soon{color:var(--muted)}
+.soon-box{grid-column:1/-1;text-align:center;display:grid;gap:.6rem;justify-items:center;padding:2rem 0}
+.soon-box .btn{margin-top:.8rem}
+
 /* Pasos */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
 .steps li{background:var(--white);border-radius:var(--radius);padding:1.4rem}

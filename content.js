@@ -21,13 +21,53 @@ window.CONTENT = {
     "intro": "Estos son algunos trabajos que he hecho. La mayoría son **a pedido**: eliges el modelo y la tela, y lo hago para ti.",
     "categories": [
       {
-        "id": "cmwzmkia4",
-        "name": "Estuches y organizadores",
+        "id": "cmwzmsrjp",
+        "name": "Para lectores",
         "desc": ""
       },
       {
-        "id": "cmwzmsrjp",
-        "name": "Para Lectores",
+        "id": "belleza",
+        "name": "Para belleza y accesorios",
+        "desc": ""
+      },
+      {
+        "id": "trabajo",
+        "name": "Para el trabajo",
+        "desc": ""
+      },
+      {
+        "id": "estudio",
+        "name": "Para el estudio",
+        "desc": ""
+      },
+      {
+        "id": "paseo",
+        "name": "Para el paseo",
+        "desc": ""
+      },
+      {
+        "id": "mamas",
+        "name": "Para mamás",
+        "desc": ""
+      },
+      {
+        "id": "ninos",
+        "name": "Para niños",
+        "desc": ""
+      },
+      {
+        "id": "mascotas",
+        "name": "Para mascotas",
+        "desc": ""
+      },
+      {
+        "id": "patrones",
+        "name": "Patrones",
+        "desc": ""
+      },
+      {
+        "id": "hobbies",
+        "name": "Para tus hobbies",
         "desc": ""
       }
     ],
@@ -35,7 +75,7 @@ window.CONTENT = {
       {
         "id": "tmwzn7r6o",
         "name": "Maxi Candy",
-        "category": "cmwzmkia4",
+        "category": "belleza",
         "availability": "pedido",
         "price": null,
         "imgs": [

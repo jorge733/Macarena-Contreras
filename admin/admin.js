@@ -30,7 +30,7 @@ const TABS = [
         { k: "desc", label: "Descripción", type: "textarea", hint: MD },
       ] },
     { k: "categories", label: "Colecciones", type: "list", noun: "colección", name: c => c.name, row: true,
-      hint: "Los trabajos se agrupan en estas colecciones, en este orden. Una colección sin trabajos no aparece.",
+      hint: "Los trabajos se agrupan en estas colecciones (son las secciones del inicio), en este orden. Una colección sin trabajos se muestra como «Próximamente».",
       blank: () => ({ id: "c" + Date.now().toString(36), name: "Nueva colección", desc: "" }),
       fields: [{ k: "name", label: "Nombre" }, { k: "desc", label: "Descripción corta" }] },
     ...head,
