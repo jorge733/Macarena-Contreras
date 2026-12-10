@@ -284,7 +284,7 @@ window.CONTENT = {
     "button": "Escribir por WhatsApp"
   },
   "tienda": {
-    "enabled": false,
+    "enabled": true,
     "flow": true,
     "transfer": true,
     "notifyEmail": "",
