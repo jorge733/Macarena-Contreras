@@ -21,7 +21,7 @@ const md = s => String(s ?? "").trim().split(/\n\s*\n/).filter(Boolean).map(b =>
 // wa.me solo acepta dígitos: si en el panel se escribió «+56 9 …», se limpian los espacios y el «+».
 // Mientras no haya número, los botones llevan a Contacto.
 const waNumber = String(C.general.whatsapp || "").replace(/\D/g, "");
-const waLink = (text = "") => waNumber ? `https://wa.me/${waNumber}${text ? `?text=${encodeURIComponent(text)}` : ""}` : "#contacto";
+const waLink = (text = "") => waNumber ? `https://wa.me/${waNumber}${text ? `?text=${encodeURIComponent(text)}` : ""}` : "/contacto";
 const setWa = (a, text) => { a.href = waLink(text); if (waNumber) { a.target = "_blank"; a.rel = "noopener"; } else a.removeAttribute("target"); };
 $$("a.wa").forEach(a => setWa(a, "Hola Maca! Vi tu página y quería hacerte una consulta."));
 
@@ -59,7 +59,7 @@ const badge = w => w.availability === "inmediata"
 const wantText = (w, fabric) => `Hola Maca! Me interesa «${w.name}»${fabric ? ` en la tela «${fabric}»` : ""}, que vi en tu página.`;
 
 const card = (w, i) => `
-  <a class="card" href="#trabajo/${encodeURIComponent(w.id)}">
+  <a class="card" href="/trabajo/${encodeURIComponent(w.id)}">
     <div class="card-img">${coverOf(w) ? `<img ${i > 3 ? 'loading="lazy" ' : ""}src="${esc(coverOf(w))}" alt="${esc(w.name)}">` : ""}</div>
     <div class="card-body">
       <h3>${esc(w.name)}</h3>
@@ -71,13 +71,13 @@ const card = (w, i) => `
 // Colecciones en el inicio: la foto del primer trabajo de cada una. Las que aún no tienen trabajos se ven igual, como «Próximamente».
 const groups = cats.map(c => ({ ...c, items: items.filter(w => catOf(w) === c.id) }));
 $("#collections").innerHTML = groups.map(g => g.items.length ? `
-  <a class="collection" href="#trabajos/${encodeURIComponent(g.id)}">
+  <a class="collection" href="/trabajos/${encodeURIComponent(g.id)}">
     <div class="card-img">${coverOf(g.items[0]) ? `<img loading="lazy" src="${esc(coverOf(g.items[0]))}" alt="">` : ""}</div>
     <h3>${esc(g.name)}</h3>
     <p class="muted">${esc(g.desc)}</p>
     <span class="link">Ver ${g.items.length} ${g.items.length === 1 ? "trabajo" : "trabajos"} →</span>
   </a>` : `
-  <a class="collection soon" href="#trabajos/${encodeURIComponent(g.id)}">
+  <a class="collection soon" href="/trabajos/${encodeURIComponent(g.id)}">
     <div class="card-img"><span>Próximamente</span></div>
     <h3>${esc(g.name)}</h3>
     <p class="muted">${esc(g.desc)}</p>
@@ -88,7 +88,7 @@ $("#collections").innerHTML = groups.map(g => g.items.length ? `
 function renderWorks(filter) {
   const shown = filter ? items.filter(w => catOf(w) === filter) : items;
   $("#chips").innerHTML = groups.length > 1 ? [{ id: "", name: "Todos" }, ...groups].map(g => `
-    <a class="chip${g.items && !g.items.length ? " soon" : ""}" href="#trabajos${g.id ? "/" + encodeURIComponent(g.id) : ""}"${g.id === filter ? ' aria-current="true"' : ""}>${esc(g.name)}</a>`).join("") : "";
+    <a class="chip${g.items && !g.items.length ? " soon" : ""}" href="/trabajos${g.id ? "/" + encodeURIComponent(g.id) : ""}"${g.id === filter ? ' aria-current="true"' : ""}>${esc(g.name)}</a>`).join("") : "";
   const sec = groups.find(g => g.id === filter);
   $("#works").innerHTML = shown.length ? shown.map(card).join("")
     : sec ? `<div class="soon-box"><img class="deco-soon" src="img/deco/pajaro-rosa.webp" alt="" aria-hidden="true"><h2>${esc(sec.name)}</h2><p class="muted">Esta sección está en preparación: pronto subiré trabajos aquí.</p>
@@ -232,12 +232,15 @@ const reveal = root => seen && $$(revealSel, root).filter(el => !("reveal" in el
 const sections = $$("#main > section");
 const baseTitle = document.title;
 function route() {
-  const [id, sub = ""] = location.hash.slice(1).split("/");
+  // Los trabajos y colecciones tienen URL propia (/trabajo/<id>, /trabajos/<colección>) para que Google las indexe;
+  // el resto de las secciones y la tienda siguen con #ancla. Si hay #ancla, manda ella.
+  const pm = location.hash.length < 2 && location.pathname.match(/^\/(trabajos?|telas|upcycling|como-comprar|sobre-mi|contacto)(?:\/([^/]+))?\/?$/);
+  const [id, sub = ""] = pm ? [pm[1], pm[2] || ""] : location.hash.slice(1).split("/");
   const key = decodeURIComponent(sub);
   // Carrito, compra y pedido existen solo con la tienda activa (y los términos, solo si hay texto).
   if (Shop.PAGES.includes(id) && !(Shop.enabled() && (id !== "terminos" || String(C.tienda?.terms || "").trim()))) return history.replaceState(null, "", "#inicio"), route();
   const w = id === "trabajo" && work(key);
-  if (id === "trabajo" && !w) return history.replaceState(null, "", "#trabajos"), route();
+  if (id === "trabajo" && !w) return history.replaceState(null, "", "/trabajos"), route();
   const page = sections.find(s => s.id === id) || sections[0];
   if (w) renderWork(w);
   if (page.id === "trabajos") renderWorks(groups.some(g => g.id === key) ? key : "");
@@ -245,11 +248,11 @@ function route() {
   const menuId = w ? "trabajos" : page.id;
   sections.forEach(s => (s.hidden = s !== page));
   $$("#menu a").forEach(a => {
-    const on = a.hash === "#" + menuId;
+    const on = a.getAttribute("href").replace(/^[#/]/, "") === menuId;
     a.classList.toggle("active", on);
     on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
-  document.title = page === sections[0] ? baseTitle : `${w ? w.name : page.dataset.title || $(`#menu a[href="#${page.id}"]`).textContent} · Pajarita`;
+  document.title = page === sections[0] ? baseTitle : `${w ? w.name : page.dataset.title || $(`#menu a[href$="${page.id}"]`).textContent} · Pajarita`;
   // Cambiar de filtro no salta arriba: la persona sigue viendo los botones.
   if (!(page.id === "trabajos" && document.body.dataset.page === "trabajos")) {
     scrollTo({ top: 0, behavior: "instant" });
@@ -259,5 +262,17 @@ function route() {
   document.body.dataset.page = page.id;
 }
 addEventListener("hashchange", route);
+addEventListener("popstate", route);
+// Los enlaces a las páginas con URL propia (/trabajo…, /trabajos…, /telas, /upcycling, /como-comprar) cambian de vista
+// sin recargar; los #ancla (inicio, tienda…) desde una de esas páginas vuelven a la portada con su ancla.
+document.addEventListener("click", e => {
+  const a = e.target.closest?.("a[href]");
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+  const href = a.getAttribute("href");
+  if (!/^\/(trabajos?|telas|upcycling|como-comprar|sobre-mi|contacto)(\/|$)/.test(href) && !(href.length > 1 && href[0] === "#" && location.pathname !== "/")) return;
+  e.preventDefault();
+  history.pushState(null, "", href[0] === "#" ? "/" + href : href);
+  route();
+});
 Shop.init();
 route();

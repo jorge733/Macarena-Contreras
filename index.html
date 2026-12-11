@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pajarita · Hecho a mano con mucho amor</title>
-<meta name="description" content="Fundas para libros, neceseres, estuches y nombres tejidos hechos a mano en Chile por Maca. Pedidos por WhatsApp y envíos por Blue Express.">
+<title>Pajarita · Fundas para libros, neceseres y estuches hechos a mano en Chile</title>
+<meta name="description" content="Pajarita: fundas para libros y Kindle, neceseres, estuches y nombres decorativos de tela hechos a mano en Chile. Elige tu tela, pedidos por WhatsApp y envíos a todo Chile.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#fbfaf0">
+<base href="/">
 <link rel="canonical" href="https://www.pajarita.cl/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pajarita">
@@ -26,7 +28,10 @@
 <meta name="twitter:image:alt" content="Logo de Pajarita junto a una funda de tela con estampado de Alicia en el País de las Maravillas">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Pajarita","url":"https://www.pajarita.cl/","image":"https://www.pajarita.cl/og-image.jpg?v=2","logo":"https://www.pajarita.cl/logo.png","description":"Fundas para libros, neceseres, estuches y nombres tejidos hechos a mano en Chile.","address":{"@type":"PostalAddress","addressCountry":"CL"},"sameAs":["https://www.instagram.com/esdetela.cl/","https://www.tiktok.com/@esdetela"]}
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://www.pajarita.cl/#website","url":"https://www.pajarita.cl/","name":"Pajarita","inLanguage":"es-CL","publisher":{"@id":"https://www.pajarita.cl/#store"}},
+{"@type":"Store","@id":"https://www.pajarita.cl/#store","name":"Pajarita","url":"https://www.pajarita.cl/","image":"https://www.pajarita.cl/og-image.jpg?v=2","logo":"https://www.pajarita.cl/logo.png","description":"Fundas para libros, neceseres, estuches y nombres decorativos de tela hechos a mano en Chile.","email":"pedidospajarita@gmail.com","telephone":"+56965360181","founder":{"@type":"Person","name":"Macarena Contreras"},"areaServed":"CL","priceRange":"$$","address":{"@type":"PostalAddress","addressCountry":"CL"},"sameAs":["https://www.instagram.com/pajarita.cl/","https://www.tiktok.com/@esdetela"]}
+]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,12 +44,12 @@
   <a href="#inicio" class="logo" aria-label="Pajarita, inicio"><img src="logo.png" alt="Pajarita" width="569" height="150"></a>
   <nav id="menu">
     <a href="#inicio">Inicio</a>
-    <a href="#trabajos">Trabajos</a>
-    <a href="#telas">Telas</a>
-    <a href="#upcycling">Upcycling</a>
-    <a href="#como-comprar">Cómo comprar</a>
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#contacto">Contacto</a>
+    <a href="/trabajos">Trabajos</a>
+    <a href="/telas">Telas</a>
+    <a href="/upcycling">Upcycling</a>
+    <a href="/como-comprar">Cómo comprar</a>
+    <a href="/sobre-mi">Sobre mí</a>
+    <a href="/contacto">Contacto</a>
   </nav>
   <a class="cart-btn" id="cartBtn" href="#carrito" aria-label="Carrito" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -54,6 +59,7 @@
 </header>
 
 <main id="main">
+<noscript><p style="padding:2rem;text-align:center">Pajarita: fundas para libros, neceseres, estuches y nombres decorativos de tela hechos a mano en Chile. Activa JavaScript para ver el catálogo o escríbenos a pedidospajarita@gmail.com.</p></noscript>
 
 <!-- INICIO -->
 <section id="inicio">
@@ -63,7 +69,7 @@
       <h1><span data-t="hero.title"></span><br><em data-t="hero.titleEm"></em></h1>
       <p class="lead" data-t="hero.lead"></p>
       <div class="btns">
-        <a class="btn" href="#trabajos" data-t="hero.button"></a>
+        <a class="btn" href="/trabajos" data-t="hero.button"></a>
         <a class="btn ghost wa" target="_blank" rel="noopener">Escríbeme</a>
       </div>
     </div>
@@ -92,7 +98,7 @@
         <svg class="squiggle" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 8c8-6 14-6 22 0s14 6 22 0 14-6 22 0 14 6 22 0 14-6 22 0 14 6 22 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="144" cy="8" r="2.4" fill="currentColor"/></svg>
         <div class="prose" id="upHomeText"></div>
         <div class="btns">
-          <a class="btn" href="#upcycling" data-t="upcycling.homeButton"></a>
+          <a class="btn" href="/upcycling" data-t="upcycling.homeButton"></a>
           <a class="btn ghost wa-uphome" target="_blank" rel="noopener">Escríbeme</a>
         </div>
       </div>
@@ -106,7 +112,7 @@
       <h2>Cómo comprar</h2>
     </div>
     <ol class="steps" id="homeSteps"></ol>
-    <div class="center"><a class="link" href="#como-comprar">Ver envíos, pagos y preguntas frecuentes →</a></div>
+    <div class="center"><a class="link" href="/como-comprar">Ver envíos, pagos y preguntas frecuentes →</a></div>
   </div>
 </section>
 
@@ -123,7 +129,7 @@
 
 <!-- FICHA DE UN TRABAJO (#trabajo/<id>) -->
 <section id="trabajo" class="page" data-title="Trabajo">
-  <a class="back" href="#trabajos">← Volver a mis trabajos</a>
+  <a class="back" href="/trabajos">← Volver a mis trabajos</a>
   <div id="workView"></div>
 </section>
 
@@ -207,8 +213,8 @@
   <img src="logo.png" alt="Pajarita" width="569" height="150">
   <p class="muted">Hecho a mano en Chile · <span id="year"></span></p>
   <nav class="footer-links" aria-label="Secciones del sitio">
-    <a href="#inicio">Inicio</a><a href="#trabajos">Trabajos</a><a href="#telas">Telas</a><a href="#upcycling">Upcycling</a>
-    <a href="#como-comprar">Cómo comprar</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a><a href="#terminos" id="termsLink" hidden>Términos de venta</a>
+    <a href="#inicio">Inicio</a><a href="/trabajos">Trabajos</a><a href="/telas">Telas</a><a href="/upcycling">Upcycling</a>
+    <a href="/como-comprar">Cómo comprar</a><a href="/sobre-mi">Sobre mí</a><a href="/contacto">Contacto</a><a href="#terminos" id="termsLink" hidden>Términos de venta</a>
   </nav>
   <p class="small legal">Representante legal: Macarena Contreras · <a id="legalMail"></a></p>
   <p class="small">Página desarrollada por <a href="https://benedettowebs.vercel.app/" target="_blank" rel="noopener">BenedettoWebs</a></p>
