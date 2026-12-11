@@ -48,7 +48,7 @@ async function page(request, bindings, build) {
   return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
 }
 
-// Páginas con URL propia que no dependen de un id: telas, upcycling y cómo comprar.
+// Páginas con URL propia que no dependen de un id: telas, upcycling, cómo comprar, sobre mí y contacto.
 const FIXED = {
   telas: C => {
     const names = (C.telas.items || []).filter(f => f.available).map(f => String(f.name).split("|")[0].trim()).filter((n, i, a) => n && a.indexOf(n) === i).slice(0, 6);
@@ -59,13 +59,20 @@ const FIXED = {
   upcycling: C => ({ meta: { title: "Productos upcycling · Piezas únicas hechas con prendas rescatadas · Pajarita", url: `${SITE}/upcycling`,
     desc: "Piezas únicas de upcycling hechas a mano en Chile con prendas rescatadas: diseños irrepetibles que dan una segunda vida a los textiles. Pide por WhatsApp.",
     image: (C.upcycling.items || []).find(u => u.img)?.img && abs(C.upcycling.items.find(u => u.img).img) } }),
+  "sobre-mi": C => ({ meta: { title: "Sobre mí · Maca, la creadora de Pajarita", url: `${SITE}/sobre-mi`,
+    desc: cut(clean(C.sobre.text) || "Conoce a Maca, quien diseña y confecciona a mano todas las piezas de Pajarita en Chile.", 160),
+    image: C.sobre.image && abs(C.sobre.image) },
+    ld: { "@context": "https://schema.org", "@type": "AboutPage", url: `${SITE}/sobre-mi`, name: "Sobre mí", mainEntity: { "@type": "Person", name: "Macarena Contreras", alternateName: "Maca", worksFor: { "@id": `${SITE}/#store` }, image: C.sobre.image && abs(C.sobre.image) } } }),
+  contacto: C => ({ meta: { title: "Contacto · Pedidos y consultas por WhatsApp · Pajarita", url: `${SITE}/contacto`,
+    desc: cut(`${clean(C.contacto.intro)} Pajarita, hecho a mano en Chile.`.trim(), 160) },
+    ld: { "@context": "https://schema.org", "@type": "ContactPage", url: `${SITE}/contacto`, name: "Contacto", mainEntity: { "@id": `${SITE}/#store` } } }),
   "como-comprar": C => ({ meta: { title: "Cómo comprar, envíos, pagos y preguntas frecuentes · Pajarita", url: `${SITE}/como-comprar`,
     desc: "Cómo comprar en Pajarita: pasos, envíos a todo Chile, medios de pago, plazos de producción y respuestas a las preguntas más frecuentes." },
     ld: (C.comprar.faq || []).length ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: C.comprar.faq.filter(f => clean(f.q) && clean(f.a)).map(f => ({ "@type": "Question", name: clean(f.q), acceptedAnswer: { "@type": "Answer", text: clean(f.a) } })) } : undefined }),
 };
 
 export function route(pathname, request, bindings) {
-  const m = pathname.match(/^\/(trabajos?|telas|upcycling|como-comprar)(?:\/([^/]+))?\/?$/);
+  const m = pathname.match(/^\/(trabajos?|telas|upcycling|como-comprar|sobre-mi|contacto)(?:\/([^/]+))?\/?$/);
   if (!m) return null;
   if (m[1] !== "trabajo" && m[1] !== "trabajos") {
     if (m[2]) return Response.redirect(`${SITE}/${m[1]}`, 301);
@@ -104,6 +111,8 @@ export async function sitemap(request, bindings) {
     url(`${SITE}/telas`, "0.6"),
     url(`${SITE}/upcycling`, "0.6"),
     url(`${SITE}/como-comprar`, "0.6"),
+    url(`${SITE}/sobre-mi`, "0.5"),
+    url(`${SITE}/contacto`, "0.5"),
     ...cats.filter(c => items.some(w => catOf(C, w)?.id === c.id)).map(c => url(`${SITE}/trabajos/${encodeURIComponent(c.id)}`, "0.7")),
     ...items.map(w => url(`${SITE}/trabajo/${encodeURIComponent(w.id)}`, "0.8", (w.imgs || []).slice(0, 5))),
   ].join("\n");

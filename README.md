@@ -76,6 +76,6 @@ Para probar en el computador: crea un archivo `.dev.vars` con `ADMIN_PASSWORD=..
 ## SEO y Google Search Console
 
 - Cada trabajo tiene URL propia (`/trabajo/<id>`) y cada colección también (`/trabajos/<id>`); `worker/seo.js` las sirve con título, descripción, canonical y datos de producto (JSON-LD) sacados de `content.js`. No hay que regenerar nada al guardar desde `/admin`.
-- `/sitemap.xml` se genera solo con la portada, el catálogo, las colecciones con trabajos y cada trabajo (con sus fotos), telas, upcycling y cómo comprar.
-- Telas (`/telas`), upcycling (`/upcycling`) y cómo comprar (`/como-comprar`, con datos de preguntas frecuentes) también tienen URL propia. Sobre mí, contacto y la tienda siguen con `#ancla` dentro de la portada; los enlaces antiguos `#trabajo/<id>` siguen funcionando.
+- `/sitemap.xml` se genera solo con la portada, el catálogo, las colecciones con trabajos y cada trabajo (con sus fotos), telas, upcycling, cómo comprar, sobre mí y contacto.
+- Telas (`/telas`), upcycling (`/upcycling`) y cómo comprar (`/como-comprar`, con datos de preguntas frecuentes), sobre mí (`/sobre-mi`) y contacto (`/contacto`) también tienen URL propia. Solo la tienda (carrito, compra, pedido, términos) sigue con `#ancla` dentro de la portada (no se indexa a propósito); los enlaces antiguos `#trabajo/<id>` siguen funcionando.
 - Search Console: agrega la propiedad de dominio `pajarita.cl`, verifícala con el registro TXT en Cloudflare y envía `https://www.pajarita.cl/sitemap.xml`.

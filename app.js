@@ -21,7 +21,7 @@ const md = s => String(s ?? "").trim().split(/\n\s*\n/).filter(Boolean).map(b =>
 // wa.me solo acepta dígitos: si en el panel se escribió «+56 9 …», se limpian los espacios y el «+».
 // Mientras no haya número, los botones llevan a Contacto.
 const waNumber = String(C.general.whatsapp || "").replace(/\D/g, "");
-const waLink = (text = "") => waNumber ? `https://wa.me/${waNumber}${text ? `?text=${encodeURIComponent(text)}` : ""}` : "#contacto";
+const waLink = (text = "") => waNumber ? `https://wa.me/${waNumber}${text ? `?text=${encodeURIComponent(text)}` : ""}` : "/contacto";
 const setWa = (a, text) => { a.href = waLink(text); if (waNumber) { a.target = "_blank"; a.rel = "noopener"; } else a.removeAttribute("target"); };
 $$("a.wa").forEach(a => setWa(a, "Hola Maca! Vi tu página y quería hacerte una consulta."));
 
@@ -234,7 +234,7 @@ const baseTitle = document.title;
 function route() {
   // Los trabajos y colecciones tienen URL propia (/trabajo/<id>, /trabajos/<colección>) para que Google las indexe;
   // el resto de las secciones y la tienda siguen con #ancla. Si hay #ancla, manda ella.
-  const pm = location.hash.length < 2 && location.pathname.match(/^\/(trabajos?|telas|upcycling|como-comprar)(?:\/([^/]+))?\/?$/);
+  const pm = location.hash.length < 2 && location.pathname.match(/^\/(trabajos?|telas|upcycling|como-comprar|sobre-mi|contacto)(?:\/([^/]+))?\/?$/);
   const [id, sub = ""] = pm ? [pm[1], pm[2] || ""] : location.hash.slice(1).split("/");
   const key = decodeURIComponent(sub);
   // Carrito, compra y pedido existen solo con la tienda activa (y los términos, solo si hay texto).
@@ -269,7 +269,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest?.("a[href]");
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
   const href = a.getAttribute("href");
-  if (!/^\/(trabajos?|telas|upcycling|como-comprar)(\/|$)/.test(href) && !(href.length > 1 && href[0] === "#" && location.pathname !== "/")) return;
+  if (!/^\/(trabajos?|telas|upcycling|como-comprar|sobre-mi|contacto)(\/|$)/.test(href) && !(href.length > 1 && href[0] === "#" && location.pathname !== "/")) return;
   e.preventDefault();
   history.pushState(null, "", href[0] === "#" ? "/" + href : href);
   route();
