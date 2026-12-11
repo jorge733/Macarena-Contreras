@@ -111,11 +111,15 @@ window.CONTENT = {
         "name": "Maxi Candy",
         "category": "belleza",
         "availability": "pedido",
-        "price": 500,
+        "price": 14000,
         "imgs": [
           "img/subida-mwzn874z-d0ei.webp"
         ],
-        "desc": ""
+        "desc": "",
+        "fabrics": [
+          "pana-azul",
+          "toile"
+        ]
       },
       {
         "id": "tmwzmyylx",
