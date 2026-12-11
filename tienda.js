@@ -86,15 +86,15 @@ window.Shop = (() => {
   function renderCart() {
     const view = $("#cartView"), ls = lines();
     if (!ls.length) {
-      view.innerHTML = `<div class="center"><p class="muted">Tu carrito está vacío.</p><p><a class="btn" href="#trabajos">Ver mis trabajos</a></p></div>`;
+      view.innerHTML = `<div class="center"><p class="muted">Tu carrito está vacío.</p><p><a class="btn" href="/trabajos">Ver mis trabajos</a></p></div>`;
       return;
     }
     view.innerHTML = `<div class="cart">
       <ul class="cart-lines">${ls.map((l, i) => `
         <li>
-          <a class="cart-img" href="${l.w.unique ? "#upcycling" : "#trabajo/" + encodeURIComponent(l.w.id)}">${coverOf(l.w) ? `<img src="${esc(coverOf(l.w))}" alt="">` : ""}</a>
+          <a class="cart-img" href="${l.w.unique ? "/upcycling" : "/trabajo/" + encodeURIComponent(l.w.id)}">${coverOf(l.w) ? `<img src="${esc(coverOf(l.w))}" alt="">` : ""}</a>
           <div class="cart-info">
-            <a href="${l.w.unique ? "#upcycling" : "#trabajo/" + encodeURIComponent(l.w.id)}"><h3>${esc(l.w.name)}</h3></a>
+            <a href="${l.w.unique ? "/upcycling" : "/trabajo/" + encodeURIComponent(l.w.id)}"><h3>${esc(l.w.name)}</h3></a>
             ${l.fabric ? `<p class="small muted">Tela: ${esc(l.fabric)}</p>` : ""}
             <p class="small muted">${money(l.w.price)} c/u</p>
             ${l.w.unique ? `<p class="small muted">Pieza única</p>` : `<div class="qty" role="group" aria-label="Cantidad de ${esc(l.w.name)}">
@@ -112,7 +112,7 @@ window.Shop = (() => {
         <p class="small muted">El envío se elige en el siguiente paso.</p>
         ${production() ? `<p class="small muted">${production()}</p>` : ""}
         <a class="btn full" href="#compra">Continuar con la compra</a>
-        <a class="link center-link" href="#trabajos">Seguir viendo trabajos</a>
+        <a class="link center-link" href="/trabajos">Seguir viendo trabajos</a>
       </aside>
     </div>`;
   }
@@ -251,7 +251,7 @@ window.Shop = (() => {
       if (!r.ok) throw new Error(data.error || "No encontramos ese pedido.");
       o = data;
     } catch (e) {
-      view.innerHTML = `<div class="center"><p class="muted">${esc(e.message)}</p><p><a class="btn" href="#trabajos">Ver mis trabajos</a></p></div>`;
+      view.innerHTML = `<div class="center"><p class="muted">${esc(e.message)}</p><p><a class="btn" href="/trabajos">Ver mis trabajos</a></p></div>`;
       return;
     }
     if (o.status === "pagado" || o.status === "enviado") write([]);
@@ -271,7 +271,7 @@ window.Shop = (() => {
         <p class="sum-row"><span>Envío (${esc(o.shipping.name)})</span><strong>${o.shipping.pickup ? "Retiro en taller" : o.shipping.onDelivery ? "Por pagar al recibir" : o.shipping.price ? money(o.shipping.price) : "Gratis"}</strong></p>
         <p class="sum-row total"><span>Total a pagar ahora</span><strong>${money(o.total)}</strong></p>
       </div>
-      <div class="btns center"><a class="btn ghost wa-order" target="_blank" rel="noopener">Consultar por WhatsApp</a><a class="btn" href="#trabajos">Seguir viendo trabajos</a></div>
+      <div class="btns center"><a class="btn ghost wa-order" target="_blank" rel="noopener">Consultar por WhatsApp</a><a class="btn" href="/trabajos">Seguir viendo trabajos</a></div>
     </div>`;
     setWa($(".wa-order", view), waText);
     clearTimeout(poll);
