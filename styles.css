@@ -207,6 +207,7 @@ main{min-height:70vh}
 .footer img:not(.deco){height:44px;width:auto;margin-bottom:.4rem;filter:brightness(0) invert(1)}
 .footer .muted{color:rgba(255,255,255,.6)}
 .footer a{color:rgba(255,255,255,.7)}
+.footer-links a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .2s}
 .wa-float:hover{transform:scale(1.06)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
