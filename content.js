@@ -122,11 +122,12 @@ window.CONTENT = {
         "name": "Cat Lady II",
         "category": "cmwzmsrjp",
         "availability": "inmediata",
-        "price": null,
+        "price": 12900,
         "imgs": [
           "img/subida-mwzmzdhb-fyhh.webp"
         ],
-        "desc": ""
+        "desc": "",
+        "fabricChoice": "none"
       },
       {
         "id": "tmwzmvcmp",
@@ -138,30 +139,36 @@ window.CONTENT = {
           "img/subida-mwzmvz9w-v1no.webp",
           "img/subida-mwzmw06n-n8j4.webp"
         ],
-        "desc": ""
+        "desc": "",
+        "fabricChoice": "none"
       },
       {
         "id": "tmwzmtn1y",
         "name": "Funda Kindle-Kobo",
         "category": "cmwzmsrjp",
-        "availability": "pedido",
-        "price": null,
+        "availability": "inmediata",
+        "price": 12900,
         "imgs": [
           "img/subida-mwzmu2lz-besc.webp",
           "img/subida-mwzmu31t-rjls.webp"
         ],
-        "desc": ""
+        "desc": "",
+        "fabricChoice": "none"
       },
       {
         "id": "tmwzmk4jg",
         "name": "Funda Kindle-Kobo",
         "category": "cmwzmsrjp",
         "availability": "pedido",
-        "price": null,
+        "price": 12900,
         "imgs": [
           "img/subida-mwzmq7dn-0fw6.webp"
         ],
-        "desc": ""
+        "desc": "",
+        "fabrics": [
+          "pana-azul",
+          "toile"
+        ]
       }
     ]
   },
