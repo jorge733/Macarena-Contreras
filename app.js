@@ -33,6 +33,7 @@ $("#aboutImg").src = C.sobre.image;
 $("#aboutText").innerHTML = md(C.sobre.text);
 $("#year").textContent = new Date().getFullYear();
 // El enlace a los términos de venta solo aparece si la tienda está activa y hay texto escrito.
+{ const m = C.general?.email || "pedidospajarita@gmail.com", l = $("#legalMail"); l.textContent = m; l.href = `mailto:${m}`; }
 $("#termsLink").hidden = !(C.tienda?.enabled && String(C.tienda?.terms || "").trim());
 
 // ---------- Menú (celular) ----------
