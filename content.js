@@ -56,11 +56,6 @@ window.CONTENT = {
         "desc": ""
       },
       {
-        "id": "mascotas",
-        "name": "Para mascotas",
-        "desc": ""
-      },
-      {
         "id": "patrones",
         "name": "Patrones",
         "desc": ""
@@ -72,6 +67,26 @@ window.CONTENT = {
       }
     ],
     "items": [
+      {
+        "id": "tmxj7ofyk",
+        "name": "Deco nombres",
+        "category": "ninos",
+        "availability": "pedido",
+        "price": null,
+        "fabricChoice": "none",
+        "fabrics": [],
+        "imgs": [
+          "img/subida-mxj82386-60ud.webp",
+          "img/subida-mxj82hjg-9t5b.webp",
+          "img/subida-mxj82hvh-n29z.webp",
+          "img/subida-mxj82hhg-ejlo.webp",
+          "img/subida-mxj82hrt-06u7.webp",
+          "img/subida-mxj82hgj-vd0v.webp",
+          "img/subida-mxj82hpd-03la.webp",
+          "img/subida-mxj82hk9-q0aa.webp"
+        ],
+        "desc": "Hermosos nombres decorativos personalizados con el nombre de beé, tambien se hacen palafras, frases o el nombre de tu tienda. Considera que el nombre es estrictamente para ser colgado. Más de 10 colores para elegir. "
+      },
       {
         "id": "tmwzn7r6o",
         "name": "Maxi Candy",
