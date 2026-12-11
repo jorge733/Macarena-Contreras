@@ -73,8 +73,13 @@ window.CONTENT = {
         "category": "trabajo",
         "availability": "pedido",
         "price": 16000,
-        "fabricChoice": "none",
-        "fabrics": [],
+        "fabricChoice": "optional",
+        "fabrics": [
+          "fmw2wqdpg",
+          "pana-azul",
+          "toile",
+          "corazones"
+        ],
         "imgs": [
           "img/subida-mxj85y95-pcx6.webp",
           "img/subida-mxj85xx7-713s.webp"
