@@ -220,6 +220,30 @@ window.CONTENT = {
     "homeImage": "img/subida-mx6ro86d-yffa.webp",
     "items": [
       {
+        "id": "umxjjlwdr",
+        "name": "Funda Libro XL |  Vintage",
+        "price": 13500,
+        "img": "img/subida-mxjjn1yu-6vba.webp",
+        "desc": "funda libros para tamaño XL ejemplo alas de sangre, confdeccionada con tela de muetrario de tapiz de los años 90. ",
+        "sold": false
+      },
+      {
+        "id": "umxjjdzn9",
+        "name": "Funda Libros Africa",
+        "price": 14000,
+        "img": "img/subida-mxjjg08u-x8w3.webp",
+        "desc": "Funda para libros tamaño XL (para libros como alas de sangre, alas de hierro etc) con tela africana ex falda.UNICO DISEÑO",
+        "sold": false
+      },
+      {
+        "id": "umxjjbwid",
+        "name": "Cartera Pop Corn",
+        "price": 9900,
+        "img": "img/subida-mxjjcgdq-uhmh.webp",
+        "desc": "Cartera reciclada, cuerina + cadena dorada",
+        "sold": false
+      },
+      {
         "id": "umx6roh1w",
         "name": "Estuche porta joyero",
         "price": 10900,
