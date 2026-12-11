@@ -315,7 +315,7 @@ window.CONTENT = {
   "tienda": {
     "enabled": true,
     "flow": true,
-    "notifyEmail": "",
+    "notifyEmail": "pedidospajarita@gmail.com",
     "shipping": [
       {
         "id": "retiro",
