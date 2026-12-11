@@ -246,10 +246,10 @@ window.CONTENT = {
       {
         "id": "umw5ktoue",
         "name": "Maxi Candy | short",
-        "price": 500,
+        "price": 14000,
         "img": "img/subida-mw5kvci4-lyil.webp",
         "desc": "estuche neceser amplio ideal apra guardar tus cosas personales como cremas de peinas, cepillos, etc. modelo confeccionado con short de mujer.",
-        "sold": false
+        "sold": true
       }
     ]
   },
