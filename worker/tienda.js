@@ -94,7 +94,7 @@ async function mail(env, { to, subject, html, replyTo }) {
 const shipText = s => s.pickup ? "Retiro en taller" : s.onDelivery ? `${s.name} (por pagar al recibir)` : s.price ? `${s.name} · ${clp(s.price)}` : `${s.name} · gratis`;
 
 // Correos: HTML con tablas y estilos en línea (así se ven igual en Gmail, Outlook y el celular).
-const INK = "#1c1917", MUTED = "#6b6560", LINE = "#e7e2dc", ACCENT = "#b4553f", SOFT = "#f6f3ef";
+const INK = "#25504d", MUTED = "#557572", LINE = "#dcdcc4", ACCENT = "#bf4f41", SOFT = "#f2f3e1";
 const FONT = "Helvetica,Arial,sans-serif";
 const siteOf = env => (env.SITE_URL || "https://www.pajarita.cl").replace(/\/$/, "");
 
