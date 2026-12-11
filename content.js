@@ -68,6 +68,20 @@ window.CONTENT = {
     ],
     "items": [
       {
+        "id": "tmxj85ivi",
+        "name": "Funda Ipad/Tablet",
+        "category": "trabajo",
+        "availability": "pedido",
+        "price": 16000,
+        "fabricChoice": "none",
+        "fabrics": [],
+        "imgs": [
+          "img/subida-mxj85y95-pcx6.webp",
+          "img/subida-mxj85xx7-713s.webp"
+        ],
+        "desc": ""
+      },
+      {
         "id": "tmxj7ofyk",
         "name": "Deco nombres",
         "category": "ninos",
