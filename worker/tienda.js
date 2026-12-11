@@ -103,7 +103,7 @@ const customerBlock = o => `<p style="font-size:14px;color:#75685f"><b>Datos de 
 
 const notifyTo = c => c.tienda?.notifyEmail || c.general?.email || "";
 const mailAdmin = (env, c, o, subject) => mail(env, { to: notifyTo(c), subject, replyTo: o.customer.email,
-  html: shell(subject, `<p>Pedido <b>#${o.id}</b> · Flow</p>${table(o)}${customerBlock(o)}`) });
+  html: shell(subject, `<p>Pedido <b>#${o.id}</b> · Flow</p>${table(o)}${customerBlock(o)}${o.items.some(i => i.unique) ? `<p><b>Incluye piezas upcycling (únicas):</b> recuerda marcarlas como «Vendida» en el panel.</p>` : ""}`) });
 const mailPaid = (env, c, o) => mail(env, { to: o.customer.email, subject: `Pago confirmado · pedido #${o.id}`, replyTo: notifyTo(c),
   html: shell(`¡Pago confirmado, ${o.customer.name.split(" ")[0]}!`, `<p>Ya tenemos tu pago del pedido <b>#${o.id}</b>. Estamos preparando tu pedido${c.general?.production ? ` (los trabajos a pedido demoran ${esc(c.general.production)})` : ""}.</p>${table(o)}`) });
 const mailShipped = (env, c, o) => mail(env, { to: o.customer.email, subject: `Tu pedido #${o.id} va en camino`, replyTo: notifyTo(c),
@@ -120,6 +120,11 @@ function buildItems(c, raw) {
   if (!Array.isArray(raw) || !raw.length) throw fail(400, "Tu carrito está vacío.");
   if (raw.length > MAX_LINES) throw fail(400, "Demasiados productos en el carrito.");
   return raw.map(l => {
+    const up = (c.upcycling?.items || []).find(x => x.id === l?.id); // pieza única: 1 unidad, sin tela
+    if (up) {
+      if (up.sold || !(up.price > 0)) throw fail(409, `«${up.name}» ya no está disponible. Revisa tu carrito.`);
+      return { id: up.id, name: up.name, fabric: "", qty: 1, price: Math.round(up.price), unique: true };
+    }
     const w = (c.trabajos?.items || []).find(x => x.id === l?.id);
     if (!w || !(w.price > 0)) throw fail(409, "Un producto de tu carrito ya no está disponible. Revisa tu carrito.");
     const qty = Math.round(Number(l.qty));

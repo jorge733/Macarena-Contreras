@@ -45,6 +45,9 @@ const cats = C.trabajos.categories?.length ? C.trabajos.categories : [{ id: "", 
 const catOf = w => cats.some(c => c.id === w.category) ? w.category : cats[0].id;
 const items = C.trabajos.items;
 const work = id => items.find(w => w.id === id);
+// Una pieza upcycling se compra con el mismo carrito: se ve como un producto único (1 unidad, sin elegir tela).
+const piece = id => { const u = (C.upcycling?.items || []).find(x => x.id === id); return u && !u.sold ? { id: u.id, name: u.name, price: u.price, imgs: u.img ? [u.img] : [], availability: "inmediata", unique: true } : null; };
+const item = id => work(id) || piece(id);
 const coverOf = w => w.imgs?.[0] || "";
 const priceText = w => w.price ? clp(w.price) : "Precio a consultar";
 const badge = w => w.availability === "inmediata"
@@ -121,8 +124,8 @@ function renderWork(w) {
         </div>
         <p class="form-msg" role="status" aria-live="polite"></p>
         <a class="link wa-want">¿Dudas? Escríbeme por WhatsApp</a>`
-      : `<a class="btn full wa-want">Lo quiero</a>
-        <p class="small muted">Te abre WhatsApp con el mensaje listo. Ahí te confirmo precio y plazo.</p>`}
+      : `<a class="btn full wa-want">${Shop.enabled() ? "Consultar por WhatsApp" : "Lo quiero"}</a>
+        <p class="small muted">${Shop.enabled() ? "Este producto todavía no está disponible en la tienda. Escríbeme y te cuento." : "Te abre WhatsApp con el mensaje listo. Ahí te confirmo precio y plazo."}</p>`}
     </div>
   </article>`;
   setWa($(".wa-want"), wantText(w));
@@ -175,7 +178,8 @@ $("#upcyclingItems").innerHTML = upItems.length ? upItems.map((u, i) => `
       <p class="price">${priceText(u)}</p>
       ${u.sold ? `<span class="badge">Vendida</span>` : `<span class="badge now">Pieza única</span>`}
       ${String(u.desc || "").trim() ? `<div class="prose small muted">${md(u.desc)}</div>` : ""}
-      ${u.sold ? "" : `<a class="link wa-up" data-name="${esc(u.name)}">Lo quiero →</a>`}
+      ${u.sold ? "" : Shop.sellable(u) ? `<button type="button" class="btn add-up" data-id="${esc(u.id)}">Agregar al carrito</button><p class="form-msg small" role="status" aria-live="polite"></p>`
+        : `<a class="link wa-up" data-name="${esc(u.name)}">${Shop.enabled() ? "Consultar por esta pieza →" : "Lo quiero →"}</a>`}
     </div>
   </div>`).join("") : `<p class="muted">Pronto subiré piezas únicas aquí.</p>`;
 // Bloque de upcycling en el inicio (foto + texto). Sin foto propia usa la de la primera pieza; sin ninguna, queda solo el texto.
@@ -183,6 +187,11 @@ const upHomeImg = C.upcycling?.homeImage || upItems[0]?.img;
 upHomeImg ? ($("#upHomeImg").src = upHomeImg) : $(".feature").classList.add("no-img");
 $("#upHomeText").innerHTML = md(C.upcycling?.homeText);
 setWa($(".wa-uphome"), "Hola Maca! Vi tus piezas upcycling en tu página y quería hacerte una consulta.");
+$("#upcyclingItems").addEventListener("click", e => {
+  const b = e.target.closest(".add-up"); if (!b) return;
+  Shop.add(b.dataset.id, "", 1);
+  const msg = b.nextElementSibling; msg.className = "form-msg ok small"; msg.innerHTML = `Agregada al carrito ✓ <a href="#carrito">Ver carrito</a>`;
+});
 $$(".wa-up").forEach(a => setWa(a, `Hola Maca! Me interesa la pieza upcycling «${a.dataset.name}», que vi en tu página. ¿Todavía está disponible?`));
 
 // ---------- Cómo comprar ----------

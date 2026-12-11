@@ -251,8 +251,8 @@ window.CONTENT = {
         "text": "Mira mis trabajos, las telas disponibles, y elige lo que te gusta."
       },
       {
-        "title": "Escríbeme",
-        "text": "Toca «Lo quiero» o escríbeme por WhatsApp. Te confirmo el precio y el plazo."
+        "title": "Agrégalo",
+        "text": "Pon tu elección en el carrito y completa tus datos y el envío. Si tienes dudas, escríbeme por WhatsApp."
       },
       {
         "title": "Paga",

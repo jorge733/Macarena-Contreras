@@ -34,10 +34,10 @@ window.Shop = (() => {
   const write = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch { /* modo privado: el carrito dura mientras la página esté abierta */ } refresh(); };
 
   // Líneas con su producto actual; las que ya no se pueden comprar (borradas o sin precio) se descartan.
-  const lines = () => read().map(l => ({ ...l, w: work(l.id) })).filter(l => l.w && l.w.price > 0);
+  const lines = () => read().map(l => ({ ...l, w: item(l.id) })).filter(l => l.w && l.w.price > 0).map(l => l.w.unique ? { ...l, qty: 1 } : l);
   const subtotal = ls => ls.reduce((s, l) => s + l.w.price * l.qty, 0);
   const count = () => lines().reduce((s, l) => s + l.qty, 0);
-  const sellable = w => enabled() && w.price > 0;
+  const sellable = w => enabled() && w.price > 0 && !w.sold;
   const fabricsFor = w => (w.fabricChoice || "optional") === "none" ? []
     : fabrics.filter(f => f.available && f.img && (!w.fabrics?.length || w.fabrics.includes(f.id)));
 
@@ -92,16 +92,16 @@ window.Shop = (() => {
     view.innerHTML = `<div class="cart">
       <ul class="cart-lines">${ls.map((l, i) => `
         <li>
-          <a class="cart-img" href="#trabajo/${encodeURIComponent(l.w.id)}">${coverOf(l.w) ? `<img src="${esc(coverOf(l.w))}" alt="">` : ""}</a>
+          <a class="cart-img" href="${l.w.unique ? "#upcycling" : "#trabajo/" + encodeURIComponent(l.w.id)}">${coverOf(l.w) ? `<img src="${esc(coverOf(l.w))}" alt="">` : ""}</a>
           <div class="cart-info">
-            <a href="#trabajo/${encodeURIComponent(l.w.id)}"><h3>${esc(l.w.name)}</h3></a>
+            <a href="${l.w.unique ? "#upcycling" : "#trabajo/" + encodeURIComponent(l.w.id)}"><h3>${esc(l.w.name)}</h3></a>
             ${l.fabric ? `<p class="small muted">Tela: ${esc(l.fabric)}</p>` : ""}
             <p class="small muted">${money(l.w.price)} c/u</p>
-            <div class="qty" role="group" aria-label="Cantidad de ${esc(l.w.name)}">
+            ${l.w.unique ? `<p class="small muted">Pieza única</p>` : `<div class="qty" role="group" aria-label="Cantidad de ${esc(l.w.name)}">
               <button type="button" data-i="${i}" data-step="-1" aria-label="Menos">−</button>
               <output>${l.qty}</output>
               <button type="button" data-i="${i}" data-step="1" aria-label="Más">+</button>
-            </div>
+            </div>`}
           </div>
           <div class="cart-end"><strong>${money(l.w.price * l.qty)}</strong><button type="button" class="link" data-del="${i}">Quitar</button></div>
         </li>`).join("")}
@@ -303,5 +303,5 @@ window.Shop = (() => {
     addEventListener("storage", e => { if (e.key === KEY) refresh(); });
   }
 
-  return { REGIONS, enabled, sellable, fabricsFor, workClick, render, init, refresh, PAGES, rutOk, rutFormat };
+  return { REGIONS, enabled, add, sellable, fabricsFor, workClick, render, init, refresh, PAGES, rutOk, rutFormat };
 })();
