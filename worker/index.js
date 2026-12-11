@@ -12,6 +12,7 @@
 import crypto from "node:crypto";
 import { Buffer } from "node:buffer";
 import * as shop from "./tienda.js";
+import * as seo from "./seo.js";
 
 let env = {};
 const REPO = () => env.GITHUB_REPO || "jorge733/Macarena-Contreras";
@@ -133,6 +134,13 @@ export default {
     }
     if (pathname === "/api/flow/return") return shop.flowReturn(request, env, later);
     if (pathname.startsWith("/api/")) return json({ error: "No encontrado." }, 404);
+    if (request.method === "GET" || request.method === "HEAD") {
+      try {
+        if (pathname === "/sitemap.xml") return await seo.sitemap(request, bindings);
+        const r = seo.route(pathname, request, bindings);
+        if (r) return await r;
+      } catch (e) { console.error("seo", e.message); }
+    }
     return bindings.ASSETS.fetch(request);
   },
 };

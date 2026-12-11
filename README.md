@@ -72,3 +72,10 @@ Para probar en el computador: crea un archivo `.dev.vars` con `ADMIN_PASSWORD=..
 - Precios de los trabajos (hoy todos dicen «Precio a consultar»: sin precio no se puede vender con carrito).
 - Para abrir la tienda: cuenta de Flow, valores de envío y, si quiere, los términos de venta (ver *Configuración*).
 - Fotos reales de sus telas: las de ahora son recortes de las fotos de sus trabajos.
+
+## SEO y Google Search Console
+
+- Cada trabajo tiene URL propia (`/trabajo/<id>`) y cada colección también (`/trabajos/<id>`); `worker/seo.js` las sirve con título, descripción, canonical y datos de producto (JSON-LD) sacados de `content.js`. No hay que regenerar nada al guardar desde `/admin`.
+- `/sitemap.xml` se genera solo con la portada, el catálogo, las colecciones con trabajos y cada trabajo (con sus fotos).
+- Las demás secciones (telas, upcycling, cómo comprar…) siguen con `#ancla` dentro de la portada; los enlaces antiguos `#trabajo/<id>` siguen funcionando.
+- Search Console: agrega la propiedad de dominio `pajarita.cl`, verifícala con el registro TXT en Cloudflare y envía `https://www.pajarita.cl/sitemap.xml`.
