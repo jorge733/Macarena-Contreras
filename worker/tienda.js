@@ -92,22 +92,70 @@ async function mail(env, { to, subject, html, replyTo }) {
 }
 
 const shipText = s => s.pickup ? "Retiro en taller" : s.onDelivery ? `${s.name} (por pagar al recibir)` : s.price ? `${s.name} · ${clp(s.price)}` : `${s.name} · gratis`;
+
+// Correos: HTML con tablas y estilos en línea (así se ven igual en Gmail, Outlook y el celular).
+const INK = "#1c1917", MUTED = "#6b6560", LINE = "#e7e2dc", ACCENT = "#b4553f", SOFT = "#f6f3ef";
+const FONT = "Helvetica,Arial,sans-serif";
+const siteOf = env => (env.SITE_URL || "https://www.pajarita.cl").replace(/\/$/, "");
+
 function table(o) {
-  const rows = o.items.map(i => `<tr><td style="padding:6px 0">${esc(i.name)}${i.fabric ? `<br><span style="color:#75685f;font-size:13px">Tela: ${esc(i.fabric)}</span>` : ""} × ${i.qty}</td><td style="padding:6px 0;text-align:right">${clp(i.price * i.qty)}</td></tr>`).join("");
-  return `<table style="width:100%;border-collapse:collapse;font-size:15px">${rows}
-    <tr><td style="padding:6px 0;border-top:1px solid #e6d8cc">Envío: ${esc(shipText(o.shipping))}</td><td style="padding:6px 0;border-top:1px solid #e6d8cc;text-align:right">${o.shipping.price ? clp(o.shipping.price) : o.shipping.onDelivery ? "—" : "$0"}</td></tr>
-    <tr><td style="padding:8px 0;font-weight:bold">Total a pagar ahora</td><td style="padding:8px 0;text-align:right;font-weight:bold">${clp(o.total)}</td></tr></table>`;
+  const rows = o.items.map(i => `<tr>
+    <td style="padding:12px 0;border-bottom:1px solid ${LINE};font-size:15px;color:${INK}">${esc(i.name)}${i.fabric ? `<br><span style="font-size:13px;color:${MUTED}">Tela: ${esc(i.fabric)}</span>` : ""}${i.unique ? `<br><span style="font-size:13px;color:${MUTED}">Pieza única</span>` : ""}
+      <br><span style="font-size:13px;color:${MUTED}">Cantidad: ${i.qty}</span></td>
+    <td style="padding:12px 0;border-bottom:1px solid ${LINE};font-size:15px;color:${INK};text-align:right;vertical-align:top;white-space:nowrap">${clp(i.price * i.qty)}</td></tr>`).join("");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${rows}
+    <tr><td style="padding:12px 0;font-size:14px;color:${MUTED}">Envío · ${esc(shipText(o.shipping))}</td>
+        <td style="padding:12px 0;font-size:14px;color:${MUTED};text-align:right;white-space:nowrap">${o.shipping.price ? clp(o.shipping.price) : o.shipping.onDelivery ? "Por pagar" : "$0"}</td></tr>
+    <tr><td style="padding:14px 0 0;border-top:2px solid ${INK};font-size:16px;font-weight:bold;color:${INK}">Total pagado</td>
+        <td style="padding:14px 0 0;border-top:2px solid ${INK};font-size:18px;font-weight:bold;color:${INK};text-align:right;white-space:nowrap">${clp(o.total)}</td></tr></table>`;
 }
-const shell = (title, body) => `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#2e2624"><h2 style="color:#a8574f;margin:0 0 12px">${esc(title)}</h2>${body}<p style="color:#75685f;font-size:13px;margin-top:24px">Pajarita · Hecho a mano en Chile</p></div>`;
-const customerBlock = o => `<p style="font-size:14px;color:#75685f"><b>Datos de compra</b><br>${esc(o.customer.name)} · ${esc(o.customer.rut)}<br>${esc(o.customer.email)}${o.customer.phone ? ` · ${esc(o.customer.phone)}` : ""}<br>${esc(o.customer.address)}, ${esc(o.customer.city)}${o.customer.note ? `<br>Nota: ${esc(o.customer.note)}` : ""}</p>`;
+
+const button = (href, text) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0 4px"><tr><td style="background:${INK};border-radius:6px"><a href="${esc(href)}" style="display:inline-block;padding:14px 28px;font-family:${FONT};font-size:14px;font-weight:bold;letter-spacing:.03em;color:#ffffff;text-decoration:none">${esc(text)}</a></td></tr></table>`;
+const h1 = t => `<h1 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:30px;line-height:1.15;color:${INK}">${esc(t)}</h1>`;
+const p = t => `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:${INK}">${t}</p>`;
+const box = (title, inner) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 0"><tr><td style="background:${SOFT};border-radius:8px;padding:16px 18px;font-size:14px;line-height:1.6;color:${INK}"><b style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:${MUTED}">${title}</b><br>${inner}</td></tr></table>`;
+const orderTag = o => `<p style="margin:0 0 6px;font-size:12px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:${ACCENT}">Pedido #${esc(o.id)}</p>`;
+
+function shell(env, preheader, body, c) {
+  const site = siteOf(env), wa = String(c?.general?.whatsapp || "").replace(/\D/g, "");
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:${SOFT};font-family:${FONT}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${SOFT}"><tr><td align="center" style="padding:24px 12px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
+    <tr><td align="center" style="padding:8px 0 20px"><a href="${site}"><img src="${site}/logo.png" alt="Pajarita" width="150" style="display:block;border:0;height:auto"></a></td></tr>
+    <tr><td style="background:#ffffff;border-radius:10px;padding:32px 28px;font-family:${FONT}">
+      ${body}
+    </td></tr>
+    <tr><td align="center" style="padding:22px 12px 8px"><img src="${site}/img/mail-pajaro.png" alt="" width="64" style="display:block;border:0;height:auto"></td></tr>
+    <tr><td align="center" style="padding:0 12px 24px;font-size:13px;line-height:1.6;color:${MUTED}">
+      Pajarita · Hecho a mano en Chile<br>${wa ? `¿Dudas? Escríbeme por <a href="https://wa.me/${wa}" style="color:${ACCENT}">WhatsApp</a> o responde este correo.<br>` : "¿Dudas? Responde este correo.<br>"}<a href="${site}" style="color:${MUTED}">www.pajarita.cl</a>
+    </td></tr>
+  </table></td></tr></table></body></html>`;
+}
+
+const customerBlock = o => box("Datos del comprador",
+  `${esc(o.customer.name)} · ${esc(o.customer.rut)}<br>${esc(o.customer.email)}${o.customer.phone ? ` · ${esc(o.customer.phone)}` : ""}<br>${esc(o.customer.address)}, ${esc(o.customer.city)}${o.customer.note ? `<br><i>Nota: ${esc(o.customer.note)}</i>` : ""}`);
+const shipBlock = o => o.shipping.pickup ? box("Retiro", "Retiras en mi taller. Te aviso cuando esté listo.")
+  : box("Envío a", `${esc(o.customer.name)}<br>${esc(o.customer.address)}, ${esc(o.customer.city)}<br>${esc(shipText(o.shipping))}`);
 
 const notifyTo = c => c.tienda?.notifyEmail || c.general?.email || "";
-const mailAdmin = (env, c, o, subject) => mail(env, { to: notifyTo(c), subject, replyTo: o.customer.email,
-  html: shell(subject, `<p>Pedido <b>#${o.id}</b> · Flow</p>${table(o)}${customerBlock(o)}${o.items.some(i => i.unique) ? `<p><b>Incluye piezas upcycling (únicas):</b> recuerda marcarlas como «Vendida» en el panel.</p>` : ""}`) });
-const mailPaid = (env, c, o) => mail(env, { to: o.customer.email, subject: `Pago confirmado · pedido #${o.id}`, replyTo: notifyTo(c),
-  html: shell(`¡Pago confirmado, ${o.customer.name.split(" ")[0]}!`, `<p>Ya tenemos tu pago del pedido <b>#${o.id}</b>. Estamos preparando tu pedido${c.general?.production ? ` (los trabajos a pedido demoran ${esc(c.general.production)})` : ""}.</p>${table(o)}`) });
-const mailShipped = (env, c, o) => mail(env, { to: o.customer.email, subject: `Tu pedido #${o.id} va en camino`, replyTo: notifyTo(c),
-  html: shell("¡Tu pedido va en camino!", `<p>Despachamos tu pedido <b>#${o.id}</b>${o.shipping.pickup ? " — ya puedes retirarlo en el taller" : ""}.</p>${o.tracking ? `<p><b>Seguimiento:</b> ${esc(o.tracking)}</p>` : ""}${table(o)}`) });
+const first = o => o.customer.name.split(" ")[0];
+
+// Los tres correos como funciones puras (el panel y las pruebas pueden mostrarlas sin enviar nada).
+export const emails = {
+  admin: (env, c, o, subject) => ({ subject, html: shell(env, `${o.customer.name} pagó ${clp(o.total)}`,
+    `${orderTag(o)}${h1("Nueva venta 🎉")}${p(`<b>${esc(o.customer.name)}</b> pagó <b>${clp(o.total)}</b> con Flow.`)}${table(o)}${customerBlock(o)}
+     ${o.items.some(i => i.unique) ? box("Ojo", "Incluye piezas upcycling (únicas): recuerda marcarlas como «Vendida» en el panel.") : ""}${button(`${siteOf(env)}/admin`, "Ver en el panel")}`, c) }),
+  paid: (env, c, o) => ({ subject: `Pago confirmado · pedido #${o.id}`, html: shell(env, "Recibimos tu pago. Ya estamos preparando tu pedido.",
+    `${orderTag(o)}${h1(`¡Gracias, ${first(o)}!`)}${p(`Ya tenemos tu pago. Estamos preparando tu pedido con mucho cariño${c.general?.production && o.items.some(i => !i.unique) ? ` (los trabajos a pedido demoran ${esc(c.general.production)})` : ""}. Cuando salga, te aviso por aquí.`)}${table(o)}${shipBlock(o)}${button(`${siteOf(env)}/#pedido/${o.id}`, "Ver mi pedido")}`, c) }),
+  shipped: (env, c, o) => ({ subject: `Tu pedido #${o.id} va en camino`, html: shell(env, o.shipping.pickup ? "Tu pedido ya está listo para retirar." : "Despachamos tu pedido.",
+    `${orderTag(o)}${h1(o.shipping.pickup ? "¡Tu pedido está listo!" : "¡Tu pedido va en camino!")}${p(o.shipping.pickup ? "Ya puedes retirarlo en mi taller. Escríbeme para coordinar el día y la hora." : "Lo despaché y va rumbo a tu casa.")}
+     ${o.tracking ? box("Seguimiento", `<span style="font-size:16px;font-weight:bold">${esc(o.tracking)}</span>`) : ""}<div style="height:18px"></div>${table(o)}${button(`${siteOf(env)}/#pedido/${o.id}`, "Ver mi pedido")}`, c) }),
+};
+const mailAdmin = (env, c, o, subject) => mail(env, { to: notifyTo(c), replyTo: o.customer.email, ...emails.admin(env, c, o, subject) });
+const mailPaid = (env, c, o) => mail(env, { to: o.customer.email, replyTo: notifyTo(c), ...emails.paid(env, c, o) });
+const mailShipped = (env, c, o) => mail(env, { to: o.customer.email, replyTo: notifyTo(c), ...emails.shipped(env, c, o) });
 
 // ---------- Validación y creación del pedido ----------
 const fabricsFor = (c, w) => {
