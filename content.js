@@ -250,7 +250,7 @@ window.CONTENT = {
       {
         "id": "umx6roh1w",
         "name": "Estuche porta joyero",
-        "price": 10900,
+        "price": 10,
         "img": "img/subida-mx6rplkh-eu8u.webp",
         "desc": "Porta joyero para viajes",
         "sold": true
