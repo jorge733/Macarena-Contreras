@@ -34,10 +34,14 @@ window.Shop = (() => {
   const write = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch { /* modo privado: el carrito dura mientras la página esté abierta */ } refresh(); };
 
   // Líneas con su producto actual; las que ya no se pueden comprar (borradas o sin precio) se descartan.
-  const lines = () => read().map(l => ({ ...l, w: item(l.id) })).filter(l => l.w && l.w.price > 0).map(l => l.w.unique ? { ...l, qty: 1 } : l);
+  const lines = () => read().map(l => ({ ...l, w: item(l.id) })).filter(l => l.w && l.w.price > 0 && maxQty(l.w) > 0).map(l => l.w.unique ? { ...l, qty: 1 } : { ...l, qty: Math.min(l.qty, maxQty(l.w)) });
   const subtotal = ls => ls.reduce((s, l) => s + l.w.price * l.qty, 0);
   const count = () => lines().reduce((s, l) => s + l.qty, 0);
-  const sellable = w => enabled() && w.price > 0 && !w.sold;
+  // Stock máximo por pedido (campo «stock» del trabajo): vacío = hasta MAX_QTY; 0 = agotado.
+  const hasStock = w => w.stock !== null && w.stock !== undefined && w.stock !== "" && Number.isFinite(Number(w.stock));
+  const maxQty = w => w.unique ? 1 : hasStock(w) ? clamp(Math.floor(Number(w.stock)), 0, MAX_QTY) : MAX_QTY;
+  const soldOut = w => !w.unique && hasStock(w) && maxQty(w) === 0;
+  const sellable = w => enabled() && w.price > 0 && !w.sold && maxQty(w) > 0;
   const fabricsFor = w => (w.fabricChoice || "optional") === "none" ? []
     : fabrics.filter(f => f.available && f.img && (!w.fabrics?.length || w.fabrics.includes(f.id)));
 
@@ -51,9 +55,15 @@ window.Shop = (() => {
   }
 
   function add(id, fabric, qty) {
-    const c = read(), hit = c.find(l => l.id === id && l.fabric === fabric);
-    hit ? (hit.qty = clamp(hit.qty + qty, 1, MAX_QTY)) : c.push({ id, fabric, qty: clamp(qty, 1, MAX_QTY) });
+    const c = read(), hit = c.find(l => l.id === id && l.fabric === fabric), w = item(id);
+    if (!w) return false;
+    // El tope vale por producto, sumando todas sus telas.
+    const room = maxQty(w) - c.filter(l => l.id === id && l.fabric !== fabric).reduce((s, l) => s + l.qty, 0) - (hit ? hit.qty : 0);
+    if (room < 1) return false;
+    const add = Math.min(qty, room);
+    hit ? (hit.qty += add) : c.push({ id, fabric, qty: clamp(add, 1, MAX_QTY) });
     write(c);
+    return add < qty ? "capped" : true;
   }
 
   // Clics dentro de la ficha de un trabajo: cantidad y «Agregar al carrito». Devuelve true si lo atendió.
@@ -61,7 +71,7 @@ window.Shop = (() => {
     const step = e.target.closest("[data-qty]");
     if (step) {
       const out = $(".buy output", root);
-      out.textContent = clamp(Number(out.textContent) + Number(step.dataset.qty), 1, MAX_QTY);
+      out.textContent = clamp(Number(out.textContent) + Number(step.dataset.qty), 1, maxQty(work($(".work", root).dataset.id)));
       return true;
     }
     if (!e.target.closest(".add-cart")) return false;
@@ -72,8 +82,9 @@ window.Shop = (() => {
       pick.scrollIntoView({ block: "center", behavior: "smooth" });
       return true;
     }
-    add(w.id, fabric, Number($(".buy output", root).textContent) || 1);
-    msg.className = "form-msg ok"; msg.innerHTML = `Agregado al carrito ✓ <a href="#carrito">Ver carrito</a>`;
+    const done = add(w.id, fabric, Number($(".buy output", root).textContent) || 1);
+    if (!done) { msg.className = "form-msg bad"; msg.innerHTML = `Ya tienes en el carrito el máximo de este producto (${maxQty(w)}). <a href="#carrito">Ver carrito</a>`; return true; }
+    msg.className = "form-msg ok"; msg.innerHTML = `${done === "capped" ? `Agregué solo lo que queda (máximo ${maxQty(w)} por pedido)` : "Agregado al carrito"} ✓ <a href="#carrito">Ver carrito</a>`;
     return true;
   }
 
@@ -296,12 +307,12 @@ window.Shop = (() => {
       const s = e.target.closest("[data-step]"), d = e.target.closest("[data-del]");
       if (!s && !d) return;
       const c = lines().map(({ id, fabric, qty }) => ({ id, fabric, qty }));
-      if (s) { const l = c[Number(s.dataset.i)]; if (l) l.qty = clamp(l.qty + Number(s.dataset.step), 1, MAX_QTY); }
+      if (s) { const l = c[Number(s.dataset.i)]; if (l) { const others = c.filter((x, j) => j !== Number(s.dataset.i) && x.id === l.id).reduce((n, x) => n + x.qty, 0); l.qty = clamp(l.qty + Number(s.dataset.step), 1, Math.max(1, maxQty(item(l.id)) - others)); } }
       if (d) c.splice(Number(d.dataset.del), 1);
       write(c); renderCart();
     });
     addEventListener("storage", e => { if (e.key === KEY) refresh(); });
   }
 
-  return { REGIONS, enabled, add, sellable, fabricsFor, workClick, render, init, refresh, PAGES, rutOk, rutFormat };
+  return { REGIONS, enabled, add, sellable, maxQty, soldOut, hasStock, fabricsFor, workClick, render, init, refresh, PAGES, rutOk, rutFormat };
 })();

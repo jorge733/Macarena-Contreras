@@ -11,9 +11,9 @@ const TABS = [
   { group: "catalogo", key: "trabajos", title: "Trabajos", href: "#trabajos",
     desc: "Tu catálogo: cada trabajo con sus fotos, precio y colección.", fields: [
     { k: "items", label: "Trabajos", type: "list", noun: "trabajo", name: w => w.name, top: true, fold: true,
-      thumb: w => w.imgs?.[0], meta: w => [content.trabajos.categories.find(c => c.id === w.category)?.name, w.availability === "inmediata" ? "Entrega inmediata" : "A pedido", money(w.price)].filter(Boolean).join(" · "),
+      thumb: w => w.imgs?.[0], meta: w => [content.trabajos.categories.find(c => c.id === w.category)?.name, w.availability === "inmediata" ? "Entrega inmediata" : "A pedido", money(w.price), w.stock === 0 ? "Agotado" : w.stock > 0 ? `Stock máx. ${w.stock}` : ""].filter(Boolean).join(" · "),
       hint: "Se muestran en este orden. El primero de cada colección es la foto de esa colección en el inicio.",
-      blank: () => ({ id: "t" + Date.now().toString(36), name: "Nuevo trabajo", category: content.trabajos.categories[0]?.id || "", availability: "pedido", price: null, fabricChoice: "optional", fabrics: [], imgs: [], desc: "" }),
+      blank: () => ({ id: "t" + Date.now().toString(36), name: "Nuevo trabajo", category: content.trabajos.categories[0]?.id || "", availability: "pedido", price: null, fabricChoice: "optional", fabrics: [], imgs: [], stock: null, desc: "" }),
       fields: [
         { k: "name", label: "Nombre" },
         { k: "category", label: "Colección", type: "select", options: () => content.trabajos.categories.map(c => [c.id, c.name || "(sin nombre)"]) },
@@ -28,6 +28,7 @@ const TABS = [
         { k: "fabrics", label: "Telas que se pueden elegir", type: "multicheck", show: w => w.fabricChoice !== "none",
           options: () => content.telas.items.map(f => [f.id, f.name || "(sin nombre)"]),
           hint: "Si no marcas ninguna, se ofrecen todas las telas disponibles." },
+        { k: "stock", label: "Stock máximo por pedido", type: "price", step: 1, placeholder: "Sin tope", hint: "Cuántas unidades se pueden comprar como máximo en un mismo pedido. Vacío: hasta 20. Pon 0 para marcarlo como agotado (se ve «Agotado» y no se puede comprar)." },
         { k: "imgs", label: "Fotos", type: "gallery", hint: "La primera es la principal. Usa las flechas para ordenarlas." },
         { k: "desc", label: "Descripción", type: "textarea", hint: MD },
       ] },
@@ -92,11 +93,11 @@ const TABS = [
   { group: "catalogo", key: "upcycling", title: "Upcycling", href: "#upcycling",
     desc: "Piezas únicas hechas con tela de prendas rescatadas, cada una con su foto y precio.", fields: [
     { k: "items", label: "Piezas únicas", type: "list", noun: "pieza", name: u => u.name, top: true, fold: true,
-      thumb: u => u.img, meta: u => [money(u.price), u.sold ? "Vendida" : "Disponible"].join(" · "),
+      thumb: u => u.imgs?.[0], meta: u => [money(u.price), u.sold ? "Vendida" : "Disponible", u.imgs?.length > 1 ? `${u.imgs.length} fotos` : ""].filter(Boolean).join(" · "),
       hint: "Cada pieza es única: cuando la vendas, marca «Vendida» (se ve en gris y sin botón) o elimínala.",
-      blank: () => ({ id: "u" + Date.now().toString(36), name: "Nueva pieza", price: null, img: "", desc: "", sold: false }),
+      blank: () => ({ id: "u" + Date.now().toString(36), name: "Nueva pieza", price: null, imgs: [], desc: "", sold: false }),
       fields: [
-        { k: "img", label: "Foto", type: "image" },
+        { k: "imgs", label: "Fotos", type: "gallery", hint: "La primera es la principal. Puedes subir varias y ordenarlas con las flechas." },
         { k: "name", label: "Nombre" },
         { k: "price", label: "Precio (CLP)", type: "price", hint: "Déjalo vacío para mostrar «Precio a consultar»." },
         { k: "desc", label: "Descripción", type: "textarea", rows: 3, hint: MD },
@@ -205,7 +206,7 @@ function field(f, obj, rerender) {
       return h("label", {}, f.label, h("textarea", { value: v ?? "", rows: f.rows || 4, oninput: e => set(e.target.value) }), hint);
     // Vacío = «Precio a consultar» (se guarda null).
     case "price":
-      return h("label", {}, f.label, h("input", { type: "number", min: 0, step: 500, value: v ?? "", placeholder: f.placeholder || "A consultar",
+      return h("label", {}, f.label, h("input", { type: "number", min: 0, step: f.step || 500, value: v ?? "", placeholder: f.placeholder || "A consultar",
         oninput: e => set(e.target.value === "" ? null : Math.max(0, Math.round(Number(e.target.value)) || 0)) }), hint);
     case "check":
       return h("label", { className: "check" }, h("input", { type: "checkbox", checked: !!v, onchange: e => set(e.target.checked) }), f.label);
@@ -465,6 +466,8 @@ async function open(pw) {
   password = pw;
   const data = await api("load");
   content = data.content; baseSha = data.sha;
+  // Las piezas upcycling antiguas tenían una sola foto (img); ahora son una lista (imgs).
+  for (const u of content.upcycling?.items || []) { if (!Array.isArray(u.imgs)) u.imgs = u.img ? [u.img] : []; delete u.img; }
   sessionStorage.setItem("adminPw", pw);
   $("#login").hidden = true; $("#app").hidden = false;
   render();

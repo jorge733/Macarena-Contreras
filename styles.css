@@ -323,3 +323,8 @@ main{min-height:70vh}
 .nav.open #menu{animation:drop .25s ease-out}
 .wa-float{animation:pop .5s 1.2s cubic-bezier(.3,1.6,.5,1) backwards}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Piezas upcycling con varias fotos */
+.card-img{position:relative}
+.card-img .arrow{width:2.2rem;height:2.2rem;font-size:1.3rem;opacity:.9}
+.card-img .count{position:absolute;right:.6rem;bottom:.6rem;padding:.15rem .55rem;border-radius:999px;background:rgba(255,253,250,.9);font-size:.75rem}

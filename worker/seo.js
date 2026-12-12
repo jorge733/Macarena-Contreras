@@ -58,7 +58,7 @@ const FIXED = {
   },
   upcycling: C => ({ meta: { title: "Productos upcycling · Piezas únicas hechas con prendas rescatadas · Pajarita", url: `${SITE}/upcycling`,
     desc: "Piezas únicas de upcycling hechas a mano en Chile con prendas rescatadas: diseños irrepetibles que dan una segunda vida a los textiles. Pide por WhatsApp.",
-    image: (C.upcycling.items || []).find(u => u.img)?.img && abs(C.upcycling.items.find(u => u.img).img) } }),
+    image: (() => { const f = (C.upcycling.items || []).map(u => (Array.isArray(u.imgs) && u.imgs[0]) || u.img).find(Boolean); return f && abs(f); })() } }),
   "sobre-mi": C => ({ meta: { title: "Sobre mí · Maca, la creadora de Pajarita", url: `${SITE}/sobre-mi`,
     desc: cut(clean(C.sobre.text) || "Conoce a Maca, quien diseña y confecciona a mano todas las piezas de Pajarita en Chile.", 160),
     image: C.sobre.image && abs(C.sobre.image) },
