@@ -1,7 +1,7 @@
 // Contenido del sitio. Se edita desde /admin (o a mano: lo que sigue al signo igual debe ser JSON válido).
 window.CONTENT = {
   "general": {
-    "whatsapp": "56965360181",
+    "whatsapp": "56949290005",
     "instagram": "pajarita.cl",
     "tiktok": "esdetela",
     "email": "pedidospajarita@gmail.com",
