@@ -167,7 +167,7 @@ const fabricsFor = (c, w) => {
 function buildItems(c, raw) {
   if (!Array.isArray(raw) || !raw.length) throw fail(400, "Tu carrito está vacío.");
   if (raw.length > MAX_LINES) throw fail(400, "Demasiados productos en el carrito.");
-  return raw.map(l => {
+  const lines = raw.map(l => {
     const up = (c.upcycling?.items || []).find(x => x.id === l?.id); // pieza única: 1 unidad, sin tela
     if (up) {
       if (up.sold || !(up.price > 0)) throw fail(409, `«${up.name}» ya no está disponible. Revisa tu carrito.`);
@@ -182,6 +182,17 @@ function buildItems(c, raw) {
     if (!fabric && allowed.length && w.fabricChoice === "required") throw fail(400, `Elige una tela para «${w.name}».`);
     return { id: w.id, name: w.name, fabric, qty, price: Math.round(w.price) };
   });
+  // Stock máximo por pedido (campo «stock» del trabajo; vacío = sin tope propio): vale sumando todas las telas del producto.
+  const total = {};
+  for (const i of lines) {
+    if (i.unique) continue;
+    const w = (c.trabajos?.items || []).find(x => x.id === i.id);
+    const raw = w.stock, max = raw === null || raw === undefined || raw === "" || !Number.isFinite(Number(raw)) ? MAX_QTY : Math.max(0, Math.floor(Number(raw)));
+    total[i.id] = (total[i.id] || 0) + i.qty;
+    if (max === 0) throw fail(409, `«${i.name}» está agotado. Revisa tu carrito.`);
+    if (total[i.id] > max) throw fail(409, `De «${i.name}» puedes llevar como máximo ${max} por pedido. Revisa tu carrito.`);
+  }
+  return lines;
 }
 
 function buildShipping(t, id, region) {

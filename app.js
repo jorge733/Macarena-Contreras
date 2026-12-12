@@ -49,11 +49,13 @@ const catOf = w => cats.some(c => c.id === w.category) ? w.category : cats[0].id
 const items = C.trabajos.items;
 const work = id => items.find(w => w.id === id);
 // Una pieza upcycling se compra con el mismo carrito: se ve como un producto único (1 unidad, sin elegir tela).
-const piece = id => { const u = (C.upcycling?.items || []).find(x => x.id === id); return u && !u.sold ? { id: u.id, name: u.name, price: u.price, imgs: u.img ? [u.img] : [], availability: "inmediata", unique: true } : null; };
+// Las piezas upcycling pueden tener varias fotos (imgs); las antiguas con una sola (img) siguen funcionando.
+const photosOf = u => Array.isArray(u.imgs) && u.imgs.length ? u.imgs : u.img ? [u.img] : [];
+const piece = id => { const u = (C.upcycling?.items || []).find(x => x.id === id); return u && !u.sold ? { id: u.id, name: u.name, price: u.price, imgs: photosOf(u), availability: "inmediata", unique: true } : null; };
 const item = id => work(id) || piece(id);
 const coverOf = w => w.imgs?.[0] || "";
 const priceText = w => w.price ? clp(w.price) : "Precio a consultar";
-const badge = w => w.availability === "inmediata"
+const badge = w => Shop.soldOut(w) ? `<span class="badge">Agotado</span>` : w.availability === "inmediata"
   ? `<span class="badge now">Entrega inmediata</span>`
   : `<span class="badge">A pedido · ${esc(C.general.production)}</span>`;
 const wantText = (w, fabric) => `Hola Maca! Me interesa «${w.name}»${fabric ? ` en la tela «${fabric}»` : ""}, que vi en tu página.`;
@@ -119,6 +121,7 @@ function renderWork(w) {
       ${avail.length ? `<fieldset class="pick-fabric" data-mode="${mode}"><legend>¿En qué tela lo quieres? <span class="muted">(${mode === "required" ? "obligatoria" : "opcional"})</span></legend>
         ${avail.map(f => `<label title="${esc(f.name)}"><input type="radio" name="fabric" value="${esc(f.name)}"><img src="${esc(f.img)}" alt=""><span>${esc(f.name)}</span></label>`).join("")}
       </fieldset>` : ""}
+      ${sell && Shop.hasStock(w) ? `<p class="small muted">Máximo ${Shop.maxQty(w)} por pedido.</p>` : ""}
       ${sell ? `<div class="buy">
           <div class="qty" role="group" aria-label="Cantidad">
             <button type="button" data-qty="-1" aria-label="Menos">−</button><output>1</output><button type="button" data-qty="1" aria-label="Más">+</button>
@@ -128,7 +131,7 @@ function renderWork(w) {
         <p class="form-msg" role="status" aria-live="polite"></p>
         <a class="link wa-want">¿Dudas? Escríbeme por WhatsApp</a>`
       : `<a class="btn full wa-want">${Shop.enabled() ? "Consultar por WhatsApp" : "Lo quiero"}</a>
-        <p class="small muted">${Shop.enabled() ? "Este producto todavía no está disponible en la tienda. Escríbeme y te cuento." : "Te abre WhatsApp con el mensaje listo. Ahí te confirmo precio y plazo."}</p>`}
+        <p class="small muted">${Shop.soldOut(w) ? "Está agotado por ahora. Escríbeme y te aviso cuando vuelva a haber." : Shop.enabled() ? "Este producto todavía no está disponible en la tienda. Escríbeme y te cuento." : "Te abre WhatsApp con el mensaje listo. Ahí te confirmo precio y plazo."}</p>`}
     </div>
   </article>`;
   setWa($(".wa-want"), wantText(w));
@@ -175,7 +178,9 @@ $$(".wa-fabric").forEach(a => setWa(a, `Hola Maca! Me gusta la tela «${a.datase
 const upItems = C.upcycling?.items || [];
 $("#upcyclingItems").innerHTML = upItems.length ? upItems.map((u, i) => `
   <div class="card up${u.sold ? " out" : ""}">
-    <div class="card-img">${u.img ? `<img ${i > 3 ? 'loading="lazy" ' : ""}src="${esc(u.img)}" alt="${esc(u.name)}">` : ""}</div>
+    <div class="card-img" data-id="${esc(u.id)}" data-i="0">${photosOf(u)[0] ? `<img ${i > 3 ? 'loading="lazy" ' : ""}src="${esc(photosOf(u)[0])}" alt="${esc(u.name)}">` : ""}
+      ${photosOf(u).length > 1 ? `<button type="button" class="arrow prev" data-ph="-1" aria-label="Foto anterior">‹</button><button type="button" class="arrow next" data-ph="1" aria-label="Foto siguiente">›</button><span class="count">1 / ${photosOf(u).length}</span>` : ""}
+    </div>
     <div class="card-body">
       <h3>${esc(u.name)}</h3>
       <p class="price">${priceText(u)}</p>
@@ -186,11 +191,17 @@ $("#upcyclingItems").innerHTML = upItems.length ? upItems.map((u, i) => `
     </div>
   </div>`).join("") : `<p class="muted">Pronto subiré piezas únicas aquí.</p>`;
 // Bloque de upcycling en el inicio (foto + texto). Sin foto propia usa la de la primera pieza; sin ninguna, queda solo el texto.
-const upHomeImg = C.upcycling?.homeImage || upItems[0]?.img;
+const upHomeImg = C.upcycling?.homeImage || photosOf(upItems[0] || {})[0];
 upHomeImg ? ($("#upHomeImg").src = upHomeImg) : $(".feature").classList.add("no-img");
 $("#upHomeText").innerHTML = md(C.upcycling?.homeText);
 setWa($(".wa-uphome"), "Hola Maca! Vi tus piezas upcycling en tu página y quería hacerte una consulta.");
 $("#upcyclingItems").addEventListener("click", e => {
+  const a = e.target.closest("[data-ph]");
+  if (a) { // pasar de foto en una pieza con varias
+    const box = a.closest(".card-img"), u = upItems.find(x => x.id === box.dataset.id), ph = photosOf(u), i = (Number(box.dataset.i) + Number(a.dataset.ph) + ph.length) % ph.length;
+    box.dataset.i = i; $("img", box).src = ph[i]; $(".count", box).textContent = `${i + 1} / ${ph.length}`;
+    return;
+  }
   const b = e.target.closest(".add-up"); if (!b) return;
   Shop.add(b.dataset.id, "", 1);
   const msg = b.nextElementSibling; msg.className = "form-msg ok small"; msg.innerHTML = `Agregada al carrito ✓ <a href="#carrito">Ver carrito</a>`;
