@@ -183,6 +183,90 @@ window.CONTENT = {
     "intro": "Estas son las telas que tengo ahora. Elige la que más te guste y me la indicas en tu mensaje.",
     "items": [
       {
+        "id": "fmxmgnmbj",
+        "name": "Carnaval | impermeable ",
+        "img": "img/subida-mxmgpd9b-re8f.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmgmith",
+        "name": "Snoopy rayas | impermeable",
+        "img": "img/subida-mxmgn1zw-p2c4.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmgllh1",
+        "name": "Army Bts | impermebale",
+        "img": "img/subida-mxmgm9qc-286w.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmgkp5w",
+        "name": "summer puppys | Impermeable",
+        "img": "img/subida-mxmgl8ts-hs34.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmgjl5m",
+        "name": "Happy Feline | impermebale",
+        "img": "img/subida-mxmgk9j3-w8oj.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmgix3d",
+        "name": "mocka | Lona",
+        "img": "img/subida-mxmgjd0h-ft32.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmghwxc",
+        "name": "otoño | Lona",
+        "img": "img/subida-mxmgin3h-agds.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmggojz",
+        "name": "ramas celestes | Lona",
+        "img": "img/subida-mxmghb5k-yo84.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmggd7r",
+        "name": "Lavanda | Lona",
+        "img": "img/subida-mxmggl0y-4pi4.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmg4lo1",
+        "name": "Cactus | Lona",
+        "img": "img/subida-mxmgg82m-nsbv.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmg3g3b",
+        "name": "Frida | impermeable",
+        "img": "img/subida-mxmg45bo-tgxu.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmg23ny",
+        "name": "Gatos vintage | Impermeable",
+        "img": "img/subida-mxmg2r5q-731k.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmfyute",
+        "name": "Menta flor | lona",
+        "img": "img/subida-mxmgca1g-qkwk.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmfx39c",
+        "name": "Celeste flor | Lona",
+        "img": "img/subida-mxmgchzt-btsa.webp",
+        "available": true
+      },
+      {
         "id": "fmw2wqdpg",
         "name": "Snoopy | impermeable",
         "img": "img/subida-mw2wr2cm-s2ny.webp",
