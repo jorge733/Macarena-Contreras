@@ -45,12 +45,16 @@ window.Shop = (() => {
   const fabricsFor = w => (w.fabricChoice || "optional") === "none" ? []
     : fabrics.filter(f => f.available && f.img && (!w.fabrics?.length || w.fabrics.includes(f.id)));
 
+  let flying = 0;
+  const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function refresh() {
     const btn = $("#cartBtn"), n = count();
     if (!btn) return;
     btn.hidden = !enabled();
     const badge = $("#cartCount");
-    badge.textContent = n; badge.hidden = !n;
+    // Mientras una bolita va volando, el contador espera a que llegue (ver fly).
+    if (!flying) { badge.textContent = n; badge.hidden = !n; }
     btn.setAttribute("aria-label", n ? `Carrito, ${n} ${n === 1 ? "producto" : "productos"}` : "Carrito");
   }
 
@@ -66,12 +70,20 @@ window.Shop = (() => {
     return add < qty ? "capped" : true;
   }
 
-  // Animación al agregar: una bolita vuela desde el botón hasta el carrito y el carrito da un saltito.
-  function fly(from) {
+  // Agrega y anima: una bolita vuela desde el botón hasta el carrito; al llegar, el contador cambia y el carrito da un saltito.
+  function addFrom(btn, id, fabric, qty) {
+    const before = count(), done = add(id, fabric, qty);
+    if (done) fly(btn, before);
+    return done;
+  }
+  function fly(from, before) {
     const cart = $("#cartBtn");
     if (!cart || cart.hidden) return;
-    const bump = () => { cart.classList.remove("bump"); void cart.offsetWidth; cart.classList.add("bump"); };
-    if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) return bump();
+    const bump = () => { cart.classList.remove("bump", "shrink"); void cart.offsetWidth; cart.classList.add("bump"); };
+    if (!from || calm()) return bump();
+    // El contador sigue mostrando lo de antes hasta que la bolita llega.
+    flying++;
+    if (before != null) { const badge = $("#cartCount"); badge.textContent = before; badge.hidden = !before; }
     const a = from.getBoundingClientRect(), b = cart.getBoundingClientRect();
     const dot = document.createElement("span");
     dot.className = "cart-fly";
@@ -83,7 +95,8 @@ window.Shop = (() => {
       { transform: `translate(calc(-50% + ${dx * .5}px), calc(-50% + ${dy * .5 - 60}px)) scale(1.15)`, opacity: 1, offset: .5 },
       { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.4)`, opacity: .6 }
     ], { duration: 650, easing: "cubic-bezier(.5,0,.5,1)" });
-    anim.onfinish = () => { dot.remove(); bump(); };
+    const land = () => { dot.remove(); flying = Math.max(0, flying - 1); refresh(); bump(); };
+    anim.onfinish = land; anim.oncancel = land;
   }
 
   // Clics dentro de la ficha de un trabajo: cantidad y «Agregar al carrito». Devuelve true si lo atendió.
@@ -102,9 +115,8 @@ window.Shop = (() => {
       pick.scrollIntoView({ block: "center", behavior: "smooth" });
       return true;
     }
-    const done = add(w.id, fabric, Number($(".buy output", root).textContent) || 1);
+    const done = addFrom(e.target.closest(".add-cart"), w.id, fabric, Number($(".buy output", root).textContent) || 1);
     if (!done) { msg.className = "form-msg bad"; msg.innerHTML = `Ya tienes en el carrito el máximo de este producto (${maxQty(w)}). <a href="#carrito">Ver carrito</a>`; return true; }
-    fly(e.target.closest(".add-cart"));
     msg.className = "form-msg ok"; msg.innerHTML = `${done === "capped" ? `Agregué solo lo que queda (máximo ${maxQty(w)} por pedido)` : "Agregado al carrito"} ✓ <a href="#carrito">Ver carrito</a>`;
     return true;
   }
@@ -122,7 +134,7 @@ window.Shop = (() => {
       return;
     }
     view.innerHTML = `<div class="cart">
-      <ul class="cart-lines">${ls.map((l, i) => `
+      <div class="cart-main"><ul class="cart-lines">${ls.map((l, i) => `
         <li>
           <a class="cart-img" href="${l.w.unique ? "/upcycling" : "/trabajo/" + encodeURIComponent(l.w.id)}">${coverOf(l.w) ? `<img src="${esc(coverOf(l.w))}" alt="">` : ""}</a>
           <div class="cart-info">
@@ -138,6 +150,7 @@ window.Shop = (() => {
           <div class="cart-end"><strong>${money(l.w.price * l.qty)}</strong><button type="button" class="link" data-del="${i}">Quitar</button></div>
         </li>`).join("")}
       </ul>
+      <button type="button" class="link cart-clear" data-clear>Vaciar carrito</button></div>
       <aside class="summary">
         <h3>Resumen</h3>
         <p class="sum-row"><span>Subtotal</span><strong>${money(subtotal(ls))}</strong></p>
@@ -325,15 +338,48 @@ window.Shop = (() => {
     refresh();
     // Carrito y pedido se atienden con clics delegados (la vista se vuelve a dibujar a cada cambio).
     $("#cartView").addEventListener("click", e => {
-      const s = e.target.closest("[data-step]"), d = e.target.closest("[data-del]");
+      const s = e.target.closest("[data-step]"), d = e.target.closest("[data-del]"), all = e.target.closest("[data-clear]");
+      if (busy) return;
+      if (all) {
+        if (!confirm("¿Quieres quitar todos los productos del carrito?")) return;
+        return leave($$(".cart-lines li"), () => { write([]); renderCart(); bumpOut(); });
+      }
       if (!s && !d) return;
+      if (d) {
+        const c = lines().map(({ id, fabric, qty }) => ({ id, fabric, qty }));
+        c.splice(Number(d.dataset.del), 1);
+        return leave([d.closest("li")], () => { write(c); renderCart(); bumpOut(); });
+      }
       const c = lines().map(({ id, fabric, qty }) => ({ id, fabric, qty }));
       if (s) { const l = c[Number(s.dataset.i)]; if (l) { const others = c.filter((x, j) => j !== Number(s.dataset.i) && x.id === l.id).reduce((n, x) => n + x.qty, 0); l.qty = clamp(l.qty + Number(s.dataset.step), 1, Math.max(1, maxQty(item(l.id)) - others)); } }
-      if (d) c.splice(Number(d.dataset.del), 1);
       write(c); renderCart();
     });
     addEventListener("storage", e => { if (e.key === KEY) refresh(); });
   }
 
-  return { REGIONS, enabled, add, fly, sellable, maxQty, soldOut, hasStock, fabricsFor, workClick, render, init, refresh, PAGES, rutOk, rutFormat };
+  // Animación al quitar: la línea se desliza hacia el lado, se desvanece y el hueco se cierra; luego se vuelve a dibujar.
+  let busy = false;
+  function leave(els, done) {
+    if (!els.length || calm()) return done();
+    busy = true;
+    const gap = parseFloat(getComputedStyle(els[0].parentElement).rowGap) || 0;
+    const anims = els.map((li, i) => {
+      li.style.overflow = "hidden"; li.style.pointerEvents = "none";
+      const h = li.getBoundingClientRect().height;
+      return li.animate([
+        { opacity: 1, transform: "none", height: `${h}px` },
+        { opacity: 0, transform: "translateX(40px)", height: `${h}px`, offset: .55 },
+        { opacity: 0, transform: "translateX(40px)", height: "0px", paddingTop: "0px", paddingBottom: "0px", borderWidth: "0px", marginBottom: `${-gap}px` }
+      ], { duration: 480, delay: i * 70, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).finished;
+    });
+    Promise.all(anims).catch(() => {}).then(() => { busy = false; done(); });
+  }
+  // Al quitar, el carrito de arriba da un pequeño sacudón.
+  function bumpOut() {
+    const cart = $("#cartBtn");
+    if (!cart || cart.hidden || calm()) return;
+    cart.classList.remove("shrink", "bump"); void cart.offsetWidth; cart.classList.add("shrink");
+  }
+
+  return { REGIONS, enabled, add, addFrom, fly, sellable, maxQty, soldOut, hasStock, fabricsFor, workClick, render, init, refresh, PAGES, rutOk, rutFormat };
 })();

@@ -203,7 +203,7 @@ $("#upcyclingItems").addEventListener("click", e => {
     return;
   }
   const b = e.target.closest(".add-up"); if (!b) return;
-  if (Shop.add(b.dataset.id, "", 1)) Shop.fly(b);
+  Shop.addFrom(b, b.dataset.id, "", 1);
   const msg = b.nextElementSibling; msg.className = "form-msg ok small"; msg.innerHTML = `Agregada al carrito ✓ <a href="#carrito">Ver carrito</a>`;
 });
 $$(".wa-up").forEach(a => setWa(a, `Hola Maca! Me interesa la pieza upcycling «${a.dataset.name}», que vi en tu página. ¿Todavía está disponible?`));
