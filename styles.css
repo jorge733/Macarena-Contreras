@@ -6,7 +6,7 @@
   --serif:"Fraunces",Georgia,serif; --script:"Naughtydogs Script",var(--serif); --sans:"Nunito Sans",system-ui,sans-serif;
   --radius:6px; --gutter:clamp(18px,4vw,48px);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
@@ -96,6 +96,7 @@ main{min-height:70vh}
 .collection.soon h3,.collection.soon .link{opacity:.85}
 .chip.soon{color:var(--muted)}
 .soon-box{grid-column:1/-1;text-align:center;display:grid;gap:.6rem;justify-items:center;padding:2rem 0}
+.btn:active{transform:scale(.97)}
 .soon-box .btn{margin-top:.8rem}
 
 /* Pasos */
@@ -223,6 +224,11 @@ main{min-height:70vh}
 .cart-btn:hover{background:var(--cream)}
 .cart-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #cartCount{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--rose);color:#fff;font-size:.72rem;font-weight:700;line-height:19px;text-align:center}
+.cart-fly{position:fixed;z-index:100;width:18px;height:18px;border-radius:50%;background:var(--rose);box-shadow:0 4px 12px rgba(191,79,65,.45);pointer-events:none;transform:translate(-50%,-50%)}
+.cart-btn.bump{animation:cart-bump .5s ease}
+.cart-btn.bump #cartCount{animation:cart-pop .5s ease}
+@keyframes cart-bump{0%,100%{transform:none}30%{transform:scale(1.22) rotate(-8deg)}55%{transform:scale(.92) rotate(5deg)}80%{transform:scale(1.05)}}
+@keyframes cart-pop{0%,100%{transform:none}40%{transform:scale(1.5)}}
 @media (max-width:860px){.menu-btn{margin-left:0}.cart-btn{margin-left:auto}.cart-btn[hidden]+.menu-btn{margin-left:auto}}
 .buy{display:flex;gap:.8rem;align-items:center;width:100%;margin-top:.4rem}
 .buy .btn{flex:1}
