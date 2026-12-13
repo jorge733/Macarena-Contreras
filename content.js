@@ -68,6 +68,36 @@ window.CONTENT = {
     ],
     "items": [
       {
+        "id": "tmwzmvcmp",
+        "name": "Funda Cat Lady I",
+        "category": "cmwzmsrjp",
+        "availability": "inmediata",
+        "price": 12000,
+        "imgs": [
+          "img/subida-mwzmvz9w-v1no.webp",
+          "img/subida-mwzmw06n-n8j4.webp"
+        ],
+        "desc": "funda de gatitos en tela algodon 15 x 19 cms",
+        "fabricChoice": "none",
+        "stock": 1
+      },
+      {
+        "id": "tmwzmk4jg",
+        "name": "Funda Kindle-Kobo",
+        "category": "cmwzmsrjp",
+        "availability": "pedido",
+        "price": 12000,
+        "imgs": [
+          "img/subida-mwzmq7dn-0fw6.webp"
+        ],
+        "desc": "modelo bridgerton rojo con vuelos de 15 x 19 cms ent ela lona",
+        "fabrics": [
+          "pana-azul",
+          "toile"
+        ],
+        "fabricChoice": "none"
+      },
+      {
         "id": "tmxmh9cr3",
         "name": "Funda kindle kobo | snoopy rayas",
         "category": "cmwzmsrjp",
@@ -226,20 +256,6 @@ window.CONTENT = {
         "stock": 1
       },
       {
-        "id": "tmwzmvcmp",
-        "name": "Funda Cat Lady I",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "imgs": [
-          "img/subida-mwzmvz9w-v1no.webp",
-          "img/subida-mwzmw06n-n8j4.webp"
-        ],
-        "desc": "funda de gatitos en tela algodon 15 x 19 cms",
-        "fabricChoice": "none",
-        "stock": 1
-      },
-      {
         "id": "tmwzmtn1y",
         "name": "Funda Kindle-Kobo | flor celeste",
         "category": "cmwzmsrjp",
@@ -252,22 +268,6 @@ window.CONTENT = {
         "desc": "Coqueto diseño con vuelos en tela lona de 15 x 19 cms",
         "fabricChoice": "none",
         "stock": 1
-      },
-      {
-        "id": "tmwzmk4jg",
-        "name": "Funda Kindle-Kobo",
-        "category": "cmwzmsrjp",
-        "availability": "pedido",
-        "price": 12000,
-        "imgs": [
-          "img/subida-mwzmq7dn-0fw6.webp"
-        ],
-        "desc": "modelo bridgerton rojo con vuelos de 15 x 19 cms ent ela lona",
-        "fabrics": [
-          "pana-azul",
-          "toile"
-        ],
-        "fabricChoice": "none"
       }
     ]
   },
