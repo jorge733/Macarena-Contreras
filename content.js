@@ -326,6 +326,18 @@ window.CONTENT = {
     "intro": "Estas son las telas que tengo ahora. Elige la que más te guste y me la indicas en tu mensaje.",
     "items": [
       {
+        "id": "fmxmi789q",
+        "name": "Bridgerton Beige | Lona",
+        "img": "img/subida-mxmi7lm8-404u.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmi6aa6",
+        "name": "Bridgerton verde | lona",
+        "img": "img/subida-mxmi6u34-jrrk.webp",
+        "available": true
+      },
+      {
         "id": "fmxmgnmbj",
         "name": "Carnaval | impermeable ",
         "img": "img/subida-mxmgpd9b-re8f.webp",
