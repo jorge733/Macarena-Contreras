@@ -106,7 +106,7 @@ export async function sitemap(request, bindings) {
   const items = C.trabajos.items, cats = C.trabajos.categories || [];
   const url = (loc, pri, imgs = []) => `  <url><loc>${esc(loc)}</loc><priority>${pri}</priority>${imgs.map(i => `<image:image><image:loc>${esc(abs(i))}</image:loc></image:image>`).join("")}</url>`;
   const body = [
-    url(`${SITE}/`, "1.0", ["og-image.jpg?v=2"]),
+    url(`${SITE}/`, "1.0", ["og-image.jpg?v=3"]),
     url(`${SITE}/trabajos`, "0.9"),
     url(`${SITE}/telas`, "0.6"),
     url(`${SITE}/upcycling`, "0.6"),

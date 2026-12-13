@@ -66,6 +66,26 @@ window.Shop = (() => {
     return add < qty ? "capped" : true;
   }
 
+  // Animación al agregar: una bolita vuela desde el botón hasta el carrito y el carrito da un saltito.
+  function fly(from) {
+    const cart = $("#cartBtn");
+    if (!cart || cart.hidden) return;
+    const bump = () => { cart.classList.remove("bump"); void cart.offsetWidth; cart.classList.add("bump"); };
+    if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) return bump();
+    const a = from.getBoundingClientRect(), b = cart.getBoundingClientRect();
+    const dot = document.createElement("span");
+    dot.className = "cart-fly";
+    dot.style.left = `${a.left + a.width / 2}px`; dot.style.top = `${a.top + a.height / 2}px`;
+    document.body.append(dot);
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    const anim = dot.animate([
+      { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx * .5}px), calc(-50% + ${dy * .5 - 60}px)) scale(1.15)`, opacity: 1, offset: .5 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.4)`, opacity: .6 }
+    ], { duration: 650, easing: "cubic-bezier(.5,0,.5,1)" });
+    anim.onfinish = () => { dot.remove(); bump(); };
+  }
+
   // Clics dentro de la ficha de un trabajo: cantidad y «Agregar al carrito». Devuelve true si lo atendió.
   function workClick(e, root) {
     const step = e.target.closest("[data-qty]");
@@ -84,6 +104,7 @@ window.Shop = (() => {
     }
     const done = add(w.id, fabric, Number($(".buy output", root).textContent) || 1);
     if (!done) { msg.className = "form-msg bad"; msg.innerHTML = `Ya tienes en el carrito el máximo de este producto (${maxQty(w)}). <a href="#carrito">Ver carrito</a>`; return true; }
+    fly(e.target.closest(".add-cart"));
     msg.className = "form-msg ok"; msg.innerHTML = `${done === "capped" ? `Agregué solo lo que queda (máximo ${maxQty(w)} por pedido)` : "Agregado al carrito"} ✓ <a href="#carrito">Ver carrito</a>`;
     return true;
   }
@@ -314,5 +335,5 @@ window.Shop = (() => {
     addEventListener("storage", e => { if (e.key === KEY) refresh(); });
   }
 
-  return { REGIONS, enabled, add, sellable, maxQty, soldOut, hasStock, fabricsFor, workClick, render, init, refresh, PAGES, rutOk, rutFormat };
+  return { REGIONS, enabled, add, fly, sellable, maxQty, soldOut, hasStock, fabricsFor, workClick, render, init, refresh, PAGES, rutOk, rutFormat };
 })();
