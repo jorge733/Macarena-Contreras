@@ -59,20 +59,72 @@ window.CONTENT = {
         "id": "hobbies",
         "name": "Para tus hobbies",
         "desc": ""
+      },
+      {
+        "id": "cmxmhsqs5",
+        "name": "A pedido",
+        "desc": ""
       }
     ],
     "items": [
       {
-        "id": "tmxmhqo37",
-        "name": "Nuevo trabajo",
-        "category": "cmwzmsrjp",
+        "id": "tmxmhz3wt",
+        "name": "Funda Kindle kobo | lisa acolchada",
+        "category": "cmxmhsqs5",
         "availability": "pedido",
-        "price": null,
-        "fabricChoice": "optional",
-        "fabrics": [],
-        "imgs": [],
+        "price": 12000,
+        "fabricChoice": "required",
+        "fabrics": [
+          "fmxmgnmbj",
+          "fmxmgmith",
+          "fmxmgllh1",
+          "fmxmgkp5w",
+          "fmxmgjl5m",
+          "fmxmgix3d",
+          "fmxmghwxc",
+          "fmxmggojz",
+          "fmxmggd7r",
+          "fmxmg4lo1",
+          "fmxmg3g3b",
+          "fmxmg23ny",
+          "fmxmfyute",
+          "fmxmfx39c",
+          "fmw2wqdpg",
+          "fmw2wwqr7",
+          "pana-azul",
+          "toile",
+          "corazones"
+        ],
+        "imgs": [
+          "img/subida-mxmhzk0a-8rjw.webp"
+        ],
         "stock": null,
-        "desc": ""
+        "desc": "Fundas para kindle o kobo a pedido, para eso una vez comprado el producto me escribes a mi whastapp o yo te contactare inmediatamente para acordar las medidas especiales para ti. "
+      },
+      {
+        "id": "tmxmhqo37",
+        "name": "Fundas kindle kobo CON VUELOS | arma la tuya",
+        "category": "cmxmhsqs5",
+        "availability": "pedido",
+        "price": 12000,
+        "fabricChoice": "required",
+        "fabrics": [
+          "fmxmgix3d",
+          "fmxmghwxc",
+          "fmxmggojz",
+          "fmxmggd7r",
+          "fmxmg4lo1",
+          "fmxmfyute",
+          "fmxmfx39c",
+          "pana-azul",
+          "toile",
+          "corazones"
+        ],
+        "imgs": [
+          "img/subida-mxmht921-wm4o.webp"
+        ],
+        "stock": null,
+        "desc": "Fundas para kindle o kobo a pedido, para eso una vez comprado el producto me escribes a mi whastapp o yo te contactare inmediatamente para acordar las medidas especiales para ti. "
       },
       {
         "id": "tmwzmvcmp",
