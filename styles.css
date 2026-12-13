@@ -229,6 +229,8 @@ main{min-height:70vh}
 .cart-btn.bump #cartCount{animation:cart-pop .5s ease}
 @keyframes cart-bump{0%,100%{transform:none}30%{transform:scale(1.22) rotate(-8deg)}55%{transform:scale(.92) rotate(5deg)}80%{transform:scale(1.05)}}
 @keyframes cart-pop{0%,100%{transform:none}40%{transform:scale(1.5)}}
+.cart-btn.shrink{animation:cart-shrink .45s ease}
+@keyframes cart-shrink{0%,100%{transform:none}35%{transform:scale(.82) rotate(6deg)}65%{transform:scale(1.04) rotate(-4deg)}}
 @media (max-width:860px){.menu-btn{margin-left:0}.cart-btn{margin-left:auto}.cart-btn[hidden]+.menu-btn{margin-left:auto}}
 .buy{display:flex;gap:.8rem;align-items:center;width:100%;margin-top:.4rem}
 .buy .btn{flex:1}
@@ -243,6 +245,9 @@ main{min-height:70vh}
 
 .cart,.checkout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
 .cart-lines{list-style:none;display:grid;gap:1rem}
+.cart-main{display:grid;gap:1rem;justify-items:start}
+.cart-main .cart-lines{width:100%}
+.cart-clear{font-size:.9rem;padding:.3rem 0}
 .cart-lines li{display:grid;grid-template-columns:84px 1fr auto;gap:1rem;align-items:start;padding:1rem;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
 .cart-img{display:block;width:84px;height:84px;border-radius:10px;overflow:hidden;background:var(--cream)}
 .cart-img img{width:100%;height:100%;object-fit:cover}
