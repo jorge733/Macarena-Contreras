@@ -21,6 +21,11 @@ window.CONTENT = {
     "intro": "Estos son algunos trabajos que he hecho. La mayoría son **a pedido**: eliges el modelo y la tela, y lo hago para ti.",
     "categories": [
       {
+        "id": "cmxmhsqs5",
+        "name": "A pedido",
+        "desc": ""
+      },
+      {
         "id": "cmwzmsrjp",
         "name": "Para lectores",
         "desc": ""
@@ -41,16 +46,6 @@ window.CONTENT = {
         "desc": ""
       },
       {
-        "id": "paseo",
-        "name": "Para el paseo",
-        "desc": ""
-      },
-      {
-        "id": "estudio",
-        "name": "Para el estudio",
-        "desc": ""
-      },
-      {
         "id": "mamas",
         "name": "Para mamás",
         "desc": ""
@@ -58,11 +53,6 @@ window.CONTENT = {
       {
         "id": "hobbies",
         "name": "Para tus hobbies",
-        "desc": ""
-      },
-      {
-        "id": "cmxmhsqs5",
-        "name": "A pedido",
         "desc": ""
       }
     ],
