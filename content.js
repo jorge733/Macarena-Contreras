@@ -36,8 +36,8 @@ window.CONTENT = {
         "desc": ""
       },
       {
-        "id": "estudio",
-        "name": "Para el estudio",
+        "id": "ninos",
+        "name": "Para niños",
         "desc": ""
       },
       {
@@ -46,18 +46,13 @@ window.CONTENT = {
         "desc": ""
       },
       {
+        "id": "estudio",
+        "name": "Para el estudio",
+        "desc": ""
+      },
+      {
         "id": "mamas",
         "name": "Para mamás",
-        "desc": ""
-      },
-      {
-        "id": "ninos",
-        "name": "Para niños",
-        "desc": ""
-      },
-      {
-        "id": "patrones",
-        "name": "Patrones",
         "desc": ""
       },
       {
@@ -67,6 +62,18 @@ window.CONTENT = {
       }
     ],
     "items": [
+      {
+        "id": "tmxmhqo37",
+        "name": "Nuevo trabajo",
+        "category": "cmwzmsrjp",
+        "availability": "pedido",
+        "price": null,
+        "fabricChoice": "optional",
+        "fabrics": [],
+        "imgs": [],
+        "stock": null,
+        "desc": ""
+      },
       {
         "id": "tmwzmvcmp",
         "name": "Funda Cat Lady I",
