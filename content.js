@@ -326,6 +326,24 @@ window.CONTENT = {
     "intro": "Estas son las telas que tengo ahora. Elige la que más te guste y me la indicas en tu mensaje.",
     "items": [
       {
+        "id": "fmxmibtn9",
+        "name": "Fantasy Dragon | impermeable",
+        "img": "img/subida-mxmictob-0ii8.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmiaf2r",
+        "name": "Mickey y minie blue | Lona",
+        "img": "img/subida-mxmibguf-lno0.webp",
+        "available": true
+      },
+      {
+        "id": "fmxmi925k",
+        "name": "Stranger things | impermebale",
+        "img": "img/subida-mxmia0s1-c1fm.webp",
+        "available": true
+      },
+      {
         "id": "fmxmi789q",
         "name": "Bridgerton Beige | Lona",
         "img": "img/subida-mxmi7lm8-404u.webp",
