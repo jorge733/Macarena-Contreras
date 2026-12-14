@@ -59,12 +59,17 @@ window.CONTENT = {
     "items": [
       {
         "id": "tmxmhz3wt",
-        "name": "Funda Kindle kobo | lisa acolchada",
+        "name": "Funda Kindle kobo | LISA acolchada",
         "category": "cmxmhsqs5",
         "availability": "pedido",
         "price": 12000,
         "fabricChoice": "required",
         "fabrics": [
+          "fmxmibtn9",
+          "fmxmiaf2r",
+          "fmxmi925k",
+          "fmxmi789q",
+          "fmxmi6aa6",
           "fmxmgnmbj",
           "fmxmgmith",
           "fmxmgllh1",
