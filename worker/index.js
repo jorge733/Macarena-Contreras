@@ -125,7 +125,13 @@ export default {
     env = bindings;
     // Los correos se mandan después de responder; cada solicitud usa su propio contexto.
     const later = p => (context?.waitUntil ? context.waitUntil(p) : p);
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url), { pathname } = url;
+    // pajarita.cl (sin www) lleva a www.pajarita.cl, la dirección que Google indexa. Las páginas pasan todas por aquí
+    // (ver run_worker_first en wrangler.jsonc); /api/* no se redirige para no cortar los avisos de pago de Flow.
+    if (url.hostname === "pajarita.cl" && !pathname.startsWith("/api/")) {
+      url.hostname = "www.pajarita.cl";
+      return Response.redirect(url.toString(), 301);
+    }
     if (pathname === "/api/admin") return admin(request, later);
     if (Object.hasOwn(SHOP, pathname)) return shopRoute(request, SHOP[pathname], later);
     if (pathname === "/api/flow/confirm" && request.method === "POST") {
