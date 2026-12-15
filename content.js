@@ -221,9 +221,9 @@ window.CONTENT = {
     ]
   },
   "upcycling": {
-    "eyebrow": "",
-    "title": "",
-    "intro": "",
+    "eyebrow": "gdr",
+    "title": "rrrr",
+    "intro": "ggggggggggggggg",
     "homeEyebrow": "Patrones vintage de tejido",
     "homeTitle": " Hermoso diseños vintage de tu niñez",
     "homeText": "Mira el catalogo de patrones de los años 80 de los dibujos de la época, se ofrece el patrón del diseño de la caricatura para ser tejido a palillo o crochet con la técnica INTARSIA. ",
