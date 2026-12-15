@@ -31,11 +31,6 @@ window.CONTENT = {
         "desc": ""
       },
       {
-        "id": "trabajo",
-        "name": "Para el trabajo",
-        "desc": ""
-      },
-      {
         "id": "ninos",
         "name": "Para niños",
         "desc": ""
@@ -112,146 +107,6 @@ window.CONTENT = {
         "desc": "Fundas para kindle o kobo a pedido, para eso una vez comprado el producto me escribes a mi whastapp o yo te contactare inmediatamente para acordar las medidas especiales para ti. "
       },
       {
-        "id": "tmwzmvcmp",
-        "name": "Funda Cat Lady I",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "imgs": [
-          "img/subida-mwzmvz9w-v1no.webp",
-          "img/subida-mwzmw06n-n8j4.webp"
-        ],
-        "desc": "funda de gatitos en tela algodon 15 x 19 cms",
-        "fabricChoice": "none",
-        "stock": 1
-      },
-      {
-        "id": "tmwzmk4jg",
-        "name": "Funda Kindle-Kobo",
-        "category": "cmwzmsrjp",
-        "availability": "pedido",
-        "price": 12000,
-        "imgs": [
-          "img/subida-mwzmq7dn-0fw6.webp"
-        ],
-        "desc": "modelo bridgerton rojo con vuelos de 15 x 19 cms ent ela lona",
-        "fabrics": [
-          "pana-azul",
-          "toile"
-        ],
-        "fabricChoice": "none"
-      },
-      {
-        "id": "tmxmh9cr3",
-        "name": "Funda kindle kobo | snoopy rayas",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmh9pit-ujnh.webp",
-          "img/subida-mxmh9pct-zyf2.webp"
-        ],
-        "stock": 1,
-        "desc": ""
-      },
-      {
-        "id": "tmxmh6uvh",
-        "name": "Funda kindle kobo | snoopy y amigos",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 8900,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmh79zo-1ot2.webp",
-          "img/subida-mxmh7a0a-w1f3.webp",
-          "img/subida-mxmh79zq-3pgj.webp",
-          "img/subida-mxmh79zj-lscs.webp"
-        ],
-        "stock": 4,
-        "desc": ""
-      },
-      {
-        "id": "tmxmh4z2y",
-        "name": "funda kindle kobo | Frida",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmh5bk7-82oq.webp",
-          "img/subida-mxmh5bah-akg0.webp"
-        ],
-        "stock": 1,
-        "desc": "funda frida 15 x 19 cms "
-      },
-      {
-        "id": "tmxmh185i",
-        "name": "Funda kindle kobo | magic harry",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 8900,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmh200l-kwh0.webp"
-        ],
-        "stock": 4,
-        "desc": "funda de 15 x 19 cms"
-      },
-      {
-        "id": "tmxmgyqnv",
-        "name": "Funda Kindle kobo | harry potter",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 8900,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmgz97k-79nm.webp",
-          "img/subida-mxmgz93z-pjfd.webp"
-        ],
-        "stock": 2,
-        "desc": "tamaño 15 x 19 cms"
-      },
-      {
-        "id": "tmxmgqmnf",
-        "name": "Funda Kindle kobo | peces",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmgrya3-eij4.webp",
-          "img/subida-mxmgrxw0-8owb.webp"
-        ],
-        "stock": 1,
-        "desc": "funda impermeable medidas 15 x 19 cms unico diseño"
-      },
-      {
-        "id": "tmxj85ivi",
-        "name": "Funda Ipad/Tablet",
-        "category": "trabajo",
-        "availability": "pedido",
-        "price": 16000,
-        "fabricChoice": "optional",
-        "fabrics": [
-          "fmw2wqdpg",
-          "pana-azul",
-          "toile",
-          "corazones"
-        ],
-        "imgs": [
-          "img/subida-mxj85y95-pcx6.webp",
-          "img/subida-mxj85xx7-713s.webp"
-        ],
-        "desc": ""
-      },
-      {
         "id": "tmxj7ofyk",
         "name": "Deco nombres",
         "category": "ninos",
@@ -270,48 +125,6 @@ window.CONTENT = {
           "img/subida-mxj82hk9-q0aa.webp"
         ],
         "desc": "Hermosos nombres decorativos personalizados con el nombre de beé, tambien se hacen palafras, frases o el nombre de tu tienda. Considera que el nombre es estrictamente para ser colgado. Más de 10 colores para elegir. "
-      },
-      {
-        "id": "tmwzn7r6o",
-        "name": "Maxi Candy",
-        "category": "belleza",
-        "availability": "pedido",
-        "price": 14000,
-        "imgs": [
-          "img/subida-mwzn874z-d0ei.webp"
-        ],
-        "desc": "",
-        "fabrics": [
-          "pana-azul",
-          "toile"
-        ]
-      },
-      {
-        "id": "tmwzmyylx",
-        "name": "Cat Lady II",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "imgs": [
-          "img/subida-mwzmzdhb-fyhh.webp"
-        ],
-        "desc": "Funda de algodon 15 x 19 cms",
-        "fabricChoice": "none",
-        "stock": 1
-      },
-      {
-        "id": "tmwzmtn1y",
-        "name": "Funda Kindle-Kobo | flor celeste",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "imgs": [
-          "img/subida-mwzmu2lz-besc.webp",
-          "img/subida-mwzmu31t-rjls.webp"
-        ],
-        "desc": "Coqueto diseño con vuelos en tela lona de 15 x 19 cms",
-        "fabricChoice": "none",
-        "stock": 1
       }
     ]
   },
