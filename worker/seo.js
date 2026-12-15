@@ -2,6 +2,10 @@
 // Google no distingue las páginas que cambian solo el #ancla, así que estas rutas devuelven el mismo index.html
 // con título, descripción, canonical y datos de producto propios; app.js muestra la sección que corresponde.
 // Todo sale de content.js (el que edita el panel), así que no hay nada que regenerar al guardar.
+// Además, worker/prerender.js pone en el HTML el contenido de la sección (nombre, precio, descripción, catálogo…),
+// para que Google lo lea sin ejecutar JavaScript y no confunda unas páginas con otras.
+import { prerender } from "./prerender.js";
+
 const SITE = "https://www.pajarita.cl";
 const abs = p => (/^https?:/.test(p) ? p : `${SITE}/${String(p || "").replace(/^\//, "")}`);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -43,7 +47,8 @@ async function page(request, bindings, build) {
   const made = build(C);
   if (!made) return Response.redirect(`${SITE}/trabajos`, 301);
   const shell = await bindings.ASSETS.fetch(new Request(`${origin}/`));
-  let html = setMeta(await shell.text(), made.meta);
+  let html = made.meta ? setMeta(await shell.text(), made.meta) : await shell.text();
+  if (made.view) html = prerender(html, C, made.view);
   if (made.ld) html = html.replace("</head>", () => `${jsonLd(made.ld)}</head>`);
   return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
 }
@@ -72,13 +77,15 @@ const FIXED = {
 };
 
 export function route(pathname, request, bindings) {
+  // Portada: mismo título y canonical de index.html, con el contenido del inicio ya escrito.
+  if (pathname === "/") return page(request, bindings, () => ({ meta: null, view: { section: "inicio" } }));
   // /upcycling era el nombre antiguo de la sección de patrones: redirige para no romper enlaces ni lo que Google ya tiene.
   if (/^\/upcycling(\/.*)?$/.test(pathname)) return Response.redirect(`${SITE}/patrones`, 301);
   const m = pathname.match(/^\/(trabajos?|telas|patrones|como-comprar|sobre-mi|contacto)(?:\/([^/]+))?\/?$/);
   if (!m) return null;
   if (m[1] !== "trabajo" && m[1] !== "trabajos") {
     if (m[2]) return Response.redirect(`${SITE}/${m[1]}`, 301);
-    return page(request, bindings, C => FIXED[m[1]](C));
+    return page(request, bindings, C => ({ ...FIXED[m[1]](C), view: { section: m[1] } }));
   }
   let id = m[2];
   try { id = id && decodeURIComponent(id); } catch { return null; }
@@ -90,16 +97,18 @@ export function route(pathname, request, bindings) {
       const text = clean(w.desc) || `${w.name}${cat?.name ? ` (${cat.name.toLowerCase()})` : ""}, hecho a mano en Chile por Pajarita. Elige tu tela y pide por WhatsApp.`;
       const ld = { "@context": "https://schema.org", "@type": "Product", name: w.name, description: cut(text, 500), image: imgs, category: cat?.name, brand: { "@type": "Brand", name: "Pajarita" } };
       if (w.price) ld.offers = { "@type": "Offer", url, priceCurrency: "CLP", price: String(w.price), availability: w.availability === "inmediata" ? "https://schema.org/InStock" : "https://schema.org/PreOrder", seller: { "@type": "Organization", name: "Pajarita" } };
-      return { meta: { title: `${w.name} hecho a mano · Pajarita`, desc: cut(`${w.name}${w.price ? ` desde $${Number(w.price).toLocaleString("es-CL")}` : ""}. ${text}`, 160), url, image: imgs[0] }, ld };
+      return { meta: { title: `${w.name} hecho a mano · Pajarita`, desc: cut(`${w.name}${w.price ? ` desde $${Number(w.price).toLocaleString("es-CL")}` : ""}. ${text}`, 160), url, image: imgs[0] }, ld, view: { section: "trabajo", work: w } };
     });
   }
   if (!id) return page(request, bindings, () => ({ meta: {
     title: "Mis trabajos · Fundas, neceseres y estuches hechos a mano · Pajarita",
-    desc: "Catálogo de Pajarita: fundas para libros y tablets, neceseres, estuches y nombres decorativos de tela hechos a mano en Chile.", url: `${SITE}/trabajos` } }));
+    desc: "Catálogo de Pajarita: fundas para libros y tablets, neceseres, estuches y nombres decorativos de tela hechos a mano en Chile.", url: `${SITE}/trabajos` },
+    view: { section: "trabajos" } }));
   return page(request, bindings, C => {
     const cat = (C.trabajos.categories || []).find(c => c.id === id); if (!cat) return null;
     return { meta: { title: `${cat.name} · Hecho a mano · Pajarita`, url: `${SITE}/trabajos/${encodeURIComponent(cat.id)}`,
-      desc: cut(clean(cat.desc) || `${cat.name}: trabajos de tela hechos a mano en Chile por Pajarita. Elige tu tela y pide por WhatsApp.`, 160) } };
+      desc: cut(clean(cat.desc) || `${cat.name}: trabajos de tela hechos a mano en Chile por Pajarita. Elige tu tela y pide por WhatsApp.`, 160) },
+      view: { section: "trabajos", filter: cat.id } };
   });
 }
 
