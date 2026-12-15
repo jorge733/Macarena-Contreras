@@ -228,7 +228,7 @@ window.CONTENT = {
     "homeTitle": " Hermoso diseños vintage de tu niñez",
     "homeText": "Mira el catalogo de patrones de los años 80 de los dibujos de la época, se ofrece el patrón del diseño de la caricatura para ser tejido a palillo o crochet con la técnica INTARSIA. ",
     "homeButton": "Ver catalogo",
-    "homeImage": "img/subida-mxp4eqih-ry7m.webp",
+    "homeImage": "img/subida-mxp80yl1-k0il.webp",
     "items": []
   },
   "comprar": {
