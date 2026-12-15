@@ -10,8 +10,8 @@ window.CONTENT = {
   "hero": {
     "eyebrow": "Hecho a mano en Chile",
     "title": "una pajarita",
-    "titleEm": "con muchas ideas",
-    "lead": "¡Bienvenidos a Pajarita! ♡\nUn espacio donde la creatividad se transforma en tela. Encuentra fundas, estuches, bolsos y piezas textiles hechas con dedicación, disponibles en stock limitado y también a pedido. Envios a todo Chile y extranjero.",
+    "titleEm": "armando su propio nido de telas",
+    "lead": "¡Bienvenidos al nido! ♡\nEn Pajarita creamos un pequeño mundo de objetos textiles pensados para acompañar la infancia. Encontrarás creaciones para bebés, accesorios para jugar e imaginar, detalles para decorar espacios y productos para acompañar las aventuras del colegio.\n\nCada pieza está hecha con dedicación, combinando telas, colores y detalles que hacen de cada creación algo especial. Pasa, ponte cómoda. ♡",
     "button": "Ver mis trabajos",
     "image": "img/subida-mwzlz4tn-ca16.webp"
   },
