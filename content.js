@@ -39,6 +39,11 @@ window.CONTENT = {
         "id": "cmxp5hzx6",
         "name": "Decora tu nido",
         "desc": "decoración infantil"
+      },
+      {
+        "id": "cmxp61ua3",
+        "name": "Lifestyle Birdie",
+        "desc": "fundas, cosmetiqueros y journals"
       }
     ],
     "items": [
