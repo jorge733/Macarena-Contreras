@@ -22,93 +22,29 @@ window.CONTENT = {
     "categories": [
       {
         "id": "cmxmhsqs5",
-        "name": "A pedido",
-        "desc": ""
+        "name": "En el nido",
+        "desc": "artículos para bebes"
       },
       {
-        "id": "cmwzmsrjp",
-        "name": "Para lectores",
-        "desc": ""
+        "id": "cmxp5ercf",
+        "name": "Alas y Aventuras",
+        "desc": "para jugar con imaginacion "
       },
       {
-        "id": "ninos",
-        "name": "Para niños",
-        "desc": ""
+        "id": "cmxp5hdbu",
+        "name": "Pajaritos al Cole",
+        "desc": "etiquetas y estuches personalizados"
       },
       {
-        "id": "mamas",
-        "name": "Para mamás",
-        "desc": ""
+        "id": "cmxp5hzx6",
+        "name": "Decora tu nido",
+        "desc": "decoración infantil"
       }
     ],
     "items": [
       {
-        "id": "tmxmhz3wt",
-        "name": "Funda Kindle kobo | LISA acolchada",
-        "category": "cmxmhsqs5",
-        "availability": "pedido",
-        "price": 12000,
-        "fabricChoice": "required",
-        "fabrics": [
-          "fmxmibtn9",
-          "fmxmiaf2r",
-          "fmxmi925k",
-          "fmxmi789q",
-          "fmxmi6aa6",
-          "fmxmgnmbj",
-          "fmxmgmith",
-          "fmxmgllh1",
-          "fmxmgkp5w",
-          "fmxmgjl5m",
-          "fmxmgix3d",
-          "fmxmghwxc",
-          "fmxmggojz",
-          "fmxmggd7r",
-          "fmxmg4lo1",
-          "fmxmg3g3b",
-          "fmxmg23ny",
-          "fmxmfyute",
-          "fmxmfx39c",
-          "fmw2wqdpg",
-          "fmw2wwqr7",
-          "pana-azul",
-          "toile",
-          "corazones"
-        ],
-        "imgs": [
-          "img/subida-mxmhzk0a-8rjw.webp"
-        ],
-        "stock": null,
-        "desc": "Fundas para kindle o kobo a pedido, para eso una vez comprado el producto me escribes a mi whastapp o yo te contactare inmediatamente para acordar las medidas especiales para ti. "
-      },
-      {
-        "id": "tmxmhqo37",
-        "name": "Fundas kindle kobo CON VUELOS | arma la tuya",
-        "category": "cmxmhsqs5",
-        "availability": "pedido",
-        "price": 12000,
-        "fabricChoice": "required",
-        "fabrics": [
-          "fmxmgix3d",
-          "fmxmghwxc",
-          "fmxmggojz",
-          "fmxmggd7r",
-          "fmxmg4lo1",
-          "fmxmfyute",
-          "fmxmfx39c",
-          "pana-azul",
-          "toile",
-          "corazones"
-        ],
-        "imgs": [
-          "img/subida-mxmht921-wm4o.webp"
-        ],
-        "stock": null,
-        "desc": "Fundas para kindle o kobo a pedido, para eso una vez comprado el producto me escribes a mi whastapp o yo te contactare inmediatamente para acordar las medidas especiales para ti. "
-      },
-      {
         "id": "tmxj7ofyk",
-        "name": "Deco nombres",
+        "name": "Deco  | el nombre de tus pajaritos",
         "category": "ninos",
         "availability": "pedido",
         "price": null,
