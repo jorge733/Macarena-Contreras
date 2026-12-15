@@ -468,13 +468,13 @@ window.CONTENT = {
   },
   "upcycling": {
     "eyebrow": "",
-    "title": "Productos Upcycling",
-    "intro": "mira el catalogo de productos realizados con prendas rescatadas. Cada uno es un **diseño único e irrepetible**: cuando se vende, no vuelve.",
-    "homeEyebrow": "diseños que no se repiten",
-    "homeTitle": "Cuando los materiales encuentran una nueva manera de ser.",
-    "homeText": "Recuperamos textiles y los transformamos en nuevos objetos, combinando creatividad, diseño y funcionalidad. Piezas únicas que dan una segunda vida a los materiales y nuevas posibilidades a lo que ya existe.\n\n",
+    "title": "",
+    "intro": "",
+    "homeEyebrow": "Patrones vintage de tejido",
+    "homeTitle": " Hermoso diseños vintage de tu niñez",
+    "homeText": "Mira el catalogo de patrones de los años 80 de los dibujos de la época, se ofrece el patrón del diseño de la caricatura para ser tejido a palillo o crochet con la técnica INTARSIA. ",
     "homeButton": "Ver catalogo",
-    "homeImage": "img/subida-mx6ro86d-yffa.webp",
+    "homeImage": "img/subida-mxp4eqih-ry7m.webp",
     "items": []
   },
   "comprar": {
