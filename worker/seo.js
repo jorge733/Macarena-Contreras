@@ -56,8 +56,8 @@ const FIXED = {
       desc: cut(`Telas disponibles en Pajarita para tus fundas, neceseres y estuches hechos a mano${names.length ? `: ${names.join(", ")}` : ""}. Elige tu estampado y pide por WhatsApp.`, 160),
       image: (C.telas.items || []).find(f => f.available && f.img)?.img && abs(C.telas.items.find(f => f.available && f.img).img) } };
   },
-  upcycling: C => ({ meta: { title: "Productos upcycling · Piezas únicas hechas con prendas rescatadas · Pajarita", url: `${SITE}/upcycling`,
-    desc: "Piezas únicas de upcycling hechas a mano en Chile con prendas rescatadas: diseños irrepetibles que dan una segunda vida a los textiles. Pide por WhatsApp.",
+  upcycling: C => ({ meta: { title: "Patrones · Pajarita", url: `${SITE}/upcycling`,
+    desc: "Patrones de tejido de Pajarita, para tejer a palillo o crochet. Pide por WhatsApp.",
     image: (() => { const f = (C.upcycling.items || []).map(u => (Array.isArray(u.imgs) && u.imgs[0]) || u.img).find(Boolean); return f && abs(f); })() } }),
   "sobre-mi": C => ({ meta: { title: "Sobre mí · Maca, la creadora de Pajarita", url: `${SITE}/sobre-mi`,
     desc: cut(clean(C.sobre.text) || "Conoce a Maca, quien diseña y confecciona a mano todas las piezas de Pajarita en Chile.", 160),
