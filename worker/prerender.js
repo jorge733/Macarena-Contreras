@@ -83,7 +83,7 @@ const FILL = {
     <h3>${esc(f.name)}</h3>
   </div>`).join(""),
   }),
-  upcycling: C => ({
+  patrones: C => ({
     upcyclingItems: (C.upcycling?.items || []).map((u, i) => `
   <div class="card up${u.sold ? " out" : ""}">
     <div class="card-img">${photosOf(u)[0] ? `<img ${i > 3 ? 'loading="lazy" ' : ""}src="${esc(photosOf(u)[0])}" alt="${esc(u.name)}">` : ""}</div>

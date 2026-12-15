@@ -10,8 +10,8 @@ window.CONTENT = {
   "hero": {
     "eyebrow": "Hecho a mano en Chile",
     "title": "una pajarita",
-    "titleEm": "con muchas ideas",
-    "lead": "¡Bienvenidos a Pajarita! ♡\nUn espacio donde la creatividad se transforma en tela. Encuentra fundas, estuches, bolsos y piezas textiles hechas con dedicación, disponibles en stock limitado y también a pedido. Envios a todo Chile y extranjero.",
+    "titleEm": "armando su propio nido de telas",
+    "lead": "¡Bienvenidos al nido! ♡\nEn Pajarita creamos un pequeño mundo de objetos textiles pensados para acompañar la infancia. Encontrarás creaciones para bebés, accesorios para jugar e imaginar, detalles para decorar espacios y productos para acompañar las aventuras del colegio.\n\nCada pieza está hecha con dedicación, combinando telas, colores y detalles que hacen de cada creación algo especial. Pasa, ponte cómoda. ♡",
     "button": "Ver mis trabajos",
     "image": "img/subida-mwzlz4tn-ca16.webp"
   },
@@ -22,249 +22,30 @@ window.CONTENT = {
     "categories": [
       {
         "id": "cmxmhsqs5",
-        "name": "A pedido",
-        "desc": ""
+        "name": "En el nido",
+        "desc": "artículos para bebes"
       },
       {
-        "id": "cmwzmsrjp",
-        "name": "Para lectores",
-        "desc": ""
+        "id": "cmxp5ercf",
+        "name": "Alas y Aventuras",
+        "desc": "para jugar con imaginacion "
       },
       {
-        "id": "belleza",
-        "name": "Para belleza y accesorios",
-        "desc": ""
+        "id": "cmxp5hdbu",
+        "name": "Pajaritos al Cole",
+        "desc": "etiquetas y estuches personalizados"
       },
       {
-        "id": "trabajo",
-        "name": "Para el trabajo",
-        "desc": ""
-      },
-      {
-        "id": "ninos",
-        "name": "Para niños",
-        "desc": ""
-      },
-      {
-        "id": "mamas",
-        "name": "Para mamás",
-        "desc": ""
-      },
-      {
-        "id": "hobbies",
-        "name": "Para tus hobbies",
-        "desc": ""
+        "id": "cmxp5hzx6",
+        "name": "Decora tu nido",
+        "desc": "decoración infantil"
       }
     ],
     "items": [
       {
-        "id": "tmxmhz3wt",
-        "name": "Funda Kindle kobo | LISA acolchada",
-        "category": "cmxmhsqs5",
-        "availability": "pedido",
-        "price": 12000,
-        "fabricChoice": "required",
-        "fabrics": [
-          "fmxmibtn9",
-          "fmxmiaf2r",
-          "fmxmi925k",
-          "fmxmi789q",
-          "fmxmi6aa6",
-          "fmxmgnmbj",
-          "fmxmgmith",
-          "fmxmgllh1",
-          "fmxmgkp5w",
-          "fmxmgjl5m",
-          "fmxmgix3d",
-          "fmxmghwxc",
-          "fmxmggojz",
-          "fmxmggd7r",
-          "fmxmg4lo1",
-          "fmxmg3g3b",
-          "fmxmg23ny",
-          "fmxmfyute",
-          "fmxmfx39c",
-          "fmw2wqdpg",
-          "fmw2wwqr7",
-          "pana-azul",
-          "toile",
-          "corazones"
-        ],
-        "imgs": [
-          "img/subida-mxmhzk0a-8rjw.webp"
-        ],
-        "stock": null,
-        "desc": "Fundas para kindle o kobo a pedido, para eso una vez comprado el producto me escribes a mi whastapp o yo te contactare inmediatamente para acordar las medidas especiales para ti. "
-      },
-      {
-        "id": "tmxmhqo37",
-        "name": "Fundas kindle kobo CON VUELOS | arma la tuya",
-        "category": "cmxmhsqs5",
-        "availability": "pedido",
-        "price": 12000,
-        "fabricChoice": "required",
-        "fabrics": [
-          "fmxmgix3d",
-          "fmxmghwxc",
-          "fmxmggojz",
-          "fmxmggd7r",
-          "fmxmg4lo1",
-          "fmxmfyute",
-          "fmxmfx39c",
-          "pana-azul",
-          "toile",
-          "corazones"
-        ],
-        "imgs": [
-          "img/subida-mxmht921-wm4o.webp"
-        ],
-        "stock": null,
-        "desc": "Fundas para kindle o kobo a pedido, para eso una vez comprado el producto me escribes a mi whastapp o yo te contactare inmediatamente para acordar las medidas especiales para ti. "
-      },
-      {
-        "id": "tmwzmvcmp",
-        "name": "Funda Cat Lady I",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "imgs": [
-          "img/subida-mwzmvz9w-v1no.webp",
-          "img/subida-mwzmw06n-n8j4.webp"
-        ],
-        "desc": "funda de gatitos en tela algodon 15 x 19 cms",
-        "fabricChoice": "none",
-        "stock": 1
-      },
-      {
-        "id": "tmwzmk4jg",
-        "name": "Funda Kindle-Kobo",
-        "category": "cmwzmsrjp",
-        "availability": "pedido",
-        "price": 12000,
-        "imgs": [
-          "img/subida-mwzmq7dn-0fw6.webp"
-        ],
-        "desc": "modelo bridgerton rojo con vuelos de 15 x 19 cms ent ela lona",
-        "fabrics": [
-          "pana-azul",
-          "toile"
-        ],
-        "fabricChoice": "none"
-      },
-      {
-        "id": "tmxmh9cr3",
-        "name": "Funda kindle kobo | snoopy rayas",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmh9pit-ujnh.webp",
-          "img/subida-mxmh9pct-zyf2.webp"
-        ],
-        "stock": 1,
-        "desc": ""
-      },
-      {
-        "id": "tmxmh6uvh",
-        "name": "Funda kindle kobo | snoopy y amigos",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 8900,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmh79zo-1ot2.webp",
-          "img/subida-mxmh7a0a-w1f3.webp",
-          "img/subida-mxmh79zq-3pgj.webp",
-          "img/subida-mxmh79zj-lscs.webp"
-        ],
-        "stock": 4,
-        "desc": ""
-      },
-      {
-        "id": "tmxmh4z2y",
-        "name": "funda kindle kobo | Frida",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmh5bk7-82oq.webp",
-          "img/subida-mxmh5bah-akg0.webp"
-        ],
-        "stock": 1,
-        "desc": "funda frida 15 x 19 cms "
-      },
-      {
-        "id": "tmxmh185i",
-        "name": "Funda kindle kobo | magic harry",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 8900,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmh200l-kwh0.webp"
-        ],
-        "stock": 4,
-        "desc": "funda de 15 x 19 cms"
-      },
-      {
-        "id": "tmxmgyqnv",
-        "name": "Funda Kindle kobo | harry potter",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 8900,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmgz97k-79nm.webp",
-          "img/subida-mxmgz93z-pjfd.webp"
-        ],
-        "stock": 2,
-        "desc": "tamaño 15 x 19 cms"
-      },
-      {
-        "id": "tmxmgqmnf",
-        "name": "Funda Kindle kobo | peces",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "fabricChoice": "none",
-        "fabrics": [],
-        "imgs": [
-          "img/subida-mxmgrya3-eij4.webp",
-          "img/subida-mxmgrxw0-8owb.webp"
-        ],
-        "stock": 1,
-        "desc": "funda impermeable medidas 15 x 19 cms unico diseño"
-      },
-      {
-        "id": "tmxj85ivi",
-        "name": "Funda Ipad/Tablet",
-        "category": "trabajo",
-        "availability": "pedido",
-        "price": 16000,
-        "fabricChoice": "optional",
-        "fabrics": [
-          "fmw2wqdpg",
-          "pana-azul",
-          "toile",
-          "corazones"
-        ],
-        "imgs": [
-          "img/subida-mxj85y95-pcx6.webp",
-          "img/subida-mxj85xx7-713s.webp"
-        ],
-        "desc": ""
-      },
-      {
         "id": "tmxj7ofyk",
-        "name": "Deco nombres",
-        "category": "ninos",
+        "name": "Deco  | el nombre de tus pajaritos",
+        "category": "cmxp5hzx6",
         "availability": "pedido",
         "price": null,
         "fabricChoice": "none",
@@ -280,48 +61,6 @@ window.CONTENT = {
           "img/subida-mxj82hk9-q0aa.webp"
         ],
         "desc": "Hermosos nombres decorativos personalizados con el nombre de beé, tambien se hacen palafras, frases o el nombre de tu tienda. Considera que el nombre es estrictamente para ser colgado. Más de 10 colores para elegir. "
-      },
-      {
-        "id": "tmwzn7r6o",
-        "name": "Maxi Candy",
-        "category": "belleza",
-        "availability": "pedido",
-        "price": 14000,
-        "imgs": [
-          "img/subida-mwzn874z-d0ei.webp"
-        ],
-        "desc": "",
-        "fabrics": [
-          "pana-azul",
-          "toile"
-        ]
-      },
-      {
-        "id": "tmwzmyylx",
-        "name": "Cat Lady II",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "imgs": [
-          "img/subida-mwzmzdhb-fyhh.webp"
-        ],
-        "desc": "Funda de algodon 15 x 19 cms",
-        "fabricChoice": "none",
-        "stock": 1
-      },
-      {
-        "id": "tmwzmtn1y",
-        "name": "Funda Kindle-Kobo | flor celeste",
-        "category": "cmwzmsrjp",
-        "availability": "inmediata",
-        "price": 12000,
-        "imgs": [
-          "img/subida-mwzmu2lz-besc.webp",
-          "img/subida-mwzmu31t-rjls.webp"
-        ],
-        "desc": "Coqueto diseño con vuelos en tela lona de 15 x 19 cms",
-        "fabricChoice": "none",
-        "stock": 1
       }
     ]
   },
@@ -478,85 +217,14 @@ window.CONTENT = {
   },
   "upcycling": {
     "eyebrow": "",
-    "title": "Productos Upcycling",
-    "intro": "mira el catalogo de productos realizados con prendas rescatadas. Cada uno es un **diseño único e irrepetible**: cuando se vende, no vuelve.",
-    "homeEyebrow": "diseños que no se repiten",
-    "homeTitle": "Cuando los materiales encuentran una nueva manera de ser.",
-    "homeText": "Recuperamos textiles y los transformamos en nuevos objetos, combinando creatividad, diseño y funcionalidad. Piezas únicas que dan una segunda vida a los materiales y nuevas posibilidades a lo que ya existe.\n\n",
+    "title": "",
+    "intro": "",
+    "homeEyebrow": "Patrones vintage de tejido",
+    "homeTitle": " Hermoso diseños vintage de tu niñez",
+    "homeText": "Mira el catalogo de patrones de los años 80 de los dibujos de la época, se ofrece el patrón del diseño de la caricatura para ser tejido a palillo o crochet con la técnica INTARSIA. ",
     "homeButton": "Ver catalogo",
-    "homeImage": "img/subida-mx6ro86d-yffa.webp",
-    "items": [
-      {
-        "id": "umxjjlwdr",
-        "name": "Funda Libro XL |  Vintage",
-        "price": 13500,
-        "desc": "funda libros para tamaño XL ejemplo alas de sangre, confdeccionada con tela de muetrario de tapiz de los años 90. ",
-        "sold": false,
-        "imgs": [
-          "img/subida-mxjjn1yu-6vba.webp"
-        ]
-      },
-      {
-        "id": "umxjjdzn9",
-        "name": "Funda Libros Africa",
-        "price": 14000,
-        "desc": "Funda para libros tamaño XL (para libros como alas de sangre, alas de hierro etc) con tela africana ex falda.UNICO DISEÑO",
-        "sold": false,
-        "imgs": [
-          "img/subida-mxjjg08u-x8w3.webp"
-        ]
-      },
-      {
-        "id": "umxjjbwid",
-        "name": "Cartera Pop Corn",
-        "price": 9900,
-        "desc": "Cartera reciclada, cuerina + cadena dorada",
-        "sold": false,
-        "imgs": [
-          "img/subida-mxjjcgdq-uhmh.webp"
-        ]
-      },
-      {
-        "id": "umx6roh1w",
-        "name": "Estuche porta joyero",
-        "price": 9900,
-        "desc": "Porta joyero para viajes",
-        "sold": true,
-        "imgs": [
-          "img/subida-mx6rplkh-eu8u.webp"
-        ]
-      },
-      {
-        "id": "umw57y2d6",
-        "name": "Maxi Candy | vestido",
-        "price": 14000,
-        "desc": "Maxi Candy con prenda reciclada (vestido) tamaño amplio de 18x 20 cms aprox. ",
-        "sold": false,
-        "imgs": [
-          "img/subida-mw57yz88-ujat.webp"
-        ]
-      },
-      {
-        "id": "umw2x4nks",
-        "name": "Funda Kindle | paz",
-        "price": 12900,
-        "desc": "Funda para modelo Kindle o Kobo, medidas 15 x 19 cms, creado con prenda rescatada, disponible solo 1.",
-        "sold": false,
-        "imgs": [
-          "img/subida-mw2x53aw-q1rl.webp"
-        ]
-      },
-      {
-        "id": "umw5ktoue",
-        "name": "Maxi Candy | short",
-        "price": 14000,
-        "desc": "estuche neceser amplio ideal apra guardar tus cosas personales como cremas de peinas, cepillos, etc. modelo confeccionado con short de mujer.",
-        "sold": true,
-        "imgs": [
-          "img/subida-mw5kvci4-lyil.webp"
-        ]
-      }
-    ]
+    "homeImage": "img/subida-mxp4eqih-ry7m.webp",
+    "items": []
   },
   "comprar": {
     "eyebrow": "Paso a paso",

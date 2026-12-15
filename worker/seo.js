@@ -53,7 +53,7 @@ async function page(request, bindings, build) {
   return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
 }
 
-// Páginas con URL propia que no dependen de un id: telas, upcycling, cómo comprar, sobre mí y contacto.
+// Páginas con URL propia que no dependen de un id: telas, patrones, cómo comprar, sobre mí y contacto.
 const FIXED = {
   telas: C => {
     const names = (C.telas.items || []).filter(f => f.available).map(f => String(f.name).split("|")[0].trim()).filter((n, i, a) => n && a.indexOf(n) === i).slice(0, 6);
@@ -61,8 +61,8 @@ const FIXED = {
       desc: cut(`Telas disponibles en Pajarita para tus fundas, neceseres y estuches hechos a mano${names.length ? `: ${names.join(", ")}` : ""}. Elige tu estampado y pide por WhatsApp.`, 160),
       image: (C.telas.items || []).find(f => f.available && f.img)?.img && abs(C.telas.items.find(f => f.available && f.img).img) } };
   },
-  upcycling: C => ({ meta: { title: "Productos upcycling · Piezas únicas hechas con prendas rescatadas · Pajarita", url: `${SITE}/upcycling`,
-    desc: "Piezas únicas de upcycling hechas a mano en Chile con prendas rescatadas: diseños irrepetibles que dan una segunda vida a los textiles. Pide por WhatsApp.",
+  patrones: C => ({ meta: { title: "Patrones · Pajarita", url: `${SITE}/patrones`,
+    desc: "Patrones de tejido de Pajarita, para tejer a palillo o crochet. Pide por WhatsApp.",
     image: (() => { const f = (C.upcycling.items || []).map(u => (Array.isArray(u.imgs) && u.imgs[0]) || u.img).find(Boolean); return f && abs(f); })() } }),
   "sobre-mi": C => ({ meta: { title: "Sobre mí · Maca, la creadora de Pajarita", url: `${SITE}/sobre-mi`,
     desc: cut(clean(C.sobre.text) || "Conoce a Maca, quien diseña y confecciona a mano todas las piezas de Pajarita en Chile.", 160),
@@ -79,7 +79,9 @@ const FIXED = {
 export function route(pathname, request, bindings) {
   // Portada: mismo título y canonical de index.html, con el contenido del inicio ya escrito.
   if (pathname === "/") return page(request, bindings, () => ({ meta: null, view: { section: "inicio" } }));
-  const m = pathname.match(/^\/(trabajos?|telas|upcycling|como-comprar|sobre-mi|contacto)(?:\/([^/]+))?\/?$/);
+  // /upcycling era el nombre antiguo de la sección de patrones: redirige para no romper enlaces ni lo que Google ya tiene.
+  if (/^\/upcycling(\/.*)?$/.test(pathname)) return Response.redirect(`${SITE}/patrones`, 301);
+  const m = pathname.match(/^\/(trabajos?|telas|patrones|como-comprar|sobre-mi|contacto)(?:\/([^/]+))?\/?$/);
   if (!m) return null;
   if (m[1] !== "trabajo" && m[1] !== "trabajos") {
     if (m[2]) return Response.redirect(`${SITE}/${m[1]}`, 301);
@@ -118,7 +120,7 @@ export async function sitemap(request, bindings) {
     url(`${SITE}/`, "1.0", ["og-image.jpg?v=3"]),
     url(`${SITE}/trabajos`, "0.9"),
     url(`${SITE}/telas`, "0.6"),
-    url(`${SITE}/upcycling`, "0.6"),
+    url(`${SITE}/patrones`, "0.6"),
     url(`${SITE}/como-comprar`, "0.6"),
     url(`${SITE}/sobre-mi`, "0.5"),
     url(`${SITE}/contacto`, "0.5"),

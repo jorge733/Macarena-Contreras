@@ -90,7 +90,7 @@ const TABS = [
     { k: "button", label: "Texto del botón a los trabajos" },
     { k: "image", label: "Foto principal", type: "image" },
   ] },
-  { group: "catalogo", key: "upcycling", title: "Upcycling", href: "#upcycling",
+  { group: "catalogo", key: "upcycling", title: "Patrones", href: "#patrones",
     desc: "Piezas únicas hechas con tela de prendas rescatadas, cada una con su foto y precio.", fields: [
     { k: "items", label: "Piezas únicas", type: "list", noun: "pieza", name: u => u.name, top: true, fold: true,
       thumb: u => u.imgs?.[0], meta: u => [money(u.price), u.sold ? "Vendida" : "Disponible", u.imgs?.length > 1 ? `${u.imgs.length} fotos` : ""].filter(Boolean).join(" · "),
