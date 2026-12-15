@@ -45,7 +45,7 @@ window.CONTENT = {
       {
         "id": "tmxj7ofyk",
         "name": "Deco  | el nombre de tus pajaritos",
-        "category": "ninos",
+        "category": "cmxp5hzx6",
         "availability": "pedido",
         "price": null,
         "fabricChoice": "none",
