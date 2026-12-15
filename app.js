@@ -245,8 +245,9 @@ const baseTitle = document.title;
 function route() {
   // Los trabajos y colecciones tienen URL propia (/trabajo/<id>, /trabajos/<colección>) para que Google las indexe;
   // el resto de las secciones y la tienda siguen con #ancla. Si hay #ancla, manda ella.
-  const pm = location.hash.length < 2 && location.pathname.match(/^\/(trabajos?|telas|upcycling|como-comprar|sobre-mi|contacto)(?:\/([^/]+))?\/?$/);
-  const [id, sub = ""] = pm ? [pm[1], pm[2] || ""] : location.hash.slice(1).split("/");
+  const pm = location.hash.length < 2 && location.pathname.match(/^\/(trabajos?|telas|patrones|como-comprar|sobre-mi|contacto)(?:\/([^/]+))?\/?$/);
+  let [id, sub = ""] = pm ? [pm[1], pm[2] || ""] : location.hash.slice(1).split("/");
+  if (id === "upcycling") return history.replaceState(null, "", "/patrones"), route(); // nombre antiguo de la sección
   const key = decodeURIComponent(sub);
   // Carrito, compra y pedido existen solo con la tienda activa (y los términos, solo si hay texto).
   if (Shop.PAGES.includes(id) && !(Shop.enabled() && (id !== "terminos" || String(C.tienda?.terms || "").trim()))) return history.replaceState(null, "", "#inicio"), route();
@@ -274,13 +275,13 @@ function route() {
 }
 addEventListener("hashchange", route);
 addEventListener("popstate", route);
-// Los enlaces a las páginas con URL propia (/trabajo…, /trabajos…, /telas, /upcycling, /como-comprar) cambian de vista
+// Los enlaces a las páginas con URL propia (/trabajo…, /trabajos…, /telas, /patrones, /como-comprar) cambian de vista
 // sin recargar; los #ancla (inicio, tienda…) desde una de esas páginas vuelven a la portada con su ancla.
 document.addEventListener("click", e => {
   const a = e.target.closest?.("a[href]");
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
   const href = a.getAttribute("href");
-  if (!/^\/(trabajos?|telas|upcycling|como-comprar|sobre-mi|contacto)(\/|$)/.test(href) && !(href.length > 1 && href[0] === "#" && location.pathname !== "/")) return;
+  if (!/^\/(trabajos?|telas|patrones|como-comprar|sobre-mi|contacto)(\/|$)/.test(href) && !(href.length > 1 && href[0] === "#" && location.pathname !== "/")) return;
   e.preventDefault();
   history.pushState(null, "", href[0] === "#" ? "/" + href : href);
   route();

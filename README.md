@@ -10,10 +10,10 @@ Todos los textos, trabajos, telas, fotos y datos de contacto están en `content.
 
 Se muestra una a la vez según el `#` de la dirección:
 
-- `#inicio`: bienvenida, colecciones, bloque de upcycling (foto + texto, lleva a `#upcycling`) y pasos para comprar.
+- `#inicio`: bienvenida, colecciones, bloque de upcycling (foto + texto, lleva a `/patrones`) y pasos para comprar.
 - `#trabajos` (y `#trabajos/<colección>` para filtrar): catálogo, dividido en las colecciones del panel (Para lectores, Para belleza y accesorios, Para el trabajo, Para el estudio, Para el paseo, Para mamás, Para niños, Para mascotas, Patrones y Para tus hobbies). Las colecciones que aún no tienen trabajos se muestran como «Próximamente».
 - `#trabajo/<id>`: ficha de un trabajo, con selector de tela y botón «Lo quiero».
-- `#upcycling`: piezas únicas hechas con tela de prendas rescatadas (foto, precio y «Lo quiero»; las vendidas quedan en gris).
+- `/patrones` (antes `/upcycling`, que ahora redirige aquí): piezas únicas hechas con tela de prendas rescatadas (foto, precio y «Lo quiero»; las vendidas quedan en gris).
 - `#telas`, `#como-comprar`, `#sobre-mi`, `#contacto`.
 
 Mientras no haya número de WhatsApp en *Datos de contacto*, los botones de WhatsApp llevan a Contacto y el botón flotante no aparece.
@@ -78,6 +78,6 @@ Para probar en el computador: crea un archivo `.dev.vars` con `ADMIN_PASSWORD=..
 ## SEO y Google Search Console
 
 - Cada trabajo tiene URL propia (`/trabajo/<id>`) y cada colección también (`/trabajos/<id>`); `worker/seo.js` las sirve con título, descripción, canonical y datos de producto (JSON-LD) sacados de `content.js`. No hay que regenerar nada al guardar desde `/admin`.
-- `/sitemap.xml` se genera solo con la portada, el catálogo, las colecciones con trabajos y cada trabajo (con sus fotos), telas, upcycling, cómo comprar, sobre mí y contacto.
-- Telas (`/telas`), upcycling (`/upcycling`) y cómo comprar (`/como-comprar`, con datos de preguntas frecuentes), sobre mí (`/sobre-mi`) y contacto (`/contacto`) también tienen URL propia. Solo la tienda (carrito, compra, pedido, términos) sigue con `#ancla` dentro de la portada (no se indexa a propósito); los enlaces antiguos `#trabajo/<id>` siguen funcionando.
+- `/sitemap.xml` se genera solo con la portada, el catálogo, las colecciones con trabajos y cada trabajo (con sus fotos), telas, patrones, cómo comprar, sobre mí y contacto.
+- Telas (`/telas`), patrones (`/patrones`; `/upcycling` redirige con 301) y cómo comprar (`/como-comprar`, con datos de preguntas frecuentes), sobre mí (`/sobre-mi`) y contacto (`/contacto`) también tienen URL propia. Solo la tienda (carrito, compra, pedido, términos) sigue con `#ancla` dentro de la portada (no se indexa a propósito); los enlaces antiguos `#trabajo/<id>` siguen funcionando.
 - Search Console: agrega la propiedad de dominio `pajarita.cl`, verifícala con el registro TXT en Cloudflare y envía `https://www.pajarita.cl/sitemap.xml`.
