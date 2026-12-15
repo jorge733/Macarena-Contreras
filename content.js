@@ -221,9 +221,9 @@ window.CONTENT = {
     ]
   },
   "upcycling": {
-    "eyebrow": "gdr",
-    "title": "rrrr",
-    "intro": "ggggggggggggggg",
+    "eyebrow": "nivel avanzado",
+    "title": "patrones de tejido vintage",
+    "intro": "Patrones de tejido Intarsia\n\nLa intarsia es una técnica de tejido a dos agujas que permite crear dibujos, figuras e ilustraciones utilizando distintos colores de lana dentro de una misma pieza.\n\nEstos patrones contienen los gráficos necesarios para reproducir cada diseño tejido e incorporarlo en sweaters, chalecos y otras prendas.\n\n**Nivel:** Avanzado. Requiere experiencia en tejido a dos agujas, manejo de varios ovillos y control de tensión y cambios de color.\n\n**Importante:** Son patrones gráficos del diseño, no instrucciones para confeccionar la prenda completa.",
     "homeEyebrow": "Patrones vintage de tejido",
     "homeTitle": " Hermoso diseños vintage de tu niñez",
     "homeText": "Mira el catalogo de patrones de los años 80 de los dibujos de la época, se ofrece el patrón del diseño de la caricatura para ser tejido a palillo o crochet con la técnica INTARSIA. ",
