@@ -31,11 +31,6 @@ window.CONTENT = {
         "desc": ""
       },
       {
-        "id": "belleza",
-        "name": "Para belleza y accesorios",
-        "desc": ""
-      },
-      {
         "id": "trabajo",
         "name": "Para el trabajo",
         "desc": ""
@@ -48,11 +43,6 @@ window.CONTENT = {
       {
         "id": "mamas",
         "name": "Para mamás",
-        "desc": ""
-      },
-      {
-        "id": "hobbies",
-        "name": "Para tus hobbies",
         "desc": ""
       }
     ],
@@ -485,78 +475,7 @@ window.CONTENT = {
     "homeText": "Recuperamos textiles y los transformamos en nuevos objetos, combinando creatividad, diseño y funcionalidad. Piezas únicas que dan una segunda vida a los materiales y nuevas posibilidades a lo que ya existe.\n\n",
     "homeButton": "Ver catalogo",
     "homeImage": "img/subida-mx6ro86d-yffa.webp",
-    "items": [
-      {
-        "id": "umxjjlwdr",
-        "name": "Funda Libro XL |  Vintage",
-        "price": 13500,
-        "desc": "funda libros para tamaño XL ejemplo alas de sangre, confdeccionada con tela de muetrario de tapiz de los años 90. ",
-        "sold": false,
-        "imgs": [
-          "img/subida-mxjjn1yu-6vba.webp"
-        ]
-      },
-      {
-        "id": "umxjjdzn9",
-        "name": "Funda Libros Africa",
-        "price": 14000,
-        "desc": "Funda para libros tamaño XL (para libros como alas de sangre, alas de hierro etc) con tela africana ex falda.UNICO DISEÑO",
-        "sold": false,
-        "imgs": [
-          "img/subida-mxjjg08u-x8w3.webp"
-        ]
-      },
-      {
-        "id": "umxjjbwid",
-        "name": "Cartera Pop Corn",
-        "price": 9900,
-        "desc": "Cartera reciclada, cuerina + cadena dorada",
-        "sold": false,
-        "imgs": [
-          "img/subida-mxjjcgdq-uhmh.webp"
-        ]
-      },
-      {
-        "id": "umx6roh1w",
-        "name": "Estuche porta joyero",
-        "price": 9900,
-        "desc": "Porta joyero para viajes",
-        "sold": true,
-        "imgs": [
-          "img/subida-mx6rplkh-eu8u.webp"
-        ]
-      },
-      {
-        "id": "umw57y2d6",
-        "name": "Maxi Candy | vestido",
-        "price": 14000,
-        "desc": "Maxi Candy con prenda reciclada (vestido) tamaño amplio de 18x 20 cms aprox. ",
-        "sold": false,
-        "imgs": [
-          "img/subida-mw57yz88-ujat.webp"
-        ]
-      },
-      {
-        "id": "umw2x4nks",
-        "name": "Funda Kindle | paz",
-        "price": 12900,
-        "desc": "Funda para modelo Kindle o Kobo, medidas 15 x 19 cms, creado con prenda rescatada, disponible solo 1.",
-        "sold": false,
-        "imgs": [
-          "img/subida-mw2x53aw-q1rl.webp"
-        ]
-      },
-      {
-        "id": "umw5ktoue",
-        "name": "Maxi Candy | short",
-        "price": 14000,
-        "desc": "estuche neceser amplio ideal apra guardar tus cosas personales como cremas de peinas, cepillos, etc. modelo confeccionado con short de mujer.",
-        "sold": true,
-        "imgs": [
-          "img/subida-mw5kvci4-lyil.webp"
-        ]
-      }
-    ]
+    "items": []
   },
   "comprar": {
     "eyebrow": "Paso a paso",
