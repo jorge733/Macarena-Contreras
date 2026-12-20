@@ -260,7 +260,7 @@ function route() {
   const menuId = w ? "trabajos" : page.id;
   sections.forEach(s => (s.hidden = s !== page));
   $$("#menu a").forEach(a => {
-    const on = a.getAttribute("href").replace(/^[#/]/, "") === menuId;
+    const on = (a.getAttribute("href").replace(/^[#/]/, "") || "inicio") === menuId;
     a.classList.toggle("active", on);
     on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
@@ -276,12 +276,13 @@ function route() {
 addEventListener("hashchange", route);
 addEventListener("popstate", route);
 // Los enlaces a las páginas con URL propia (/trabajo…, /trabajos…, /telas, /patrones, /como-comprar) cambian de vista
-// sin recargar; los #ancla (inicio, tienda…) desde una de esas páginas vuelven a la portada con su ancla.
+// sin recargar; los #ancla (tienda…) desde una de esas páginas vuelven a la portada con su ancla.
+// «Inicio» apunta a «/» (no a #inicio) para que Google lo lea como enlace a la portada desde cada página.
 document.addEventListener("click", e => {
   const a = e.target.closest?.("a[href]");
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
   const href = a.getAttribute("href");
-  if (!/^\/(trabajos?|telas|patrones|como-comprar|sobre-mi|contacto)(\/|$)/.test(href) && !(href.length > 1 && href[0] === "#" && location.pathname !== "/")) return;
+  if (!/^\/((trabajos?|telas|patrones|como-comprar|sobre-mi|contacto)(\/|$)|$)/.test(href) && !(href.length > 1 && href[0] === "#" && location.pathname !== "/")) return;
   e.preventDefault();
   history.pushState(null, "", href[0] === "#" ? "/" + href : href);
   route();

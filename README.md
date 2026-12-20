@@ -78,6 +78,8 @@ Para probar en el computador: crea un archivo `.dev.vars` con `ADMIN_PASSWORD=..
 ## SEO y Google Search Console
 
 - Cada trabajo tiene URL propia (`/trabajo/<id>`) y cada colección también (`/trabajos/<id>`); `worker/seo.js` las sirve con título, descripción, canonical y datos de producto (JSON-LD) sacados de `content.js`. No hay que regenerar nada al guardar desde `/admin`.
+- Esas páginas y la portada (`/`) también llegan con su contenido ya escrito en el HTML (nombre, precio, descripción y foto de cada trabajo; catálogo y colecciones; telas, patrones, cómo comprar y sobre mí), con `worker/prerender.js`. Así Google las lee sin ejecutar JavaScript y no las marca como duplicadas. Solo queda visible la sección de esa URL; `app.js` vuelve a dibujar todo al cargar.
+- `pajarita.cl` (sin www) redirige con 301 a `www.pajarita.cl` desde el Worker, para todas las páginas (no para `/api/*`). La regla de Cloudflare del paso 5 de *Publicación* sigue siendo útil para que también las fotos y archivos estáticos redirijan.
 - `/sitemap.xml` se genera solo con la portada, el catálogo, las colecciones con trabajos y cada trabajo (con sus fotos), telas, patrones, cómo comprar, sobre mí y contacto.
 - Telas (`/telas`), patrones (`/patrones`; `/upcycling` redirige con 301) y cómo comprar (`/como-comprar`, con datos de preguntas frecuentes), sobre mí (`/sobre-mi`) y contacto (`/contacto`) también tienen URL propia. Solo la tienda (carrito, compra, pedido, términos) sigue con `#ancla` dentro de la portada (no se indexa a propósito); los enlaces antiguos `#trabajo/<id>` siguen funcionando.
 - Search Console: agrega la propiedad de dominio `pajarita.cl`, verifícala con el registro TXT en Cloudflare y envía `https://www.pajarita.cl/sitemap.xml`.
